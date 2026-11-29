@@ -22,8 +22,8 @@ class ExampleTest extends TestCase
         $response->assertSee('Company Profile');
         $response->assertSee('Pratama');
         $response->assertSee('Studio');
-        $response->assertSee('Explore Projects');
-        $response->assertSee('Start a Project');
+        $response->assertSee('Project Portfolio');
+        $response->assertSee('Selengkapnya');
         $response->assertSee('About Us');
         $response->assertSee('Professionalism');
         $response->assertSee('Integrity');
