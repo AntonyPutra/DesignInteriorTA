@@ -150,7 +150,9 @@ class AIPortfolioSearchTest extends TestCase
     public function test_keyword_search_tanpa_ai_mencocokan_judul_dan_gaya(): void
     {
         // Jalur fallback: keyword LIKE pada title/location/design_style/project_type.
-        $response = $this->get('/api/portfolios?q=penthouse');
+        // Endpoint /api/* dilindungi api.bearer, jadi sertakan token dari config.
+        $response = $this->withToken(config('services.ninerouter.app_bearer_token'))
+            ->get('/api/portfolios?q=penthouse');
 
         $response->assertOk()
             ->assertJsonPath('status', true)
@@ -161,7 +163,8 @@ class AIPortfolioSearchTest extends TestCase
 
     public function test_keyword_search_mengabaikan_portofolio_draft(): void
     {
-        $response = $this->get('/api/portfolios?q=japandi');
+        $response = $this->withToken(config('services.ninerouter.app_bearer_token'))
+            ->get('/api/portfolios?q=japandi');
 
         $response->assertOk()->assertJsonCount(0, 'data')->assertJsonPath('meta.total', 0);
     }
