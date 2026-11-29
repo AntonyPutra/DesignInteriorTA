@@ -93,7 +93,8 @@ Contoh valid: [1, 5, 2] atau [] jika tidak ada portofolio yang cocok sama sekali
                             $ids = array_filter(array_map('intval', $ids));
                             if (!empty($ids)) {
                                 $idsString = implode(',', $ids);
-                                $query->whereIn('id', $ids)->orderByRaw("FIELD(id, {$idsString})");
+                                $cases = collect($ids)->map(fn($id,$i) => "WHEN {$id} THEN {$i}")->implode(' ');
+$query->whereIn('id', $ids)->orderByRaw("CASE id {$cases} ELSE 99 END");
                             } else {
                                 $query->where('id', -1);
                             }
