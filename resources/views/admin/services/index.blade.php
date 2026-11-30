@@ -3,35 +3,37 @@
 @section('title', 'Kelola Layanan')
 
 @section('content')
-<div class="bg-white rounded-3xl shadow-sm border border-[#e8e4dc] overflow-hidden">
-    
-    <div class="px-6 sm:px-8 py-5 border-b border-[#e8e4dc] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#faf8f5]">
+<div class="admin-panel">
+
+    <div class="admin-panel-header">
         <div>
-            <h2 class="font-display text-xl font-bold text-[#24211d]">Daftar Layanan Desain</h2>
-            <p class="text-xs text-[#777166] mt-0.5">Kelola paket dan spesialisasi layanan interior yang dipublikasikan ke klien.</p>
+            <h2 class="admin-panel-title" data-i18n="admin.nav_services">Daftar Layanan Desain</h2>
+            <p class="admin-panel-subtitle">Kelola paket dan spesialisasi layanan interior yang dipublikasikan ke klien.</p>
         </div>
-        <a href="{{ route('admin.services.create') }}" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#b55b48] hover:bg-[#9c4c3b] text-white text-xs font-semibold uppercase tracking-wider rounded-xl transition-all shadow-md shadow-[#b55b48]/25">
-            <i class="fas fa-plus text-[10px]"></i>
-            Tambah Layanan
-        </a>
+        <div class="admin-actions-cell">
+            <a href="{{ route('admin.services.create') }}" class="admin-btn-primary">
+                <i class="fas fa-plus text-[10px]"></i>
+                <span data-i18n="admin.btn_add_service">Tambah Layanan</span>
+            </a>
+        </div>
     </div>
 
     <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+        <table class="admin-table">
             <thead>
-                <tr class="bg-[#f8f6f2] text-[#6b6355] text-[11px] font-semibold uppercase tracking-wider border-b border-[#e8e4dc]">
-                    <th class="px-6 py-4 w-16 text-center">Ikon</th>
-                    <th class="px-6 py-4">Nama Layanan</th>
-                    <th class="px-6 py-4">Deskripsi Singkat</th>
-                    <th class="px-6 py-4 text-center w-28">Status</th>
-                    <th class="px-6 py-4 text-right w-32">Aksi</th>
+                <tr>
+                    <th class="text-center w-16">Ikon</th>
+                    <th>Nama Layanan</th>
+                    <th>Deskripsi Singkat</th>
+                    <th class="text-center w-28">Status</th>
+                    <th class="text-right w-28">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-[#eee9e0]">
+            <tbody>
                 @forelse($services as $service)
-                <tr class="hover:bg-[#faf8f5] transition-colors">
-                    <td class="px-6 py-4 text-center">
-                        <div class="w-11 h-11 rounded-2xl bg-[#f5ecea] border border-[#eed0cb] flex items-center justify-center mx-auto text-[#b55b48] shadow-2xs">
+                <tr>
+                    <td class="text-center">
+                        <div class="admin-icon-box mx-auto">
                             @php
                                 $iconMap = [
                                     'chat-bubble-left-right' => 'fas fa-comments',
@@ -47,53 +49,54 @@
                             <i class="{{ $faIcon }} text-base"></i>
                         </div>
                     </td>
-                    <td class="px-6 py-4">
-                        <div class="text-sm font-semibold text-[#24211d]">{{ $service->name }}</div>
-                        <div class="text-xs text-[#999285] font-mono mt-0.5">{{ $service->slug }}</div>
+                    <td>
+                        <span class="admin-cell-title">{{ $service->name }}</span>
+                        <span class="admin-slug">{{ $service->slug }}</span>
                     </td>
-                    <td class="px-6 py-4">
-                        <p class="text-xs text-[#564e42] line-clamp-2 leading-relaxed" title="{{ $service->description }}">
+                    <td>
+                        <p class="admin-cell-sub line-clamp-2 leading-relaxed max-w-xs" title="{{ $service->description }}">
                             {{ Str::limit($service->description, 110) }}
                         </p>
                     </td>
-                    <td class="px-6 py-4 text-center">
+                    <td class="text-center">
                         @if($service->status === 'active')
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#eef4ee] text-[#2e6930] border border-[#cbe3cc]">
-                                Aktif
-                            </span>
+                            <span class="admin-badge admin-badge-success">Aktif</span>
                         @else
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#f2f0eb] text-[#777166] border border-[#dcd7cb]">
-                                Nonaktif
-                            </span>
+                            <span class="admin-badge admin-badge-neutral">Nonaktif</span>
                         @endif
                     </td>
-                    <td class="px-6 py-4 text-right space-x-1">
-                        <a href="{{ route('admin.services.edit', $service) }}" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#f5ecea] text-[#b55b48] hover:bg-[#b55b48] hover:text-white transition-all shadow-xs" title="Edit Layanan">
-                            <i class="fas fa-edit text-xs"></i>
-                        </a>
-                        <form action="{{ route('admin.services.destroy', $service) }}" method="POST" class="inline-block" onsubmit="return confirm('Apakah Anda yakin ingin menghapus layanan ini?');">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#fbf0ee] text-[#9c3623] hover:bg-[#9c3623] hover:text-white transition-all shadow-xs" title="Hapus Layanan">
-                                <i class="fas fa-trash-alt text-xs"></i>
-                            </button>
-                        </form>
+                    <td class="text-right">
+                        <div class="admin-actions-cell justify-end">
+                            <a href="{{ route('admin.services.edit', $service) }}" class="admin-action-btn admin-action-edit" title="Edit Layanan">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <form action="{{ route('admin.services.destroy', $service) }}" method="POST" class="inline-block" onsubmit="return confirm('Apakah Anda yakin ingin menghapus layanan ini?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="admin-action-btn admin-action-delete" title="Hapus Layanan">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="5" class="px-6 py-12 text-center">
-                        <i class="fas fa-layer-group text-3xl text-[#d4cebe] mb-2 block"></i>
-                        <h3 class="text-sm font-semibold text-[#24211d] mb-1">Belum Ada Layanan</h3>
-                        <p class="text-xs text-[#777166] mb-4">Tambahkan layanan interior perdana untuk ditampilkan pada portofolio dan beranda.</p>
-                        <a href="{{ route('admin.services.create') }}" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#b55b48] hover:text-[#9c4c3b]">
-                            <i class="fas fa-plus"></i> Tambah Layanan Baru
-                        </a>
+                    <td colspan="5">
+                        <div class="admin-empty-state">
+                            <i class="fas fa-layer-group text-3xl mb-3 opacity-30"></i>
+                            <h3 class="text-sm font-semibold mb-1" style="color: var(--admin-heading);">Belum Ada Layanan</h3>
+                            <p class="text-xs mb-4" style="color: var(--admin-muted);">Tambahkan layanan interior perdana untuk ditampilkan pada portofolio dan beranda.</p>
+                            <a href="{{ route('admin.services.create') }}" class="admin-btn-primary text-xs">
+                                <i class="fas fa-plus"></i> Tambah Layanan Baru
+                            </a>
+                        </div>
                     </td>
                 </tr>
                 @endforelse
             </tbody>
         </table>
     </div>
+
 </div>
 @endsection

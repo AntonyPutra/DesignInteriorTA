@@ -1,29 +1,34 @@
 {{-- Pratama Design Studio - Canonical Site Header --}}
-<header class="site-header" id="top">
-  <a class="brand" href="{{ route('home') }}" aria-label="Pratama Design Studio">
+@php
+  $navBrandName = $companyProfile->brand_name ?? 'Pratama Design Studio';
+  $navLogoUrl = (!empty($companyProfile?->logo) && \Illuminate\Support\Facades\Storage::disk('public')->exists($companyProfile->logo))
+      ? $companyProfile->logo_url
+      : asset('assets/images/logo-mark.png') . '?v=3';
+@endphp
+<header class="site-header {{ !request()->routeIs('home') ? 'is-subpage is-visible' : '' }}" id="top">
+  <a class="brand" href="{{ route('home') }}" aria-label="{{ $navBrandName }}">
     <span class="brand-icon">
-      <img src="{{ asset('assets/images/logo-mark.png') }}?v=3"
+      <img src="{{ $navLogoUrl }}"
         onerror="this.onerror=null; this.src='/assets/images/logo-mark.png?v=3';"
-        alt="Pratama Design Studio"
+        alt="{{ $navBrandName }}"
         class="h-9 md:h-10 w-auto object-contain block">
     </span>
     <span class="brand-copy">
-      <span class="brand-word">Pratama Design Studio</span>
+      <span class="brand-word">{{ $navBrandName }}</span>
       <span class="brand-subtitle">Interior Design &amp; Build</span>
     </span>
   </a>
 
   <nav class="desktop-nav" aria-label="Main navigation">
     <a class="{{ request()->routeIs('home') ? 'active' : '' }}"
-      href="{{ route('home') }}">Home</a>
+      href="{{ route('home') }}" data-i18n="nav.home">Home</a>
     <a class="{{ request()->routeIs('about') ? 'active' : '' }}"
-      href="{{ route('about') }}">About</a>
+      href="{{ route('about') }}" data-i18n="nav.about">About</a>
     <a class="{{ request()->routeIs('services.*') ? 'active' : '' }}"
-      href="{{ route('services.index') }}">Services</a>
+      href="{{ route('services.index') }}" data-i18n="nav.services">Services</a>
     <a class="{{ request()->routeIs('portfolio.*') ? 'active' : '' }}"
-      href="{{ route('portfolio.index') }}">Portfolio</a>
-    <a class="{{ request()->routeIs('ai-portfolio.*') ? 'active' : '' }}" href="{{ route('ai-portfolio.index') }}">Cari
-      AI</a>
+      href="{{ route('portfolio.index') }}" data-i18n="nav.portfolio">Portfolio</a>
+    <a class="{{ request()->routeIs('ai-portfolio.*') ? 'active' : '' }}" href="{{ route('ai-portfolio.index') }}" data-i18n="nav.ai_search">Cari AI</a>
 
     {{-- Estimator Dropdown for compact 13" laptop viewports --}}
     <div class="nav-dropdown-wrapper relative group" x-data="{ open: false }" @mouseenter="open = true"
@@ -31,7 +36,7 @@
       <button type="button" @click="open = !open"
         class="nav-dropdown-trigger flex items-center gap-1.5 transition-colors cursor-pointer {{ request()->routeIs('estimator.*') || request()->routeIs('ai-estimator.*') ? 'active font-semibold' : '' }}"
         :class="{ 'active': open }" aria-haspopup="true" :aria-expanded="open">
-        <span>Estimator</span>
+        <span data-i18n="nav.estimator">Estimator</span>
         <svg class="w-3.5 h-3.5 transition-transform duration-200 opacity-70 group-hover:opacity-100"
           :class="{ 'rotate-180': open }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
@@ -53,8 +58,8 @@
             <i class="fas fa-calculator text-xs"></i>
           </div>
           <div>
-            <div class="font-semibold text-xs leading-tight">Cost Estimator</div>
-            <div class="text-[10px] opacity-70 mt-0.5">Kalkulator Standar RAB</div>
+            <div class="font-semibold text-xs leading-tight" data-i18n="nav.cost_estimator">Cost Estimator</div>
+            <div class="text-[10px] opacity-70 mt-0.5" data-i18n="nav.cost_estimator_sub">Kalkulator Standar RAB</div>
           </div>
         </a>
         <a href="{{ route('ai-estimator.index') }}"
@@ -65,18 +70,27 @@
             <i class="fas fa-magic text-xs"></i>
           </div>
           <div>
-            <div class="font-semibold text-xs leading-tight">AI Smart Estimator</div>
-            <div class="text-[10px] opacity-70 mt-0.5">RAB Otomatis via AI</div>
+            <div class="font-semibold text-xs leading-tight" data-i18n="nav.ai_estimator">AI Smart Estimator</div>
+            <div class="text-[10px] opacity-70 mt-0.5" data-i18n="nav.ai_estimator_sub">RAB Otomatis via AI</div>
           </div>
         </a>
       </div>
     </div>
 
     <a class="{{ request()->routeIs('contact') ? 'active' : '' }}"
-      href="{{ route('contact') }}">Contact</a>
+      href="{{ route('contact') }}" data-i18n="nav.contact">Contact</a>
   </nav>
 
   <div class="header-actions">
+    {{-- Language Switcher (ID / EN) --}}
+    <button class="lang-toggle-btn" id="langToggle" onclick="window.toggleLanguage && window.toggleLanguage()"
+      type="button" role="switch" aria-checked="false" aria-label="Ganti Bahasa (ID / EN)"
+      title="Ubah Bahasa (ID / EN)">
+      <span class="lang-slider" aria-hidden="true"></span>
+      <span class="lang-label lang-label-id">ID</span>
+      <span class="lang-label lang-label-en">EN</span>
+    </button>
+
     {{-- Dark / Light Mode Switcher (Matching Reference: Rounded Square Button with Moon/Sun Icon) --}}
     <button class="theme-toggle-btn" id="themeToggle" type="button" aria-label="Ganti mode gelap / terang"
       title="Ganti Mode Gelap / Terang">
@@ -105,7 +119,7 @@
         <path
           d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM9 11H7V9H9V11ZM13 11H11V9H13V11ZM17 11H15V9H17V11Z" />
       </svg>
-      <span>Konsultasi</span>
+      <span data-i18n="nav.consult">Konsultasi</span>
     </a>
 
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
@@ -118,7 +132,7 @@
 <div class="mobile-menu" aria-hidden="true">
   <div class="mobile-menu-top">
     <div class="mobile-theme-switch-wrap">
-      <span class="mobile-theme-text">Mode Tampilan</span>
+      <span class="mobile-theme-text" data-i18n="nav.mode_label">Mode Tampilan</span>
       <button class="theme-toggle-btn mobile-theme-toggle" type="button" aria-label="Ganti mode gelap / terang">
         <svg class="theme-icon moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -138,32 +152,40 @@
         </svg>
       </button>
     </div>
+    <div class="mobile-theme-switch-wrap" style="margin-top: 14px;">
+      <span class="mobile-theme-text" data-i18n="nav.lang_label">Pilihan Bahasa</span>
+      <button class="lang-toggle-btn mobile-lang-toggle" onclick="window.toggleLanguage && window.toggleLanguage()"
+        type="button" role="switch" aria-checked="false" aria-label="Ganti Bahasa (ID / EN)"
+        title="Ubah Bahasa (ID / EN)">
+        <span class="lang-slider" aria-hidden="true"></span>
+        <span class="lang-label lang-label-id">ID</span>
+        <span class="lang-label lang-label-en">EN</span>
+      </button>
+    </div>
   </div>
   <nav aria-label="Mobile navigation">
     <a class="{{ request()->routeIs('home') ? 'active' : '' }}"
-      href="{{ route('home') }}">Home</a>
+      href="{{ route('home') }}" data-i18n="nav.home">Home</a>
     <a class="{{ request()->routeIs('about') ? 'active' : '' }}"
-      href="{{ route('about') }}">About</a>
+      href="{{ route('about') }}" data-i18n="nav.about">About</a>
     <a class="{{ request()->routeIs('services.*') ? 'active' : '' }}"
-      href="{{ route('services.index') }}">Services</a>
+      href="{{ route('services.index') }}" data-i18n="nav.services">Services</a>
     <a class="{{ request()->routeIs('portfolio.*') ? 'active' : '' }}"
-      href="{{ route('portfolio.index') }}">Portfolio</a>
-    <a class="{{ request()->routeIs('ai-portfolio.*') ? 'active' : '' }}" href="{{ route('ai-portfolio.index') }}">Cari
-      AI Portofolio</a>
+      href="{{ route('portfolio.index') }}" data-i18n="nav.portfolio">Portfolio</a>
+    <a class="{{ request()->routeIs('ai-portfolio.*') ? 'active' : '' }}" href="{{ route('ai-portfolio.index') }}" data-i18n="nav.ai_portfolio">Cari AI Portofolio</a>
     <div class="mobile-estimator-group py-1 my-1 border-y" style="border-color: rgba(255,255,255,0.08);">
-      <div class="px-4 py-1 text-[10px] font-semibold tracking-wider uppercase" style="color: var(--accent);">Kalkulator
-        Estimasi</div>
+      <div class="px-4 py-1 text-[10px] font-semibold tracking-wider uppercase" style="color: var(--accent);" data-i18n="nav.estimator_group">Kalkulator Estimasi</div>
       <a class="{{ request()->routeIs('estimator.*') ? 'active' : '' }} pl-6 flex items-center gap-2"
         href="{{ route('estimator.index') }}">
-        <i class="fas fa-calculator text-xs opacity-75"></i> Cost Estimator
+        <i class="fas fa-calculator text-xs opacity-75"></i> <span data-i18n="nav.cost_estimator">Cost Estimator</span>
       </a>
       <a class="{{ request()->routeIs('ai-estimator.*') ? 'active' : '' }} pl-6 flex items-center gap-2"
         href="{{ route('ai-estimator.index') }}">
-        <i class="fas fa-magic text-xs opacity-75"></i> AI Smart Estimator
+        <i class="fas fa-magic text-xs opacity-75"></i> <span data-i18n="nav.ai_estimator">AI Smart Estimator</span>
       </a>
     </div>
     <a class="{{ request()->routeIs('contact') ? 'active' : '' }}"
-      href="{{ route('contact') }}">Contact</a>
+      href="{{ route('contact') }}" data-i18n="nav.contact">Contact</a>
   </nav>
 </div>
 

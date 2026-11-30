@@ -3,99 +3,104 @@
 @section('title', 'Daftar Konsultasi')
 
 @section('content')
-<div class="bg-white rounded-3xl shadow-sm border border-[#e8e4dc] overflow-hidden">
-    
-    <div class="px-6 sm:px-8 py-5 border-b border-[#e8e4dc] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#faf8f5]">
+<div class="admin-panel">
+
+    <div class="admin-panel-header">
         <div>
-            <h2 class="font-display text-xl font-bold text-[#24211d]">Manajemen Pengajuan Konsultasi</h2>
-            <p class="text-xs text-[#777166] mt-0.5">Daftar calon klien yang mengirimkan formulir konsultasi desain & renovasi dari website.</p>
+            <h2 class="admin-panel-title" data-i18n="admin.nav_consultations">Manajemen Pengajuan Konsultasi</h2>
+            <p class="admin-panel-subtitle">Daftar calon klien yang mengirimkan formulir konsultasi desain &amp; renovasi dari website.</p>
         </div>
     </div>
 
     <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+        <table class="admin-table">
             <thead>
-                <tr class="bg-[#f8f6f2] text-[#6b6355] text-[11px] font-semibold uppercase tracking-wider border-b border-[#e8e4dc]">
-                    <th class="px-6 py-4 w-32">Tanggal Masuk</th>
-                    <th class="px-6 py-4">Data Klien</th>
-                    <th class="px-6 py-4">Kebutuhan Proyek</th>
-                    <th class="px-6 py-4 text-center">Status</th>
-                    <th class="px-6 py-4 text-right w-24">Aksi</th>
+                <tr>
+                    <th class="w-32">Tanggal Masuk</th>
+                    <th>Data Klien</th>
+                    <th>Kebutuhan Proyek</th>
+                    <th class="text-center">Status</th>
+                    <th class="text-right w-24">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-[#eee9e0]">
+            <tbody>
                 @forelse($consultations as $consultation)
-                <tr class="hover:bg-[#faf8f5] transition-colors {{ $consultation->status === 'pending' ? 'bg-[#fdfaf7]' : '' }}">
-                    <td class="px-6 py-4">
-                        <div class="text-xs font-semibold text-[#24211d]">{{ $consultation->created_at->format('d M Y') }}</div>
-                        <div class="text-[10px] text-[#999285]">{{ $consultation->created_at->format('H:i') }} WIB</div>
+                <tr class="{{ $consultation->status === 'pending' ? 'is-highlight' : '' }}">
+                    <td>
+                        <div class="admin-cell-title text-xs">{{ $consultation->created_at->format('d M Y') }}</div>
+                        <div class="text-[10px] mt-0.5" style="color: var(--admin-muted);">{{ $consultation->created_at->format('H:i') }} WIB</div>
                     </td>
-                    <td class="px-6 py-4">
-                        <div class="text-sm font-semibold text-[#24211d]">{{ $consultation->name }}</div>
+                    <td>
+                        <div class="admin-cell-title">{{ $consultation->name }}</div>
                         <div class="flex flex-col gap-1 mt-1">
-                            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $consultation->whatsapp) }}" target="_blank" class="text-xs text-[#2e6930] hover:text-[#18391a] flex items-center gap-1.5 w-fit font-medium">
+                            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $consultation->whatsapp) }}" target="_blank" class="text-xs flex items-center gap-1.5 w-fit font-medium hover:underline" style="color: #3d8240;">
                                 <i class="fab fa-whatsapp"></i> {{ $consultation->whatsapp }}
                             </a>
                             @if($consultation->email)
-                            <a href="mailto:{{ $consultation->email }}" class="text-[11px] text-[#777166] hover:text-[#24211d] flex items-center gap-1.5 w-fit">
+                            <a href="mailto:{{ $consultation->email }}" class="text-[11px] flex items-center gap-1.5 w-fit hover:underline" style="color: var(--admin-muted);">
                                 <i class="fas fa-envelope text-[10px]"></i> {{ Str::limit($consultation->email, 22) }}
                             </a>
                             @endif
                         </div>
                     </td>
-                    <td class="px-6 py-4">
-                        <div class="text-xs font-semibold text-[#24211d]">{{ $consultation->project_type }} &middot; {{ $consultation->room_type }}</div>
-                        <div class="text-xs text-[#777166] mt-0.5 flex items-center gap-1.5">
-                            <i class="fas fa-map-marker-alt text-[#b55b48] text-[10px]"></i> 
+                    <td>
+                        <div class="admin-cell-title text-xs">{{ $consultation->project_type }} &middot; {{ $consultation->room_type }}</div>
+                        <div class="admin-cell-sub flex items-center gap-1.5 mt-0.5">
+                            <i class="fas fa-map-marker-alt text-[10px]" style="color: var(--admin-accent);"></i>
                             <span>{{ Str::limit($consultation->project_location, 30) }}</span>
                         </div>
                     </td>
-                    <td class="px-6 py-4 text-center">
+                    <td class="text-center">
                         @if($consultation->status === 'pending')
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#f5ecea] text-[#b55b48] border border-[#eed0cb]">
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#b55b48] mr-1.5 animate-pulse"></span> Baru
+                            <span class="admin-badge admin-badge-accent">
+                                <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color: var(--admin-accent);"></span> Baru
                             </span>
                         @elseif($consultation->status === 'contacted')
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#fcf5e8] text-[#9c6a1e] border border-[#f0debe]">
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#c28438] mr-1.5"></span> Dihubungi
+                            <span class="admin-badge admin-badge-warning">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background-color: #c28438;"></span> Dihubungi
                             </span>
                         @elseif($consultation->status === 'scheduled')
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#f3f0f7] text-[#6b4c8a] border border-[#e0d6eb]">
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#6b4c8a] mr-1.5"></span> Meeting / Survey
+                            <span class="admin-badge admin-badge-purple">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background-color: #8c6ab5;"></span> Meeting / Survey
                             </span>
                         @elseif($consultation->status === 'finished')
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#eef4ee] text-[#2e6930] border border-[#cbe3cc]">
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#2e6930] mr-1.5"></span> Deal
+                            <span class="admin-badge admin-badge-success">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background-color: #3d8240;"></span> Deal
                             </span>
                         @elseif($consultation->status === 'cancelled')
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#f4f2ef] text-[#736c60] border border-[#dcd7cb]">
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#736c60] mr-1.5"></span> Batal
+                            <span class="admin-badge admin-badge-neutral">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--admin-muted);"></span> Batal
                             </span>
                         @endif
                     </td>
-                    <td class="px-6 py-4 text-right">
-                        <a href="{{ route('admin.consultations.show', $consultation) }}" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#f5ecea] text-[#b55b48] hover:bg-[#b55b48] hover:text-white transition-all shadow-xs" title="Lihat Detail & Proses">
-                            <i class="fas fa-chevron-right text-xs"></i>
-                        </a>
+                    <td class="text-right">
+                        <div class="admin-actions-cell justify-end">
+                            <a href="{{ route('admin.consultations.show', $consultation) }}" class="admin-action-btn admin-action-edit" title="Lihat Detail & Proses">
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </div>
                     </td>
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="5" class="px-6 py-12 text-center text-[#777166]">
-                        <i class="fas fa-comment-dots text-3xl text-[#d4cebe] mb-2 block"></i>
-                        <p class="text-sm font-semibold text-[#24211d] mb-1">Belum Ada Pengajuan Konsultasi</p>
-                        <p class="text-xs text-[#777166]">Form konsultasi yang disubmit pengunjung akan otomatis tercatat di sini.</p>
+                    <td colspan="5">
+                        <div class="admin-empty-state">
+                            <i class="fas fa-comment-dots text-3xl mb-3 opacity-30"></i>
+                            <h3 class="text-sm font-semibold mb-1" style="color: var(--admin-heading);">Belum Ada Pengajuan Konsultasi</h3>
+                            <p class="text-xs" style="color: var(--admin-muted);">Form konsultasi yang disubmit pengunjung akan otomatis tercatat di sini.</p>
+                        </div>
                     </td>
                 </tr>
                 @endforelse
             </tbody>
         </table>
     </div>
-    
+
     @if($consultations->hasPages())
-    <div class="px-6 py-4 border-t border-[#e8e4dc] bg-[#faf8f5]">
+    <div class="admin-panel-footer">
         {{ $consultations->links() }}
     </div>
     @endif
+
 </div>
 @endsection

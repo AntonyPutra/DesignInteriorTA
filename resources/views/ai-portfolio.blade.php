@@ -20,25 +20,38 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {{-- AI Smart Search --}}
-        <div id="ai-search" class="mb-12 fade-up relative z-20" style="scroll-margin-top: 100px;">
+        <div id="ai-search" class="mb-14 fade-up relative z-20" style="scroll-margin-top: 100px; margin-bottom: 44px;">
             <form action="{{ route('ai-portfolio.index') }}" method="GET" class="relative max-w-4xl mx-auto">
-                <div class="flex flex-col sm:flex-row items-center sm:rounded-full rounded-2xl shadow-md transition-all duration-300 border p-1.5"
-                     style="background-color: var(--card-bg); border-color: var(--card-border); box-shadow: var(--card-shadow);">
-                    <i class="fas fa-magic hidden sm:block ml-5 mr-2 text-lg" style="color: var(--accent);"></i>
+                <div class="ai-search-pill flex flex-col sm:flex-row items-center sm:rounded-full rounded-2xl transition-all duration-300 border"
+                     style="background-color: var(--card-bg); border-color: var(--card-border); box-shadow: var(--card-shadow); padding: 8px 8px 8px 20px; gap: 12px;">
+                    <i class="fas fa-magic hidden sm:block text-lg shrink-0" style="color: var(--accent);"></i>
                     <input type="text" name="ai_search" value="{{ $aiPrompt ?? '' }}" 
-                           placeholder="Ceritakan ruangan impian Anda (misal: dapur kayu ala Japandi)..." 
-                           class="w-full bg-transparent border-none focus:ring-0 text-sm py-4 sm:py-3 px-4 sm:px-2 outline-none"
-                           style="color: var(--text-heading);">
-                    <button type="submit" class="w-full sm:w-auto mt-2 sm:mt-0 px-8 py-3.5 sm:py-3 rounded-xl sm:rounded-full text-white text-sm font-semibold transition-all duration-200 hover:opacity-90 flex-shrink-0 flex items-center justify-center gap-2 shadow-sm"
-                            style="background-color: var(--accent);">
-                        <i class="fas fa-search sm:hidden"></i> Cari Inspirasi
+                           placeholder="Ceritakan ruangan impian Anda (misal: dapur kayu ala Japandi)..."
+                           data-i18n-placeholder="ai_port.placeholder"
+                           class="ai-search-input w-full bg-transparent border-none text-sm py-3 px-2"
+                           style="color: var(--text-heading); outline: none !important; box-shadow: none !important; border: none !important;">
+                    <button type="submit" class="w-full sm:w-auto rounded-xl sm:rounded-full text-white text-sm font-semibold transition-all duration-200 hover:opacity-90 flex-shrink-0 flex items-center justify-center gap-2 shadow-sm"
+                            style="background-color: var(--accent); padding: 12px 26px;">
+                        <i class="fas fa-search"></i>
+                        <span data-i18n="ai_port.btn_search">Cari Inspirasi</span>
                     </button>
                 </div>
+                <style>
+                    .ai-search-pill:focus-within {
+                        border-color: var(--accent) !important;
+                        box-shadow: 0 0 0 3px rgba(181, 91, 72, 0.16), var(--card-shadow) !important;
+                    }
+                    .ai-search-input:focus,
+                    .ai-search-input:focus-visible {
+                        outline: none !important;
+                        box-shadow: none !important;
+                    }
+                </style>
                 @if(!empty($aiPrompt))
                 <div class="mt-4 text-center text-sm font-medium">
-                    <span style="color: var(--text-heading);">Menampilkan hasil AI untuk:</span> <span class="italic" style="color: var(--accent);">"{{ $aiPrompt }}"</span>
+                    <span style="color: var(--text-heading);" data-i18n="ai_port.showing_for">Menampilkan hasil AI untuk:</span> <span class="italic" style="color: var(--accent);">"{{ $aiPrompt }}"</span>
                     <span class="mx-2" style="color: var(--line);">|</span>
-                    <a href="{{ route('ai-portfolio.index') }}" class="underline" style="color: var(--accent);">Reset Pencarian</a>
+                    <a href="{{ route('ai-portfolio.index') }}" class="underline" style="color: var(--accent);" data-i18n="ai_port.reset">Reset Pencarian</a>
                 </div>
                 @endif
             </form>
@@ -50,7 +63,7 @@
                class="inline-flex items-center px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 border"
                style="{{ $activeCategory === 'all' ? 'background-color: var(--accent); color: white; border-color: var(--accent);' : 'background-color: var(--card-bg); color: var(--text-lead); border-color: var(--card-border);' }}">
                 <i class="fas fa-th-large mr-2 text-xs"></i>
-                Semua
+                <span data-i18n="ai_port.all">Semua</span>
             </a>
             @foreach($categories as $category)
             <a href="{{ route('ai-portfolio.index', ['category' => $category->slug]) }}"
@@ -64,9 +77,9 @@
         {{-- Portfolio Count --}}
         <div class="mb-6 fade-up">
             <p class="text-sm" style="color: var(--muted);">
-                Menampilkan <strong style="color: var(--text-heading);">{{ $portfolios->total() }}</strong> proyek
+                <span data-i18n="portfolio.showing">Menampilkan</span> <strong style="color: var(--text-heading);">{{ $portfolios->total() }}</strong> <span data-i18n="portfolio.projects_unit">proyek</span>
                 @if($activeCategory !== 'all')
-                dalam kategori <strong style="color: var(--accent);">{{ $categories->firstWhere('slug', $activeCategory)?->name }}</strong>
+                <span data-i18n="ai_port.in_category">dalam kategori</span> <strong style="color: var(--accent);">{{ $categories->firstWhere('slug', $activeCategory)?->name }}</strong>
                 @endif
             </p>
         </div>
@@ -110,17 +123,17 @@
 {{-- CTA --}}
 <section class="py-16 border-t" style="background-color: var(--card-bg); border-color: var(--card-border);">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-up">
-        <h2 class="font-display text-3xl font-semibold mb-3" style="font-family: var(--serif); color: var(--text-heading);">
+        <h2 class="font-display text-3xl font-semibold mb-3" style="font-family: var(--serif); color: var(--text-heading);" data-i18n="ai_port.cta_title">
             Tertarik dengan Proyek Serupa?
         </h2>
-        <p class="text-sm mb-6 max-w-lg mx-auto" style="color: var(--text-lead);">
+        <p class="text-sm mb-6 max-w-lg mx-auto" style="color: var(--text-lead);" data-i18n="ai_port.cta_desc">
             Konsultasikan kebutuhan desain interior Anda bersama kami. Gratis pre-layout concept sebelum agreement.
         </p>
         <a href="{{ route('consultation.create') }}"
            class="consult-button trigger-contact-modal inline-flex items-center gap-2 px-7 py-3.5 rounded-lg text-sm font-semibold text-white transition-all duration-200 hover:opacity-90 shadow-md"
            style="background-color: var(--accent);">
             <i class="fas fa-comment-dots"></i>
-            Konsultasi Proyek
+            <span data-i18n="ai_port.cta_btn">Konsultasi Proyek</span>
         </a>
     </div>
 </section>

@@ -3,100 +3,103 @@
 @section('title', 'Kelola Portofolio')
 
 @section('content')
-<div class="bg-white rounded-3xl shadow-sm border border-[#e8e4dc] overflow-hidden">
-    
-    <div class="px-6 sm:px-8 py-5 border-b border-[#e8e4dc] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#faf8f5]">
+<div class="admin-panel">
+
+    <div class="admin-panel-header">
         <div>
-            <h2 class="font-display text-xl font-bold text-[#24211d]">Daftar Portofolio Proyek</h2>
-            <p class="text-xs text-[#777166] mt-0.5">Kelola karya arsitektur dan interior yang dipamerkan di website.</p>
+            <h2 class="admin-panel-title" data-i18n="admin.nav_portfolio">Daftar Portofolio Proyek</h2>
+            <p class="admin-panel-subtitle">Kelola karya arsitektur dan interior yang dipamerkan di website.</p>
         </div>
-        <div class="flex items-center gap-3">
-            <a href="{{ route('admin.portfolio-categories.index') }}" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 bg-[#f2f0eb] hover:bg-[#e8e4dc] text-[#24211d] text-xs font-semibold uppercase tracking-wider border border-[#d8d2c6] rounded-xl transition-all shadow-2xs">
-                <i class="fas fa-tags text-[10px] text-[#8c8477]"></i>
-                Kelola Kategori
+        <div class="admin-actions-cell">
+            <a href="{{ route('admin.portfolio-categories.index') }}" class="admin-btn-secondary">
+                <i class="fas fa-tags text-[10px]"></i>
+                <span>Kelola Kategori</span>
             </a>
-            <a href="{{ route('admin.portfolio.create') }}" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#b55b48] hover:bg-[#9c4c3b] text-white text-xs font-semibold uppercase tracking-wider rounded-xl transition-all shadow-md shadow-[#b55b48]/25">
+            <a href="{{ route('admin.portfolio.create') }}" class="admin-btn-primary">
                 <i class="fas fa-plus text-[10px]"></i>
-                Tambah Proyek
+                <span>Tambah Proyek</span>
             </a>
         </div>
     </div>
 
     <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+        <table class="admin-table">
             <thead>
-                <tr class="bg-[#f8f6f2] text-[#6b6355] text-[11px] font-semibold uppercase tracking-wider border-b border-[#e8e4dc]">
-                    <th class="px-6 py-4 w-24 text-center">Gambar</th>
-                    <th class="px-6 py-4">Judul Proyek</th>
-                    <th class="px-6 py-4">Kategori & Tipe</th>
-                    <th class="px-6 py-4">Lokasi & Tahun</th>
-                    <th class="px-6 py-4 text-right w-40">Aksi</th>
+                <tr>
+                    <th class="text-center w-24">Gambar</th>
+                    <th>Judul Proyek</th>
+                    <th>Kategori &amp; Tipe</th>
+                    <th>Lokasi &amp; Tahun</th>
+                    <th class="text-right w-36">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-[#eee9e0]">
+            <tbody>
                 @forelse($portfolios as $portfolio)
-                <tr class="hover:bg-[#faf8f5] transition-colors">
-                    <td class="px-6 py-4 text-center">
-                        <div class="w-16 h-12 rounded-xl overflow-hidden bg-[#f2f0eb] border border-[#e8e4dc] mx-auto shadow-2xs">
+                <tr>
+                    <td class="text-center">
+                        <div class="admin-thumb mx-auto">
                             <img src="{{ $portfolio->image_url }}" alt="{{ $portfolio->title }}" class="w-full h-full object-cover" loading="lazy">
                         </div>
                     </td>
-                    <td class="px-6 py-4">
-                        <div class="text-sm font-semibold text-[#24211d]">{{ Str::limit($portfolio->title, 40) }}</div>
-                        <div class="text-xs text-[#999285] font-mono mt-0.5">{{ $portfolio->slug }}</div>
+                    <td>
+                        <span class="admin-cell-title">{{ Str::limit($portfolio->title, 40) }}</span>
+                        <span class="admin-slug">{{ $portfolio->slug }}</span>
                     </td>
-                    <td class="px-6 py-4">
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#f5ecea] text-[#b55b48] border border-[#eed0cb] mb-1">
-                            {{ $portfolio->category->name ?? '-' }}
-                        </span>
-                        <div class="text-xs text-[#777166]">{{ $portfolio->project_type }}</div>
+                    <td>
+                        <span class="admin-badge admin-badge-accent mb-1">{{ $portfolio->category->name ?? '-' }}</span>
+                        <div class="admin-cell-sub mt-1">{{ $portfolio->project_type }}</div>
                     </td>
-                    <td class="px-6 py-4">
-                        <div class="text-xs font-semibold text-[#24211d] flex items-center gap-1.5">
-                            <i class="fas fa-map-marker-alt text-[#b55b48] text-[10px]"></i> 
-                            <span>{{ $portfolio->location ?? '-' }}</span>
+                    <td>
+                        <div class="admin-cell-title flex items-center gap-1.5 text-xs">
+                            <i class="fas fa-map-marker-alt text-[10px]" style="color: var(--admin-accent);"></i>
+                            {{ $portfolio->location ?? '-' }}
                         </div>
-                        <div class="text-xs text-[#777166] mt-0.5 flex items-center gap-1.5">
-                            <i class="fas fa-calendar text-[#8c8477] text-[10px]"></i> 
-                            <span>{{ $portfolio->year ?? '-' }}</span>
+                        <div class="admin-cell-sub flex items-center gap-1.5 mt-0.5">
+                            <i class="fas fa-calendar text-[10px]"></i>
+                            {{ $portfolio->year ?? '-' }}
                         </div>
                     </td>
-                    <td class="px-6 py-4 text-right space-x-1">
-                        <a href="{{ route('admin.portfolio.gallery', $portfolio) }}" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#f2f0eb] text-[#302c24] hover:bg-[#302c24] hover:text-white transition-all shadow-xs" title="Kelola Galeri Foto">
-                            <i class="fas fa-images text-xs"></i>
-                        </a>
-                        <a href="{{ route('admin.portfolio.edit', $portfolio) }}" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#f5ecea] text-[#b55b48] hover:bg-[#b55b48] hover:text-white transition-all shadow-xs" title="Edit Proyek">
-                            <i class="fas fa-edit text-xs"></i>
-                        </a>
-                        <form action="{{ route('admin.portfolio.destroy', $portfolio) }}" method="POST" class="inline-block" onsubmit="return confirm('Apakah Anda yakin ingin menghapus portofolio ini beserta gambarnya?');">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#fbf0ee] text-[#9c3623] hover:bg-[#9c3623] hover:text-white transition-all shadow-xs" title="Hapus Proyek">
-                                <i class="fas fa-trash-alt text-xs"></i>
-                            </button>
-                        </form>
+                    <td class="text-right">
+                        <div class="admin-actions-cell justify-end">
+                            <a href="{{ route('admin.portfolio.gallery', $portfolio) }}" class="admin-action-btn admin-action-gallery" title="Kelola Galeri Foto">
+                                <i class="fas fa-images"></i>
+                            </a>
+                            <a href="{{ route('admin.portfolio.edit', $portfolio) }}" class="admin-action-btn admin-action-edit" title="Edit Proyek">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <form action="{{ route('admin.portfolio.destroy', $portfolio) }}" method="POST" class="inline-block" onsubmit="return confirm('Apakah Anda yakin ingin menghapus portofolio ini beserta gambarnya?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="admin-action-btn admin-action-delete" title="Hapus Proyek">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="5" class="px-6 py-12 text-center">
-                        <i class="fas fa-images text-3xl text-[#d4cebe] mb-2 block"></i>
-                        <h3 class="text-sm font-semibold text-[#24211d] mb-1">Belum Ada Proyek</h3>
-                        <p class="text-xs text-[#777166] mb-4">Tambahkan proyek pertama Anda untuk dipamerkan ke galeri portofolio website.</p>
-                        <a href="{{ route('admin.portfolio.create') }}" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#b55b48] hover:text-[#9c4c3b]">
-                            <i class="fas fa-plus"></i> Tambah Proyek Baru
-                        </a>
+                    <td colspan="5">
+                        <div class="admin-empty-state">
+                            <i class="fas fa-images text-3xl mb-3 opacity-30"></i>
+                            <h3 class="text-sm font-semibold mb-1" style="color: var(--admin-heading);">Belum Ada Proyek</h3>
+                            <p class="text-xs mb-4" style="color: var(--admin-muted);">Tambahkan proyek pertama Anda untuk dipamerkan ke galeri portofolio website.</p>
+                            <a href="{{ route('admin.portfolio.create') }}" class="admin-btn-primary text-xs">
+                                <i class="fas fa-plus"></i> Tambah Proyek Baru
+                            </a>
+                        </div>
                     </td>
                 </tr>
                 @endforelse
             </tbody>
         </table>
     </div>
-    
+
     @if($portfolios->hasPages())
-    <div class="px-6 py-4 border-t border-[#e8e4dc] bg-[#faf8f5]">
+    <div class="admin-panel-footer">
         {{ $portfolios->links() }}
     </div>
     @endif
+
 </div>
 @endsection

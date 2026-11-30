@@ -6,108 +6,9 @@
 @section('content')
 
   {{-- ============================================================ --}}
-  {{-- SITE HEADER (Always Visible on Subpages)                     --}}
-  {{-- ============================================================ --}}
-  <header class="site-header is-subpage is-visible" id="top">
-    <a class="brand" href="{{ route('home') }}" aria-label="Pratamaid home">
-      <span class="brand-icon">P</span>
-      <span class="brand-copy">
-        <span class="brand-word">Pratama Design Studio</span>
-        <span class="brand-subtitle">Interior Design &amp; Build</span>
-      </span>
-    </a>
-
-    <nav class="desktop-nav" aria-label="Navigasi utama">
-      <a href="{{ route('home') }}" data-i18n="nav.home">Beranda</a>
-      <a class="active" href="{{ route('about') }}" data-i18n="nav.about">Tentang</a>
-      <a href="{{ route('home') }}#services" data-i18n="nav.services">Layanan</a>
-      <a href="{{ route('portfolio.index') }}" data-i18n="nav.portfolio">Portofolio</a>
-      <a href="{{ route('home') }}#contact" data-i18n="nav.contact">Kontak</a>
-    </nav>
-
-    <div class="header-actions">
-      {{-- Language Switcher (Switch-style toggle matching theme switch) --}}
-      <button class="lang-toggle-btn" id="langToggle" onclick="window.toggleLanguage && window.toggleLanguage()" type="button" role="switch" aria-checked="false" aria-label="Ganti Bahasa (ID / EN)" title="Ubah Bahasa (ID / EN)">
-        <span class="lang-slider" aria-hidden="true"></span>
-        <span class="lang-label lang-label-id">ID</span>
-        <span class="lang-label lang-label-en">EN</span>
-      </button>
-
-      {{-- Dark / Light Mode Switcher (Matching Reference: Rounded Square Button with Moon/Sun Icon) --}}
-      <button class="theme-toggle-btn" id="themeToggle" onclick="toggleTheme()" type="button" aria-label="Ganti mode gelap / terang" title="Ganti Mode Gelap / Terang">
-        <svg class="theme-icon moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-        <svg class="theme-icon sun-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="5"></circle>
-          <line x1="12" y1="1" x2="12" y2="3"></line>
-          <line x1="12" y1="21" x2="12" y2="23"></line>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-          <line x1="1" y1="12" x2="3" y2="12"></line>
-          <line x1="21" y1="12" x2="23" y2="12"></line>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </svg>
-      </button>
-
-      <a class="consult-button trigger-contact-modal" href="#contactModal">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM9 11H7V9H9V11ZM13 11H11V9H13V11ZM17 11H15V9H17V11Z"/>
-        </svg>
-        <span data-i18n="nav.consult">Konsultasi</span>
-      </a>
-
-      <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-    </div>
-  </header>
-
-  {{-- Mobile Navigation Dropdown --}}
-  <div class="mobile-menu" aria-hidden="true">
-    <div class="mobile-menu-top">
-      <div class="mobile-theme-switch-wrap">
-        <span class="mobile-theme-text" data-i18n="nav.mode_label">Mode Tampilan</span>
-        <button class="theme-toggle-btn mobile-theme-toggle" onclick="toggleTheme()" type="button" aria-label="Ganti mode gelap / terang">
-          <svg class="theme-icon moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg class="theme-icon sun-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-      </div>
-      <div class="mobile-theme-switch-wrap" style="margin-top: 14px;">
-        <span class="mobile-theme-text" data-i18n="nav.lang_label">Pilihan Bahasa</span>
-        <button class="lang-toggle-btn mobile-lang-toggle" onclick="window.toggleLanguage && window.toggleLanguage()" type="button" role="switch" aria-checked="false" aria-label="Ganti Bahasa (ID / EN)" title="Ubah Bahasa (ID / EN)">
-          <span class="lang-slider" aria-hidden="true"></span>
-          <span class="lang-label lang-label-id">ID</span>
-          <span class="lang-label lang-label-en">EN</span>
-        </button>
-      </div>
-    </div>
-    <nav aria-label="Navigasi mobile">
-      <a href="{{ route('home') }}" data-i18n="nav.home">Beranda</a>
-      <a href="{{ route('about') }}" data-i18n="nav.about">Tentang Kami</a>
-      <a href="{{ route('home') }}#services" data-i18n="nav.services">Layanan</a>
-      <a href="{{ route('portfolio.index') }}" data-i18n="nav.portfolio">Portofolio</a>
-      <a href="{{ route('home') }}#contact" data-i18n="nav.contact">Kontak</a>
-    </nav>
-  </div>
-
-  {{-- ============================================================ --}}
   {{-- MAIN ABOUT CONTENT (4 SCREENSHOT BLOCKS)                     --}}
   {{-- ============================================================ --}}
-  <main class="about-standalone-content section-pad" style="max-width: 1200px; margin: 0 auto; padding-top: 110px; padding-bottom: 70px; padding-left: 24px; padding-right: 24px;">
+  <main class="about-standalone-content section-pad" style="max-width: 1200px; margin: 0 auto; padding-top: 40px; padding-bottom: 70px; padding-left: 24px; padding-right: 24px;">
 
     {{-- Main Page Title: Tentang Kami --}}
     <div class="about-heading reveal" style="margin-bottom: 36px;">
@@ -120,13 +21,17 @@
     <div class="about-profile-grid reveal">
       <div class="about-profile-text">
         <p class="section-kicker" data-i18n="about.profile_tag">PROFIL PERUSAHAAN</p>
-        <h2 class="about-company-name" data-i18n="about.profile_title">PT Pratama Berkah Utama</h2>
+        <h2 class="about-company-name">{{ $company->company_name ?? 'PT Pratama Berkah Utama' }}</h2>
         <div class="about-divider-bar"></div>
         
         <div class="about-paragraphs">
-          <p data-i18n="about.p1"><strong>Pratama Design Studio</strong> adalah brand dari PT Pratama Berkah Utama, perusahaan yang bergerak di bidang <em>interior &amp; exterior design &amp; build</em>. Berdiri sejak tahun 2021 dan berkantor di Jakarta, Indonesia.</p>
-          <p data-i18n="about.p2">Kami menyediakan layanan lengkap mulai dari konsultasi fit-out, perencanaan proyek, manajemen anggaran, visualisasi 3D digital, proses produksi custom interior, hingga pelaksanaan fit-out dan renovasi secara end-to-end.</p>
-          <p data-i18n="about.p3">Dengan pengalaman menangani berbagai jenis proyek — landed house, apartment, F&amp;B, booth, dan office — kami hadir sebagai mitra terpercaya untuk mewujudkan ruang impian Anda dengan standar kualitas tinggi.</p>
+          @if(filled($company?->about_description))
+            <p>{!! nl2br(e($company->about_description)) !!}</p>
+          @else
+            <p data-i18n="about.p1"><strong>Pratama Design Studio</strong> adalah brand dari PT Pratama Berkah Utama, perusahaan yang bergerak di bidang <em>interior &amp; exterior design &amp; build</em>. Berdiri sejak tahun 2021 dan berkantor di Jakarta, Indonesia.</p>
+            <p data-i18n="about.p2">Kami menyediakan layanan lengkap mulai dari konsultasi fit-out, perencanaan proyek, manajemen anggaran, visualisasi 3D digital, proses produksi custom interior, hingga pelaksanaan fit-out dan renovasi secara end-to-end.</p>
+            <p data-i18n="about.p3">Dengan pengalaman menangani berbagai jenis proyek — landed house, apartment, F&amp;B, booth, dan office — kami hadir sebagai mitra terpercaya untuk mewujudkan ruang impian Anda dengan standar kualitas tinggi.</p>
+          @endif
         </div>
 
         {{-- Quick Facts Badges (2x2 Grid) --}}
@@ -173,8 +78,8 @@
       {{-- Stats Showcase Card --}}
       <div class="about-profile-card">
         <div class="about-brand-box">
-          <div class="about-brand-icon">P</div>
-          <h3 class="about-brand-title">Pratama Design Studio</h3>
+          <div class="about-brand-icon">{{ strtoupper(substr($company->brand_name ?? 'P', 0, 1)) }}</div>
+          <h3 class="about-brand-title">{{ $company->brand_name ?? 'Pratama Design Studio' }}</h3>
           <p class="about-brand-sub" data-i18n="about.badge_sub">INTERIOR · EXTERIOR · DESIGN &amp; BUILD</p>
         </div>
         <div class="about-stats-row">
@@ -212,9 +117,13 @@
           </div>
           <h3 class="vision-card-title" data-i18n="about.vis_title">Visi</h3>
           <div class="vision-line"></div>
-          <p class="vision-card-desc" data-i18n="about.vis_desc">
-            Menjadi perusahaan desain interior terpercaya yang tidak hanya mengutamakan estetika, tetapi juga fungsionalitas ruang bagi pemiliknya — menghadirkan karya yang bertahan lama, bermakna, dan mencerminkan kepribadian penghuninya.
-          </p>
+          @if(filled($company?->vision))
+            <p class="vision-card-desc">{{ $company->vision }}</p>
+          @else
+            <p class="vision-card-desc" data-i18n="about.vis_desc">
+              Menjadi perusahaan desain interior terpercaya yang tidak hanya mengutamakan estetika, tetapi juga fungsionalitas ruang bagi pemiliknya — menghadirkan karya yang bertahan lama, bermakna, dan mencerminkan kepribadian penghuninya.
+            </p>
+          @endif
         </div>
 
         {{-- Card 2: Misi --}}
@@ -224,9 +133,13 @@
           </div>
           <h3 class="vision-card-title" data-i18n="about.mis_title">Misi</h3>
           <div class="vision-line"></div>
-          <p class="vision-card-desc" data-i18n="about.mis_desc">
-            Memahami kebutuhan klien secara mendalam dan menerjemahkannya menjadi desain yang menarik, praktis, fungsional, dan sesuai dengan anggaran yang tersedia — dengan komunikasi yang transparan sepanjang proses.
-          </p>
+          @if(filled($company?->mission))
+            <p class="vision-card-desc">{!! nl2br(e($company->mission)) !!}</p>
+          @else
+            <p class="vision-card-desc" data-i18n="about.mis_desc">
+              Memahami kebutuhan klien secara mendalam dan menerjemahkannya menjadi desain yang menarik, praktis, fungsional, dan sesuai dengan anggaran yang tersedia — dengan komunikasi yang transparan sepanjang proses.
+            </p>
+          @endif
         </div>
       </div>
     </div>

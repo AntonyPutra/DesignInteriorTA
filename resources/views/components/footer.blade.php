@@ -63,6 +63,25 @@
 </dialog>
 
 {{-- 4-Column Luxury Footer --}}
+@php
+  $ftBrand = $companyProfile->brand_name ?? 'Pratama Design Studio';
+  $ftCompany = $companyProfile->company_name ?? 'PT Pratama Berkah Utama';
+  $ftDesc = filled($companyProfile?->short_description)
+      ? $companyProfile->short_description
+      : 'Pratama Design Studio & Build spesialis konsultasi interior dan eksterior, desain arsitektur, perencanaan tata ruang, produksi custom workshop, dan renovasi di Jakarta.';
+  $ftLogo = (!empty($companyProfile?->logo) && \Illuminate\Support\Facades\Storage::disk('public')->exists($companyProfile->logo))
+      ? $companyProfile->logo_url
+      : asset('assets/images/logo-mark.png') . '?v=3';
+  $ftAddress = filled($companyProfile?->address) ? $companyProfile->address : 'Puri Orchard Apt. Orange Grove 21/09, Jakarta Barat 11740';
+  $ftWhatsapp = filled($companyProfile?->whatsapp) ? $companyProfile->whatsapp : '+62 822 1364 1995';
+  $ftWaDigits = preg_replace('/[^0-9]/', '', $ftWhatsapp) ?: '6282213641995';
+  $ftEmail = filled($companyProfile?->email) ? $companyProfile->email : 'pratamadsb@gmail.com';
+  $ftInstagram = filled($companyProfile?->instagram) ? $companyProfile->instagram : 'https://instagram.com/pratamaid.studio';
+  $ftWebsite = filled($companyProfile?->website) ? $companyProfile->website : 'https://pratamadesign.com';
+  $ftCopyright = filled($companyProfile?->footer_text)
+      ? $companyProfile->footer_text
+      : '© ' . date('Y') . ' ' . $ftCompany . '. All rights reserved.';
+@endphp
 <footer class="contact-footer" id="contact" aria-labelledby="contact-title">
   <div class="contact-footer-inner">
 
@@ -70,23 +89,22 @@
     <div class="footer-col footer-col-brand reveal">
       <div class="brand-badge-row">
         <span class="brand-icon-sm">
-          <img src="{{ asset('assets/images/logo-mark.png') }}?v=3"
+          <img src="{{ $ftLogo }}"
             onerror="this.onerror=null; this.src='/assets/images/logo-mark.png?v=3';"
-            alt="Pratama Design Studio"
+            alt="{{ $ftBrand }}"
             class="h-8 md:h-9 w-auto object-contain block">
         </span>
         <div class="brand-title-wrap">
-          <strong id="contact-title" class="brand-main-title">Pratama Design Studio</strong>
-          <span class="brand-sub-title">PT Pratama Berkah Utama</span>
+          <strong id="contact-title" class="brand-main-title">{{ $ftBrand }}</strong>
+          <span class="brand-sub-title">{{ $ftCompany }}</span>
         </div>
       </div>
       <p class="brand-desc">
-        Pratama Design Studio &amp; Build spesialis konsultasi interior dan eksterior, desain arsitektur, perencanaan
-        tata ruang, produksi custom workshop, dan renovasi di Jakarta.
+        {{ $ftDesc }}
       </p>
-      <div class="social-icon-row" aria-label="Media Sosial & Portofolio Pratama">
-        <a href="https://instagram.com/pratamaid.studio" target="_blank" rel="noopener noreferrer"
-          class="social-circle-btn" aria-label="Instagram Pratama">
+      <div class="social-icon-row" aria-label="Media Sosial & Portofolio {{ $ftBrand }}">
+        <a href="{{ $ftInstagram }}" target="_blank" rel="noopener noreferrer"
+          class="social-circle-btn" aria-label="Instagram {{ $ftBrand }}">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -94,8 +112,8 @@
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
           </svg>
         </a>
-        <a href="https://pratamadesign.com" target="_blank" rel="noopener noreferrer" class="social-circle-btn"
-          aria-label="Website Resmi Pratama">
+        <a href="{{ $ftWebsite }}" target="_blank" rel="noopener noreferrer" class="social-circle-btn"
+          aria-label="Website Resmi {{ $ftBrand }}">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
@@ -108,7 +126,7 @@
 
     <!-- Column 2: Menu Utama -->
     <div class="footer-col footer-col-menu reveal">
-      <h3 class="footer-col-title">Menu Utama</h3>
+      <h3 class="footer-col-title" data-i18n="footer.menu_title">Menu Utama</h3>
       <div class="footer-title-bar"></div>
       <ul class="footer-menu-list">
         <li><a href="{{ route('home') }}"><span class="menu-chevron">&gt;</span> Home</a></li>
@@ -125,7 +143,7 @@
 
     <!-- Column 3: Hubungi Kami -->
     <div class="footer-col footer-col-contact reveal">
-      <h3 class="footer-col-title">Hubungi Kami</h3>
+      <h3 class="footer-col-title" data-i18n="footer.contact_title">Hubungi Kami</h3>
       <div class="footer-title-bar"></div>
       <div class="contact-info-list">
         <div class="contact-info-item">
@@ -137,11 +155,11 @@
             </svg>
           </span>
           <div class="info-content">
-            <span>Puri Orchard Apt. Orange Grove 21/09, Jakarta Barat 11740</span>
+            <span>{{ $ftAddress }}</span>
           </div>
         </div>
 
-        <a href="https://wa.me/6282213641995" target="_blank" rel="noopener noreferrer"
+        <a href="https://wa.me/{{ $ftWaDigits }}" target="_blank" rel="noopener noreferrer"
           class="contact-info-item contact-info-link">
           <span class="info-icon" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -152,11 +170,11 @@
             </svg>
           </span>
           <div class="info-content">
-            <span>WhatsApp / Telepon: +62 822 1364 1995</span>
+            <span>WhatsApp / Telepon: {{ $ftWhatsapp }}</span>
           </div>
         </a>
 
-        <a href="mailto:pratamadsb@gmail.com" class="contact-info-item contact-info-link">
+        <a href="mailto:{{ $ftEmail }}" class="contact-info-item contact-info-link">
           <span class="info-icon" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
@@ -165,7 +183,7 @@
             </svg>
           </span>
           <div class="info-content">
-            <span>Email: pratamadsb@gmail.com</span>
+            <span>Email: {{ $ftEmail }}</span>
           </div>
         </a>
 
@@ -186,7 +204,7 @@
 
     <!-- Column 4: Lokasi Kami (Map) -->
     <div class="footer-col footer-col-location reveal">
-      <h3 class="footer-col-title">Lokasi Kami</h3>
+      <h3 class="footer-col-title" data-i18n="footer.location_title">Lokasi Kami</h3>
       <div class="footer-title-bar"></div>
       <div class="map-card-container">
         <a href="https://maps.google.com/?q=Puri+Orchard+Apartment+Jakarta" target="_blank" rel="noopener noreferrer"
@@ -210,7 +228,7 @@
 
   <!-- Sub-Footer Copyright Bar -->
   <div class="footer-bottom-bar">
-    <p class="copyright-text">&copy; {{ date('Y') }} PT Pratama Berkah Utama. All rights reserved.</p>
+    <p class="copyright-text">{{ $ftCopyright }}</p>
     <p class="tagline-text">Interior &amp; Exterior Design and Build &middot; Jakarta</p>
   </div>
 

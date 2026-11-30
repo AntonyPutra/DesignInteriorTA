@@ -178,51 +178,54 @@
                 </div>
             </div>
 
-            <div class="fade-up rounded-2xl p-7 border" style="background-color: var(--card-bg); border-color: var(--card-border); box-shadow: var(--card-shadow);">
-                <h3 class="font-semibold text-base mb-5" style="font-family: var(--serif); font-size: 1.25rem; color: var(--text-heading);">Hubungi Kami Langsung</h3>
+            <div class="fade-up rounded-2xl p-7 border" style="background-color: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12); box-shadow: 0 8px 32px rgba(0,0,0,0.3);">
+                <h3 class="font-semibold mb-5" style="font-family: var(--serif); font-size: 1.25rem; color: #f5f0e8;">Hubungi Kami Langsung</h3>
 
                 <div class="space-y-3">
+                    {{-- WhatsApp --}}
                     <a href="https://wa.me/6282213641995?text=Halo%20Pratama%20Design%20Studio%2C%20saya%20ingin%20konsultasi%20desain%20interior."
                        target="_blank" rel="noopener noreferrer"
                        class="flex items-center gap-4 p-4 rounded-xl transition-all duration-200 hover:-translate-y-0.5 group border"
-                       style="background-color: rgba(37,211,102,0.08); border-color: rgba(37,211,102,0.25);">
+                       style="background-color: rgba(37,211,102,0.12); border-color: rgba(37,211,102,0.3);">
                         <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm"
                              style="background-color: #25D366;">
                             <i class="fab fa-whatsapp text-white text-lg"></i>
                         </div>
-                        <div class="flex-1">
-                            <div class="text-xs font-medium text-green-600 mb-0.5">WhatsApp</div>
-                            <div class="text-sm font-semibold" style="color: var(--text-heading);">+62 822 1364 1995</div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-xs font-medium mb-0.5" style="color: #4ade80;">WhatsApp</div>
+                            <div class="text-sm font-semibold truncate" style="color: #f5f0e8;">+62 822 1364 1995</div>
                         </div>
-                        <i class="fas fa-arrow-right text-xs text-green-500 transition-transform duration-200 group-hover:translate-x-1"></i>
+                        <i class="fas fa-arrow-right text-xs flex-shrink-0" style="color: #4ade80; transition: transform 0.2s;"></i>
                     </a>
 
+                    {{-- Form Konsultasi --}}
                     <a href="{{ route('consultation.create') }}"
-                       class="consult-button trigger-contact-modal flex items-center gap-4 p-4 rounded-xl transition-all duration-200 hover:-translate-y-0.5 group border"
-                       style="background-color: rgba(181,91,72,0.08); border-color: rgba(181,91,72,0.25);">
+                       class="trigger-contact-modal flex items-center gap-4 p-4 rounded-xl transition-all duration-200 hover:-translate-y-0.5 group border"
+                       style="background-color: rgba(181,91,72,0.15); border-color: rgba(181,91,72,0.35);">
                         <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm"
                              style="background-color: var(--accent);">
                             <i class="fas fa-file-alt text-white"></i>
                         </div>
-                        <div class="flex-1">
-                            <div class="text-xs font-medium mb-0.5" style="color: var(--accent);">Form Konsultasi</div>
-                            <div class="text-sm font-semibold" style="color: var(--text-heading);">Isi Form Detail Proyek</div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-xs font-medium mb-0.5" style="color: #f7a696;">Form Konsultasi</div>
+                            <div class="text-sm font-semibold truncate" style="color: #f5f0e8;">Isi Form Detail Proyek</div>
                         </div>
-                        <i class="fas fa-arrow-right text-xs transition-transform duration-200 group-hover:translate-x-1" style="color: var(--accent);"></i>
+                        <i class="fas fa-arrow-right text-xs flex-shrink-0 transition-transform duration-200 group-hover:translate-x-1" style="color: var(--accent);"></i>
                     </a>
 
+                    {{-- Email --}}
                     <a href="mailto:pratamadsb@gmail.com"
                        class="flex items-center gap-4 p-4 rounded-xl transition-all duration-200 hover:-translate-y-0.5 group border"
-                       style="background-color: var(--paper); border-color: var(--line);">
+                       style="background-color: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1);">
                         <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm"
-                             style="background-color: var(--brown-deep);">
+                             style="background-color: rgba(255,255,255,0.15);">
                             <i class="fas fa-envelope text-white text-sm"></i>
                         </div>
-                        <div class="flex-1">
-                            <div class="text-xs font-medium mb-0.5" style="color: var(--muted);">Email</div>
-                            <div class="text-sm font-semibold" style="color: var(--text-heading);">pratamadsb@gmail.com</div>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-xs font-medium mb-0.5" style="color: rgba(255,255,255,0.5);">Email</div>
+                            <div class="text-sm font-semibold truncate" style="color: #f5f0e8;">pratamadsb@gmail.com</div>
                         </div>
-                        <i class="fas fa-arrow-right text-xs transition-transform duration-200 group-hover:translate-x-1" style="color: var(--muted);"></i>
+                        <i class="fas fa-arrow-right text-xs flex-shrink-0" style="color: rgba(255,255,255,0.4); transition: transform 0.2s;"></i>
                     </a>
                 </div>
             </div>

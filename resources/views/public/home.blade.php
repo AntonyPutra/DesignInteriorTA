@@ -1,97 +1,13 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'pratamaid.')
 @section('meta_description', 'Pratamaid - interior & exterior design and build studio in Jakarta.')
 
 @section('content')
 
-  {{-- Top Sticky Header (Hidden initially on top of hero, appears on scroll to About Us) --}}
-  <header class="site-header" id="top">
-    <a class="brand" href="#top" aria-label="Pratamaid home">
-      <span class="brand-icon">P</span>
-      <span class="brand-copy">
-        <span class="brand-word">Pratama Design Studio</span>
-        <span class="brand-subtitle">Interior Design &amp; Build</span>
-      </span>
-    </a>
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a class="active" href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#pricing">Cost Estimator</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="header-actions">
-      {{-- Dark / Light Mode Switcher (Matching Reference: Rounded Square Button with Moon/Sun Icon) --}}
-      <button class="theme-toggle-btn" id="themeToggle" onclick="toggleTheme()" type="button" aria-label="Ganti mode gelap / terang" title="Ganti Mode Gelap / Terang">
-        {{-- Moon Icon (shown in Light Mode to switch to Dark) --}}
-        <svg class="theme-icon moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-        {{-- Sun Icon (shown in Dark Mode to switch to Light) --}}
-        <svg class="theme-icon sun-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="5"></circle>
-          <line x1="12" y1="1" x2="12" y2="3"></line>
-          <line x1="12" y1="21" x2="12" y2="23"></line>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-          <line x1="1" y1="12" x2="3" y2="12"></line>
-          <line x1="21" y1="12" x2="23" y2="12"></line>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </svg>
-      </button>
-
-      <a class="consult-button trigger-contact-modal" href="#contact">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM9 11H7V9H9V11ZM13 11H11V9H13V11ZM17 11H15V9H17V11Z"/>
-        </svg>
-        <span>Konsultasi</span>
-      </a>
-
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-    </div>
-  </header>
-
-  {{-- Mobile Navigation Dropdown --}}
-  <div class="mobile-menu" aria-hidden="true">
-    <div class="mobile-menu-top">
-      <div class="mobile-theme-switch-wrap">
-        <span class="mobile-theme-text">Mode Tampilan</span>
-        <button class="theme-toggle-btn mobile-theme-toggle" onclick="toggleTheme()" type="button" aria-label="Ganti mode gelap / terang">
-          <svg class="theme-icon moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg class="theme-icon sun-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-      </div>
-    </div>
-    <nav aria-label="Mobile navigation">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#pricing">Cost Estimator</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-
   <main>
     {{-- ============================================================ --}}
-    {{-- HERO SECTION â€” Split Screen                                   --}}
+    {{-- HERO SECTION Ã¢â‚¬â€ Split Screen                                   --}}
     {{-- ============================================================ --}}
     <section class="hero" id="home" aria-labelledby="hero-title">
 
@@ -106,7 +22,7 @@
           <div class="hero-main-copy">
             <p class="hero-eyebrow" data-i18n="hero.eyebrow">PT Pratama Berkah Utama</p>
             <h1 id="hero-title">Pratama<br><span data-i18n="hero.title_sub">Design Studio</span></h1>
-            <p class="hero-desc" data-i18n="hero.desc">Mewujudkan ruang yang harmonis â€” menyatukan estetika yang indah dengan fungsi yang nyaman untuk kehidupan sehari-hari.</p>
+            <p class="hero-desc" data-i18n="hero.desc">Mewujudkan ruang yang harmonis Ã¢â‚¬â€ menyatukan estetika yang indah dengan fungsi yang nyaman untuk kehidupan sehari-hari.</p>
           </div>
 
           <div class="hero-footer">
@@ -143,7 +59,7 @@
       <div class="about-grid">
         <div class="about-copy reveal">
           <p class="lead" data-i18n="about.lead">Pratama Design Studio &amp; Build adalah studio desain interior dan eksterior yang berfokus pada konsultasi, perencanaan, produksi, fit-out, hingga renovasi.</p>
-          <p data-i18n="about.desc">Kami hadir untuk menciptakan ruang yang mendukung kebutuhan dan gaya hidup pengguna — memadukan karakter visual yang kuat dengan fungsi yang praktis. Berbasis di Jakarta, tim kami menangani proyek residensial, ritel, F&amp;B, dan perkantoran, didukung oleh workshop dan fasilitas produksi milik sendiri.</p>
+          <p data-i18n="about.desc">Kami hadir untuk menciptakan ruang yang mendukung kebutuhan dan gaya hidup pengguna â€” memadukan karakter visual yang kuat dengan fungsi yang praktis. Berbasis di Jakarta, tim kami menangani proyek residensial, ritel, F&amp;B, dan perkantoran, didukung oleh workshop dan fasilitas produksi milik sendiri.</p>
           <div class="about-values">
             <span data-i18n="about.v1">Profesionalisme</span>
             <span data-i18n="about.v2">Integritas</span>
@@ -248,7 +164,7 @@
               </div>
               <div class="project-meta">
                 <p>{{ $p->title }}</p>
-                <span>{{ $p->location ? $p->location . ' · ' : '' }}{{ $p->category->name ?? 'Portfolio' }}</span>
+                <span>{{ $p->location ? $p->location . ' Â· ' : '' }}{{ $p->category->name ?? 'Portfolio' }}</span>
               </div>
             </a>
           @endforeach
@@ -258,7 +174,7 @@
               <img src="{{ asset('assets/images/p-landed-05.jpg') }}" alt="Full House Jelambar" loading="lazy" />
               <div class="card-overlay"><span class="card-overlay-label" data-i18n="portfolio.overlay">Selengkapnya</span></div>
             </div>
-            <div class="project-meta"><p>Full House</p><span>Jelambar Â· Landed House</span></div>
+            <div class="project-meta"><p>Full House</p><span>Jelambar Ã‚Â· Landed House</span></div>
           </a>
 
           <a href="{{ route('portfolio.index') }}" class="project-card card-visible" aria-label="Master Bedroom Cengkareng">
@@ -266,7 +182,7 @@
               <img src="{{ asset('assets/images/p-landed-03.jpg') }}" alt="Master Bedroom Cengkareng" loading="lazy" />
               <div class="card-overlay"><span class="card-overlay-label" data-i18n="portfolio.overlay">Selengkapnya</span></div>
             </div>
-            <div class="project-meta"><p>Master Bedroom</p><span>Cengkareng Â· Landed House</span></div>
+            <div class="project-meta"><p>Master Bedroom</p><span>Cengkareng Ã‚Â· Landed House</span></div>
           </a>
 
           <a href="{{ route('portfolio.index') }}" class="project-card card-visible" aria-label="Pent House Karawaci">
@@ -274,7 +190,7 @@
               <img src="{{ asset('assets/images/p-apartment-03.jpg') }}" alt="Pent House Karawaci" loading="lazy" />
               <div class="card-overlay"><span class="card-overlay-label" data-i18n="portfolio.overlay">Selengkapnya</span></div>
             </div>
-            <div class="project-meta"><p>Pent House</p><span>Karawaci Â· Apartment</span></div>
+            <div class="project-meta"><p>Pent House</p><span>Karawaci Ã‚Â· Apartment</span></div>
           </a>
 
           <a href="{{ route('portfolio.index') }}" class="project-card card-visible" aria-label="KATA Kopi PIK">
@@ -282,7 +198,7 @@
               <img src="{{ asset('assets/images/p-fnb-02.jpg') }}" alt="KATA Kopi PIK" loading="lazy" />
               <div class="card-overlay"><span class="card-overlay-label" data-i18n="portfolio.overlay">Selengkapnya</span></div>
             </div>
-            <div class="project-meta"><p>KATA Kopi</p><span>PIK Â· F&amp;B</span></div>
+            <div class="project-meta"><p>KATA Kopi</p><span>PIK Ã‚Â· F&amp;B</span></div>
           </a>
 
           <a href="{{ route('portfolio.index') }}" class="project-card card-visible" aria-label="G-Power Exhibition Booth">
@@ -290,7 +206,7 @@
               <img src="{{ asset('assets/images/p-booth-02.jpg') }}" alt="G-Power Exhibition Booth" loading="lazy" />
               <div class="card-overlay"><span class="card-overlay-label" data-i18n="portfolio.overlay">Selengkapnya</span></div>
             </div>
-            <div class="project-meta"><p>G-Power Booth</p><span>ICE BSD Â· Booth</span></div>
+            <div class="project-meta"><p>G-Power Booth</p><span>ICE BSD Ã‚Â· Booth</span></div>
           </a>
 
           <a href="{{ route('portfolio.index') }}" class="project-card card-visible" aria-label="Lobby Lift DPR Jakarta">
@@ -298,7 +214,7 @@
               <img src="{{ asset('assets/images/p-office-01.jpg') }}" alt="Lobby Lift DPR Jakarta" loading="lazy" />
               <div class="card-overlay"><span class="card-overlay-label" data-i18n="portfolio.overlay">Selengkapnya</span></div>
             </div>
-            <div class="project-meta"><p>Lobby Lift DPR</p><span>Jakarta Â· Office</span></div>
+            <div class="project-meta"><p>Lobby Lift DPR</p><span>Jakarta Ã‚Â· Office</span></div>
           </a>
         @endif
       </div>
@@ -392,7 +308,7 @@
     </section>
 
     {{-- ============================================================ --}}
-    {{-- 7. TESTIMONIALS â€” Kata Klien Kami                             --}}
+    {{-- 7. TESTIMONIALS Ã¢â‚¬â€ Kata Klien Kami                             --}}
     {{-- ============================================================ --}}
     <section class="testimonials-section section-pad" id="testimonials" aria-labelledby="testi-title">
       <div class="testi-inner">
@@ -410,36 +326,36 @@
 
             <article class="testi-card">
               <div class="testi-stars" aria-label="5 bintang">
-                â˜…â˜…â˜…â˜…â˜…
+                Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦
               </div>
               <blockquote class="testi-quote" data-i18n="testi.q1">"Kami sangat puas dengan hasil desain ruang tamu kami. Tim Pratama benar-benar memahami keinginan kami dan menghadirkan ruang yang elegan, nyaman, dan fungsional sesuai budget yang disepakati."</blockquote>
               <div class="testi-author">
                 <span class="testi-name">Budi &amp; Rini Santoso</span>
-                <span class="testi-service">Full House Â· Landed House</span>
+                <span class="testi-service">Full House Ã‚Â· Landed House</span>
                 <span class="testi-date">Februari 2024</span>
               </div>
             </article>
 
             <article class="testi-card testi-card-featured">
               <div class="testi-stars" aria-label="5 bintang">
-                â˜…â˜…â˜…â˜…â˜…
+                Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦
               </div>
               <blockquote class="testi-quote" data-i18n="testi.q2">"Prosesnya sangat terstruktur dari awal hingga akhir. Visualisasi 3D yang diberikan sangat membantu kami membayangkan hasilnya sebelum konstruksi dimulai. Hasilnya melebihi ekspektasi!"</blockquote>
               <div class="testi-author">
                 <span class="testi-name">Hendri Kurniawan</span>
-                <span class="testi-service">Master Bedroom Â· Cengkareng</span>
+                <span class="testi-service">Master Bedroom Ã‚Â· Cengkareng</span>
                 <span class="testi-date">Mei 2024</span>
               </div>
             </article>
 
             <article class="testi-card">
               <div class="testi-stars" aria-label="5 bintang">
-                â˜…â˜…â˜…â˜…â˜…
+                Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦
               </div>
               <blockquote class="testi-quote" data-i18n="testi.q3">"Komunikasi tim sangat baik dan responsif. Mereka selalu memberikan laporan perkembangan pekerjaan setiap harinya. Sangat puas dengan hasilnya!"</blockquote>
               <div class="testi-author">
                 <span class="testi-name">Anita Wijaya</span>
-                <span class="testi-service">Coffee Shop Â· F&amp;B</span>
+                <span class="testi-service">Coffee Shop Ã‚Â· F&amp;B</span>
                 <span class="testi-date">Agustus 2024</span>
               </div>
             </article>
@@ -451,36 +367,36 @@
 
             <article class="testi-card">
               <div class="testi-stars" aria-label="5 bintang">
-                â˜…â˜…â˜…â˜…â˜…
+                Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦
               </div>
               <blockquote class="testi-quote" data-i18n="testi.q4">"Pratama Design Studio mengubah ruang kantor kami menjadi tempat yang produktif dan representatif. Desainnya modern dan profesional, sangat sesuai dengan identitas perusahaan kami."</blockquote>
               <div class="testi-author">
                 <span class="testi-name">Direktur PT Sarana Maju</span>
-                <span class="testi-service">Office Renovation Â· Jakarta</span>
+                <span class="testi-service">Office Renovation Ã‚Â· Jakarta</span>
                 <span class="testi-date">Oktober 2023</span>
               </div>
             </article>
 
             <article class="testi-card">
               <div class="testi-stars" aria-label="5 bintang">
-                â˜…â˜…â˜…â˜…â˜…
+                Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦
               </div>
               <blockquote class="testi-quote" data-i18n="testi.q5">"Saya rekomendasikan Pratama untuk siapa saja yang mencari interior premium dengan harga yang masuk akal. Material yang digunakan berkualitas tinggi dan finishing-nya sangat rapi."</blockquote>
               <div class="testi-author">
                 <span class="testi-name">Kevin Tandjaya</span>
-                <span class="testi-service">Pent House Â· Apartment</span>
+                <span class="testi-service">Pent House Ã‚Â· Apartment</span>
                 <span class="testi-date">Januari 2024</span>
               </div>
             </article>
 
             <article class="testi-card testi-card-featured">
               <div class="testi-stars" aria-label="5 bintang">
-                â˜…â˜…â˜…â˜…â˜…
+                Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦
               </div>
               <blockquote class="testi-quote" data-i18n="testi.q6">"Workshop mandiri mereka adalah nilai tambah yang besar! Furnitur custom yang diproduksi sangat presisi dan sesuai gambar teknis. Tidak ada celah antara desain dan hasil akhirnya."</blockquote>
               <div class="testi-author">
                 <span class="testi-name">Melissa Hartono</span>
-                <span class="testi-service">Full House Â· Jelambar</span>
+                <span class="testi-service">Full House Ã‚Â· Jelambar</span>
                 <span class="testi-date">Maret 2024</span>
               </div>
             </article>
@@ -492,31 +408,31 @@
 
             <article class="testi-card">
               <div class="testi-stars" aria-label="5 bintang">
-                â˜…â˜…â˜…â˜…â˜…
+                Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦
               </div>
               <blockquote class="testi-quote" data-i18n="testi.q7">"Stand pameran kami di ICE BSD mendapat perhatian luar biasa berkat desain Pratama yang menonjol dan fungsional. Mereka sangat profesional dalam mengelola proyek dengan tenggat waktu yang ketat."</blockquote>
               <div class="testi-author">
                 <span class="testi-name">Tim G-Power Indonesia</span>
-                <span class="testi-service">Exhibition Booth Â· ICE BSD</span>
+                <span class="testi-service">Exhibition Booth Ã‚Â· ICE BSD</span>
                 <span class="testi-date">September 2023</span>
               </div>
             </article>
 
             <article class="testi-card">
               <div class="testi-stars" aria-label="5 bintang">
-                â˜…â˜…â˜…â˜…â˜…
+                Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦
               </div>
               <blockquote class="testi-quote" data-i18n="testi.q8">"Detail perhatian mereka luar biasa. Setiap sudut ruangan diperhatikan dengan baik. Dari pemilihan warna hingga pencahayaan, semuanya kohesif dan menciptakan suasana yang hangat."</blockquote>
               <div class="testi-author">
                 <span class="testi-name">Sari Dewi Rahayu</span>
-                <span class="testi-service">Residential Â· Karawaci</span>
+                <span class="testi-service">Residential Ã‚Â· Karawaci</span>
                 <span class="testi-date">Juli 2024</span>
               </div>
             </article>
 
             <article class="testi-card">
               <div class="testi-stars" aria-label="5 bintang">
-                â˜…â˜…â˜…â˜…â˜…
+                Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦
               </div>
               <blockquote class="testi-quote" data-i18n="testi.q9">"Mulai dari konsultasi hingga serah terima kunci, semuanya berjalan lancar. Tim yang ramah, berpengalaman, dan sangat mendengarkan keinginan klien. Akan menggunakan jasa mereka lagi!"</blockquote>
               <div class="testi-author">
@@ -657,7 +573,7 @@
         </div>
         <button type="submit" class="btn-modal-submit">
           <span>Kirim Pesan Konsultasi</span>
-          <span aria-hidden="true">→</span>
+          <span aria-hidden="true">â†’</span>
         </button>
       </form>
       <div id="formSuccessToast" class="form-toast" hidden>
@@ -670,172 +586,5 @@
     </div>
   </dialog>
 
-  {{-- ============================================================ --}}
-  {{-- 10. 4-COLUMN CONTACT & FOOTER SECTION                         --}}
-  {{-- ============================================================ --}}
-  <footer class="contact-footer" id="contact" aria-labelledby="contact-title">
-    <div class="contact-footer-inner">
-      
-      <!-- Column 1: Brand Info & Social Media -->
-      <div class="footer-col footer-col-brand reveal">
-        <div class="brand-badge-row">
-          <span class="brand-icon-sm">P</span>
-          <div class="brand-title-wrap">
-            <strong id="contact-title" class="brand-main-title">Pratama Design Studio</strong>
-            <span class="brand-sub-title">PT Pratama Berkah Utama</span>
-          </div>
-        </div>
-        <p class="brand-desc">
-          Pratama Design Studio &amp; Build spesialis konsultasi interior dan eksterior, desain arsitektur, perencanaan tata ruang, produksi custom workshop, dan renovasi di Jakarta.
-        </p>
-        <div class="social-icon-row" aria-label="Media Sosial Pratama">
-          <a href="https://instagram.com/pratamaid.studio" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="Instagram">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-          </a>
-          <a href="https://wa.me/6282213641995" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="WhatsApp">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-            </svg>
-          </a>
-          <a href="mailto:pratamadsb@gmail.com" class="social-circle-btn" aria-label="Email">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-          </a>
-          <a href="https://pratamadesign.com" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="Website">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="2" y1="12" x2="22" y2="12"></line>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-            </svg>
-          </a>
-        </div>
-      </div>
-
-      <!-- Column 2: Menu Utama -->
-      <div class="footer-col footer-col-menu reveal">
-        <h3 class="footer-col-title">Menu Utama</h3>
-        <div class="footer-title-bar"></div>
-        <ul class="footer-menu-list">
-          <li><a href="#home"><span class="menu-chevron">&gt;</span> Home</a></li>
-          <li><a href="#about"><span class="menu-chevron">&gt;</span> About Us</a></li>
-          <li><a href="#services"><span class="menu-chevron">&gt;</span> Services</a></li>
-          <li><a href="#portfolio"><span class="menu-chevron">&gt;</span> Portfolio</a></li>
-          <li><a href="#process"><span class="menu-chevron">&gt;</span> How We Work</a></li>
-          <li><a href="{{ route('estimator.index') }}"><span class="menu-chevron">&gt;</span> Price List</a></li>
-          <li><a href="#contact" class="trigger-contact-modal"><span class="menu-chevron">&gt;</span> Konsultasi Form</a></li>
-        </ul>
-      </div>
-
-      <!-- Column 3: Hubungi Kami -->
-      <div class="footer-col footer-col-contact reveal">
-        <h3 class="footer-col-title">Hubungi Kami</h3>
-        <div class="footer-title-bar"></div>
-        <div class="contact-info-list">
-          <div class="contact-info-item">
-            <span class="info-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-            </span>
-            <div class="info-content">
-              <span>Puri Orchard Apt. Orange Grove 21/09, Jakarta Barat 11740</span>
-            </div>
-          </div>
-
-          <a href="tel:+6282213641995" class="contact-info-item contact-info-link">
-            <span class="info-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-              </svg>
-            </span>
-            <div class="info-content">
-              <span>Telepon: +62 822 1364 1995</span>
-            </div>
-          </a>
-
-          <a href="mailto:pratamadsb@gmail.com" class="contact-info-item contact-info-link">
-            <span class="info-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-            </span>
-            <div class="info-content">
-              <span>pratamadsb@gmail.com</span>
-            </div>
-          </a>
-
-          <a href="https://wa.me/6282213641995" target="_blank" rel="noopener noreferrer" class="contact-info-item contact-info-link">
-            <span class="info-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-              </svg>
-            </span>
-            <div class="info-content">
-              <span>WA / SMS: +62 822 1364 1995</span>
-            </div>
-          </a>
-
-          <div class="contact-info-item">
-            <span class="info-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-            </span>
-            <div class="info-content">
-              <span>Jam Kerja: Senin – Sabtu 08:30 – 17:30</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Column 4: Lokasi Kami (Map) -->
-      <div class="footer-col footer-col-location reveal">
-        <h3 class="footer-col-title">Lokasi Kami</h3>
-        <div class="footer-title-bar"></div>
-        <div class="map-card-container">
-          <a href="https://maps.google.com/?q=Puri+Orchard+Apartment+Jakarta" target="_blank" rel="noopener noreferrer" class="map-open-badge">
-            <span>Open In Maps</span>
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-              <polyline points="15 3 21 3 21 9"></polyline>
-              <line x1="10" y1="14" x2="21" y2="3"></line>
-            </svg>
-          </a>
-          <iframe 
-            src="https://maps.google.com/maps?q=Puri+Orchard+Apartment+Jakarta&t=&z=14&ie=UTF8&iwloc=&output=embed" 
-            class="map-frame" 
-            allowfullscreen="" 
-            loading="lazy" 
-            referrerpolicy="no-referrer-when-downgrade" 
-            title="Lokasi Kantor Pratama Design Studio">
-          </iframe>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Sub-Footer Copyright Bar -->
-    <div class="footer-bottom-bar">
-      <p class="copyright-text">&copy; 2026 PT Pratama Berkah Utama. All rights reserved.</p>
-      <p class="tagline-text">Interior &amp; Exterior Design and Build &middot; Jakarta</p>
-    </div>
-
-    <!-- Floating Back to Top Button -->
-    <a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="12" y1="19" x2="12" y2="5"></line>
-        <polyline points="5 12 12 5 19 12"></polyline>
-      </svg>
-    </a>
-  </footer>
 
 @endsection
