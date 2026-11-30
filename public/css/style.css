@@ -2652,11 +2652,15 @@ body.dark-theme .cta-meta-item:hover {
 }
 
 html[data-theme="dark"] .hero,
-body.dark-theme .hero,
-html[data-theme="dark"] .hero-copy,
-body.dark-theme .hero-copy {
+body.dark-theme .hero {
   background: transparent !important;
   background-color: transparent !important;
+  color: #ece7df !important;
+}
+
+html[data-theme="dark"] .hero-copy,
+body.dark-theme .hero-copy {
+  background: rgba(24, 21, 17, 0.52) !important;
   color: #ece7df !important;
 }
 
@@ -2984,20 +2988,36 @@ body.dark-theme .filter-button.active {
   font-weight: 600;
 }
 
+/* Home Portfolio Quick Filter Bar */
+.home-portfolio-filter-bar {
+  max-width: var(--max);
+  margin: 0 auto clamp(24px, 3vw, 36px);
+}
+.project-card.is-filtered-out {
+  display: none !important;
+}
+
 /* Pagination, Empty State & Callout Strip */
 .portfolio-pagination-wrap {
   margin-top: clamp(40px, 5vw, 70px);
   display: flex;
   justify-content: center;
 }
-.portfolio-pagination-wrap nav {
+.portfolio-pagination-nav {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
 }
-.portfolio-pagination-wrap a,
-.portfolio-pagination-wrap span {
-  padding: 10px 18px;
+.portfolio-pagination-nav .page-btn,
+.portfolio-pagination-nav .page-dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 14px;
   border-radius: 8px;
   font-size: 13.5px;
   font-weight: 600;
@@ -3007,15 +3027,27 @@ body.dark-theme .filter-button.active {
   color: var(--text-heading);
   transition: all .2s ease;
 }
-.portfolio-pagination-wrap a:hover {
+.portfolio-pagination-nav a.page-btn:hover {
   background: var(--paper-2);
   border-color: var(--accent);
   color: var(--accent);
+  transform: translateY(-1px);
 }
-.portfolio-pagination-wrap [aria-current="page"] span {
+.portfolio-pagination-nav .page-btn.is-active {
   background: var(--accent) !important;
   color: #ffffff !important;
   border-color: var(--accent) !important;
+}
+.portfolio-pagination-nav .page-btn.is-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.portfolio-pagination-nav .page-dots {
+  border-color: transparent;
+  background: transparent;
+  min-width: auto;
+  padding: 0 6px;
 }
 
 .portfolio-empty-state {
@@ -3596,6 +3628,28 @@ body.dark-theme .filter-pill.is-active {
   background: var(--accent) !important;
   color: #ffffff !important;
   border-color: var(--accent) !important;
+}
+html[data-theme="dark"] .portfolio-pagination-nav .page-btn,
+body.dark-theme .portfolio-pagination-nav .page-btn {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #e6dfd5 !important;
+}
+html[data-theme="dark"] .portfolio-pagination-nav a.page-btn:hover,
+body.dark-theme .portfolio-pagination-nav a.page-btn:hover {
+  background: rgba(184, 92, 74, 0.18) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .portfolio-pagination-nav .page-btn.is-active,
+body.dark-theme .portfolio-pagination-nav .page-btn.is-active {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .portfolio-pagination-nav .page-dots,
+body.dark-theme .portfolio-pagination-nav .page-dots {
+  color: #a39a8c !important;
 }
 html[data-theme="dark"] .portfolio-empty-state,
 body.dark-theme .portfolio-empty-state,

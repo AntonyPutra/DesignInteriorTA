@@ -216,7 +216,7 @@
           <p class="portfolio-eyebrow" data-i18n="portfolio.eyebrow">Portofolio Proyek</p>
           <h2 id="portfolio-title" data-i18n="portfolio.title">Karya Kami</h2>
         </div>
-        <a href="/portfolio" class="btn-lihat-semua" aria-label="Lihat semua proyek">
+        <a href="{{ route('portfolio.index') }}" id="homePortfolioViewAllBtn" class="btn-lihat-semua" aria-label="Lihat semua proyek">
           <span data-i18n="portfolio.btn_all">Lihat Semua Proyek</span>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -224,10 +224,30 @@
         </a>
       </div>
 
+      {{-- Quick Category Filter Tabs --}}
+      @if(isset($portfolioCategories) && $portfolioCategories->count() > 0)
+        <div class="portfolio-filter-bar home-portfolio-filter-bar reveal" role="tablist" aria-label="Filter Kategori Karya Kami">
+          <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">
+            <span class="filter-pill-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            </span>
+            <span data-i18n="portfolio.filter_all">Semua Karya</span>
+          </button>
+          @foreach($portfolioCategories as $cat)
+            <button type="button" class="filter-pill" data-filter="{{ $cat->slug }}" role="tab" aria-selected="false">
+              {{ $cat->name }}
+            </button>
+          @endforeach
+        </div>
+      @endif
+
       <div class="portfolio-grid" id="portfolioGrid">
         @if(isset($portfolios) && $portfolios->count() > 0)
           @foreach($portfolios as $p)
-            <a href="{{ route('portfolio.show', $p->slug) }}" class="project-card card-visible" aria-label="{{ $p->title }}">
+            <a href="{{ route('portfolio.show', $p->slug) }}"
+               class="project-card card-visible {{ $loop->index >= 6 ? 'is-filtered-out' : '' }}"
+               data-category="{{ $p->category?->slug ?? 'other' }}"
+               aria-label="{{ $p->title }}">
               <div class="project-image">
                 <img src="{{ $p->image_url }}" alt="{{ $p->title }}" loading="lazy" />
                 @if($p->category)
@@ -242,7 +262,7 @@
               </div>
               <div class="project-meta">
                 <p>{{ $p->title }}</p>
-                <span>{{ $p->location ? $p->location . ' Â· ' : '' }}{{ $p->category->name ?? 'Portfolio' }}</span>
+                <span>{{ $p->location ? $p->location . ' · ' : '' }}{{ $p->category->name ?? 'Portfolio' }}</span>
               </div>
             </a>
           @endforeach
@@ -741,18 +761,7 @@
               <span>Puri Orchard Apt. Orange Grove 21/09, Jakarta Barat 11740</span>
             </div>
           </div>
-
-          <a href="tel:+6282213641995" class="contact-info-item contact-info-link">
-            <span class="info-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-              </svg>
-            </span>
-            <div class="info-content">
-              <span>Telepon: +62 822 1364 1995</span>
-            </div>
-          </a>
-
+    
           <a href="mailto:pratamadsb@gmail.com" class="contact-info-item contact-info-link">
             <span class="info-icon" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -830,5 +839,49 @@
       </svg>
     </a>
   </footer>
+@endsection
 
+@section('scripts')
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const filterButtons = document.querySelectorAll('.home-portfolio-filter-bar .filter-pill');
+    const portfolioCards = document.querySelectorAll('#portfolioGrid .project-card[data-category]');
+    const viewAllBtn = document.getElementById('homePortfolioViewAllBtn');
+    const basePortfolioUrl = @json(route('portfolio.index'));
+
+    if (!filterButtons.length || !portfolioCards.length) return;
+
+    filterButtons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const selected = this.getAttribute('data-filter');
+
+        filterButtons.forEach(function(b) {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        this.classList.add('is-active');
+        this.setAttribute('aria-selected', 'true');
+
+        let shownCount = 0;
+        portfolioCards.forEach(function(card) {
+          const cat = card.getAttribute('data-category');
+          const matches = (selected === 'all' || cat === selected);
+
+          if (matches && shownCount < 6) {
+            card.classList.remove('is-filtered-out');
+            shownCount++;
+          } else {
+            card.classList.add('is-filtered-out');
+          }
+        });
+
+        if (viewAllBtn) {
+          viewAllBtn.href = selected === 'all'
+            ? basePortfolioUrl
+            : basePortfolioUrl + '?category=' + encodeURIComponent(selected);
+        }
+      });
+    });
+  });
+</script>
 @endsection

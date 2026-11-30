@@ -116,6 +116,16 @@
       "portfolio.title": "Karya Kami",
       "portfolio.btn_all": "Lihat Semua Proyek",
       "portfolio.overlay": "Selengkapnya",
+      "portfolio.filter_all": "Semua Karya",
+      "portfolio.page_desc": "Setiap proyek adalah cerminan dari kolaborasi kami dengan klien — menciptakan ruang yang fungsional, estetis, dan penuh makna.",
+      "portfolio.showing": "Menampilkan",
+      "portfolio.projects_unit": "proyek",
+      "portfolio.category_prefix": "Kategori:",
+      "portfolio.empty_title": "Belum Ada Proyek",
+      "portfolio.empty_desc": "Proyek dalam kategori ini belum tersedia saat ini.",
+      "portfolio.related_eyebrow": "Proyek Serupa",
+      "portfolio.related_title": "Karya Terkait Lainnya",
+      "portfolio.view_all_category": "Lihat Semua",
 
       // Process
       "process.eyebrow": "Alur Kerja Kami",
@@ -313,6 +323,16 @@
       "portfolio.title": "Selected Works",
       "portfolio.btn_all": "View All Projects",
       "portfolio.overlay": "View Detail",
+      "portfolio.filter_all": "All Works",
+      "portfolio.page_desc": "Every project reflects our collaboration with clients — creating spaces that are functional, aesthetic, and meaningful.",
+      "portfolio.showing": "Showing",
+      "portfolio.projects_unit": "projects",
+      "portfolio.category_prefix": "Category:",
+      "portfolio.empty_title": "No Projects Yet",
+      "portfolio.empty_desc": "Projects in this category are not available at the moment.",
+      "portfolio.related_eyebrow": "Related Projects",
+      "portfolio.related_title": "More Similar Works",
+      "portfolio.view_all_category": "View All",
 
       // Process
       "process.eyebrow": "How We Work",

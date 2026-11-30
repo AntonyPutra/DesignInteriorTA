@@ -17,7 +17,7 @@
 
             <div class="card-overlay">
                 <span class="card-overlay-label">
-                    Lihat Detail
+                    <span data-i18n="portfolio.overlay">Lihat Detail</span>
                     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                         <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>

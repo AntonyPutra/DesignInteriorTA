@@ -17,13 +17,20 @@
       </span>
     </a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="{{ route('home') }}#home">Home</a>
-      <a href="{{ route('home') }}#about">About</a>
-      <a href="{{ route('home') }}#services">Services</a>
-      <a class="active" href="{{ route('portfolio.index') }}">Portfolio</a>
-      <a href="{{ route('home') }}#contact">Contact</a>
+      <a href="{{ route('home') }}#home" data-i18n="nav.home">Beranda</a>
+      <a href="{{ route('about') }}" data-i18n="nav.about">Tentang</a>
+      <a href="{{ route('home') }}#services" data-i18n="nav.services">Layanan</a>
+      <a class="active" href="{{ route('portfolio.index') }}" data-i18n="nav.portfolio">Portofolio</a>
+      <a href="{{ route('home') }}#contact" data-i18n="nav.contact">Kontak</a>
     </nav>
     <div class="header-actions">
+      {{-- Language Switcher --}}
+      <button class="lang-toggle-btn" id="langToggle" onclick="window.toggleLanguage && window.toggleLanguage()" type="button" role="switch" aria-checked="false" aria-label="Ganti Bahasa (ID / EN)" title="Ubah Bahasa (ID / EN)">
+        <span class="lang-slider" aria-hidden="true"></span>
+        <span class="lang-label lang-label-id">ID</span>
+        <span class="lang-label lang-label-en">EN</span>
+      </button>
+
       {{-- Theme Switcher --}}
       <button class="theme-toggle-btn" id="themeToggle" onclick="toggleTheme()" type="button" aria-label="Ganti mode gelap / terang" title="Ganti Mode Gelap / Terang">
         <svg class="theme-icon moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -46,7 +53,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM9 11H7V9H9V11ZM13 11H11V9H13V11ZM17 11H15V9H17V11Z"/>
         </svg>
-        <span>Konsultasi</span>
+        <span data-i18n="nav.consult">Konsultasi</span>
       </a>
 
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
@@ -59,7 +66,7 @@
   <div class="mobile-menu" aria-hidden="true">
     <div class="mobile-menu-top">
       <div class="mobile-theme-switch-wrap">
-        <span class="mobile-theme-text">Mode Tampilan</span>
+        <span class="mobile-theme-text" data-i18n="nav.mode_label">Mode Tampilan</span>
         <button class="theme-toggle-btn mobile-theme-toggle" onclick="toggleTheme()" type="button" aria-label="Ganti mode gelap / terang">
           <svg class="theme-icon moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -77,13 +84,21 @@
           </svg>
         </button>
       </div>
+      <div class="mobile-theme-switch-wrap" style="margin-top: 14px;">
+        <span class="mobile-theme-text" data-i18n="nav.lang_label">Pilihan Bahasa</span>
+        <button class="lang-toggle-btn mobile-lang-toggle" onclick="window.toggleLanguage && window.toggleLanguage()" type="button" role="switch" aria-checked="false" aria-label="Ganti Bahasa (ID / EN)" title="Ubah Bahasa (ID / EN)">
+          <span class="lang-slider" aria-hidden="true"></span>
+          <span class="lang-label lang-label-id">ID</span>
+          <span class="lang-label lang-label-en">EN</span>
+        </button>
+      </div>
     </div>
     <nav aria-label="Mobile navigation">
-      <a href="{{ route('home') }}#home">Home</a>
-      <a href="{{ route('home') }}#about">About</a>
-      <a href="{{ route('home') }}#services">Services</a>
-      <a class="active" href="{{ route('portfolio.index') }}">Portfolio</a>
-      <a href="{{ route('home') }}#contact">Contact</a>
+      <a href="{{ route('home') }}#home" data-i18n="nav.home">Beranda</a>
+      <a href="{{ route('about') }}" data-i18n="nav.about">Tentang Kami</a>
+      <a href="{{ route('home') }}#services" data-i18n="nav.services">Layanan</a>
+      <a class="active" href="{{ route('portfolio.index') }}" data-i18n="nav.portfolio">Portofolio</a>
+      <a href="{{ route('home') }}#contact" data-i18n="nav.contact">Kontak</a>
     </nav>
   </div>
 
@@ -99,9 +114,9 @@
           <span class="breadcrumb-current">Portfolio</span>
         </nav>
         
-        <p class="page-hero-eyebrow">Project Portfolio</p>
-        <h1 class="page-hero-title" id="page-hero-title">Karya Kami</h1>
-        <p class="page-hero-desc">
+        <p class="page-hero-eyebrow" data-i18n="portfolio.eyebrow">Portofolio Proyek</p>
+        <h1 class="page-hero-title" id="page-hero-title" data-i18n="portfolio.title">Karya Kami</h1>
+        <p class="page-hero-desc" data-i18n="portfolio.page_desc">
           Setiap proyek adalah cerminan dari kolaborasi kami dengan klien — menciptakan ruang yang fungsional, estetis, dan penuh makna.
         </p>
       </div>
@@ -123,7 +138,7 @@
               <span class="filter-pill-icon">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
               </span>
-              Semua
+              <span data-i18n="portfolio.filter_all">Semua Karya</span>
             </a>
             @foreach($categories as $category)
             <a href="{{ route('portfolio.index', ['category' => $category->slug]) }}"
@@ -137,9 +152,9 @@
 
           {{-- Filter Counter --}}
           <div class="portfolio-count-meta">
-            <span>Menampilkan <strong>{{ $portfolios->total() }}</strong> proyek</span>
+            <span><span data-i18n="portfolio.showing">Menampilkan</span> <strong>{{ $portfolios->total() }}</strong> <span data-i18n="portfolio.projects_unit">proyek</span></span>
             @if($activeCategory !== 'all')
-              <span class="count-category-badge">Kategori: <em>{{ $categories->firstWhere('slug', $activeCategory)?->name }}</em></span>
+              <span class="count-category-badge"><span data-i18n="portfolio.category_prefix">Kategori:</span> <em>{{ $categories->firstWhere('slug', $activeCategory)?->name }}</em></span>
             @endif
           </div>
         </div>
@@ -155,7 +170,7 @@
           {{-- Custom Minimalist Pagination --}}
           @if($portfolios->hasPages())
             <div class="portfolio-pagination-wrap">
-              {{ $portfolios->links() }}
+              {{ $portfolios->links('vendor.pagination.portfolio') }}
             </div>
           @endif
         @else
@@ -168,10 +183,10 @@
                 <polyline points="21 15 16 10 5 21"></polyline>
               </svg>
             </div>
-            <h3>Belum Ada Proyek</h3>
-            <p>Proyek dalam kategori ini belum tersedia saat ini.</p>
+            <h3 data-i18n="portfolio.empty_title">Belum Ada Proyek</h3>
+            <p data-i18n="portfolio.empty_desc">Proyek dalam kategori ini belum tersedia saat ini.</p>
             <a href="{{ route('portfolio.index') }}" class="btn-return-all">
-              <span>Lihat Semua Proyek</span>
+              <span data-i18n="portfolio.btn_all">Lihat Semua Proyek</span>
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>

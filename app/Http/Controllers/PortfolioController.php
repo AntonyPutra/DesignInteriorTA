@@ -10,20 +10,23 @@ class PortfolioController extends Controller
 {
     public function index(Request $request)
     {
-        $categories = PortfolioCategory::active()->get();
+        $categories = PortfolioCategory::active()
+            ->withCount(['portfolios' => function ($q) {
+                $q->published();
+            }])
+            ->get();
 
         $query = Portfolio::published()->with('category')->latest();
 
         // Filter berdasarkan category slug
-        if ($request->has('category') && $request->category !== 'all') {
-            $query->whereHas('category', function ($q) use ($request) {
-                $q->where('slug', $request->category);
+        $activeCategory = $request->get('category', 'all');
+        if ($activeCategory && $activeCategory !== 'all') {
+            $query->whereHas('category', function ($q) use ($activeCategory) {
+                $q->where('slug', $activeCategory);
             });
         }
 
-        $portfolios = $query->paginate(9)->withQueryString();
-
-        $activeCategory = $request->get('category', 'all');
+        $portfolios = $query->paginate(6)->withQueryString();
 
         return view('public.portfolio.index', compact('categories', 'portfolios', 'activeCategory'));
     }
@@ -35,12 +38,16 @@ class PortfolioController extends Controller
             ->where('status', 'published')
             ->firstOrFail();
 
-        // Portofolio terkait (sama kategori, beda slug)
-        $related = Portfolio::published()
-            ->where('portfolio_category_id', $portfolio->portfolio_category_id)
-            ->where('id', '!=', $portfolio->id)
-            ->take(3)
-            ->get();
+        // Portofolio terkait (exact match kategori yang sama, proyek terbaru, beda id)
+        $related = $portfolio->portfolio_category_id
+            ? Portfolio::published()
+                ->with('category')
+                ->where('portfolio_category_id', $portfolio->portfolio_category_id)
+                ->where('id', '!=', $portfolio->id)
+                ->latest()
+                ->take(3)
+                ->get()
+            : collect();
 
         return view('public.portfolio.show', compact('portfolio', 'related'));
     }
