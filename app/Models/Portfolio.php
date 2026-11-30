@@ -34,6 +34,13 @@ class Portfolio extends Model
     ];
 
     /**
+     * Otomatis sertakan atribut ini ke JSON / API.
+     */
+    protected $appends = [
+        'image_url',
+    ];
+
+    /**
      * Nama klien untuk tampilan publik: null jika kosong, atau disensor '***' jika privasi NDA diaktifkan.
      */
     public function getPublicClientNameAttribute(): ?string
@@ -45,18 +52,17 @@ class Portfolio extends Model
 
         return $this->hide_client_name ? '***' : $name;
     }
-
     protected static function booted(): void
     {
         static::creating(function (Portfolio $portfolio) {
             if (empty($portfolio->slug)) {
-                $portfolio->slug = Str::slug($portfolio->title);
+                $portfolio->slug = Str::slug($portfolio->title) . '-' . rand(1000, 9999);
             }
         });
 
         static::updating(function (Portfolio $portfolio) {
             if ($portfolio->isDirty('title') && !$portfolio->isDirty('slug')) {
-                $portfolio->slug = Str::slug($portfolio->title);
+                $portfolio->slug = Str::slug($portfolio->title) . '-' . rand(1000, 9999);
             }
         });
     }
@@ -86,14 +92,19 @@ class Portfolio extends Model
     }
 
     /**
-     * Accessor untuk URL gambar utama yang cerdas dan fallback resolusi tinggi.
+     * Accessor: URL gambar utama (Storage disk public atau fallback aset berkualitas).
      */
     public function getImageUrlAttribute(): string
     {
         if ($this->main_image) {
-            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($this->main_image)) {
-                return \Illuminate\Support\Facades\Storage::url($this->main_image);
+            if (str_starts_with($this->main_image, 'http://') || str_starts_with($this->main_image, 'https://')) {
+                return $this->main_image;
             }
+
+            if (\Illuminate\Support\Facades\Storage::disk('public')->exists($this->main_image)) {
+                return asset('storage/' . ltrim($this->main_image, '/'));
+            }
+
             if (file_exists(public_path($this->main_image))) {
                 return asset($this->main_image);
             }
@@ -117,5 +128,33 @@ class Portfolio extends Model
         if (str_contains($catLower, 'booth')) return asset('assets/images/p-booth-01.jpg');
 
         return asset('assets/images/cover-armchair.jpg');
+    }
+
+    /**
+     * Helper untuk mengambil gambar hero header dari database (dengan fallback).
+     */
+    public static function getHeaderImage(?string $keyword = null): string
+    {
+        $query = static::query();
+
+        if ($keyword) {
+            $matched = (clone $query)->where(function ($q) use ($keyword) {
+                $q->where('slug', 'like', "%{$keyword}%")
+                    ->orWhere('title', 'like', "%{$keyword}%")
+                    ->orWhere('room_type', 'like', "%{$keyword}%")
+                    ->orWhere('project_type', 'like', "%{$keyword}%");
+            })->first();
+
+            if ($matched) {
+                return $matched->image_url;
+            }
+        }
+
+        $any = $query->first();
+        if ($any) {
+            return $any->image_url;
+        }
+
+        return asset('assets/images/hero-living.jpg');
     }
 }

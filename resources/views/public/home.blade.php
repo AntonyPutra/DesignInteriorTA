@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'pratamaid.')
-@section('meta_description', 'Pratama Design Studio â€” studio desain interior & eksterior profesional di Jakarta, spesialis hunian, komersial, dan renovasi.')
+@section('meta_description', 'Pratamaid - interior & exterior design and build studio in Jakarta.')
 
 @section('content')
 
@@ -14,22 +14,15 @@
         <span class="brand-subtitle">Interior Design &amp; Build</span>
       </span>
     </a>
-    <nav class="desktop-nav" aria-label="Navigasi utama">
-      <a class="active" href="#home" data-i18n="nav.home">Beranda</a>
-      <a href="{{ route('about') }}" data-i18n="nav.about">Tentang</a>
-      <a href="#services" data-i18n="nav.services">Layanan</a>
-      <a href="#portfolio" data-i18n="nav.portfolio">Portofolio</a>
-      <a href="#contact" data-i18n="nav.contact">Kontak</a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#pricing">Cost Estimator</a>
+      <a href="#contact">Contact</a>
     </nav>
     <div class="header-actions">
-      {{-- Language Switcher (Switch-style toggle matching theme switch) --}}
-      <button class="lang-toggle-btn" id="langToggle" onclick="window.toggleLanguage && window.toggleLanguage()" type="button" role="switch" aria-checked="false" aria-label="Ganti Bahasa (ID / EN)" title="Ubah Bahasa (ID / EN)">
-        <span class="lang-slider" aria-hidden="true"></span>
-        <span class="lang-label lang-label-id">ID</span>
-        <span class="lang-label lang-label-en">EN</span>
-      </button>
-
-
       {{-- Dark / Light Mode Switcher (Matching Reference: Rounded Square Button with Moon/Sun Icon) --}}
       <button class="theme-toggle-btn" id="themeToggle" onclick="toggleTheme()" type="button" aria-label="Ganti mode gelap / terang" title="Ganti Mode Gelap / Terang">
         {{-- Moon Icon (shown in Light Mode to switch to Dark) --}}
@@ -54,10 +47,10 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM9 11H7V9H9V11ZM13 11H11V9H13V11ZM17 11H15V9H17V11Z"/>
         </svg>
-        <span data-i18n="nav.consult">Konsultasi</span>
+        <span>Konsultasi</span>
       </a>
 
-      <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false">
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
         <span></span><span></span>
       </button>
     </div>
@@ -67,7 +60,7 @@
   <div class="mobile-menu" aria-hidden="true">
     <div class="mobile-menu-top">
       <div class="mobile-theme-switch-wrap">
-        <span class="mobile-theme-text" data-i18n="nav.mode_label">Mode Tampilan</span>
+        <span class="mobile-theme-text">Mode Tampilan</span>
         <button class="theme-toggle-btn mobile-theme-toggle" onclick="toggleTheme()" type="button" aria-label="Ganti mode gelap / terang">
           <svg class="theme-icon moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -85,21 +78,14 @@
           </svg>
         </button>
       </div>
-      <div class="mobile-theme-switch-wrap" style="margin-top: 14px;">
-        <span class="mobile-theme-text" data-i18n="nav.lang_label">Pilihan Bahasa</span>
-        <button class="lang-toggle-btn mobile-lang-toggle" onclick="window.toggleLanguage && window.toggleLanguage()" type="button" role="switch" aria-checked="false" aria-label="Ganti Bahasa (ID / EN)" title="Ubah Bahasa (ID / EN)">
-          <span class="lang-slider" aria-hidden="true"></span>
-          <span class="lang-label lang-label-id">ID</span>
-          <span class="lang-label lang-label-en">EN</span>
-        </button>
-      </div>
     </div>
-    <nav aria-label="Navigasi mobile">
-      <a href="#home" data-i18n="nav.home">Beranda</a>
-      <a href="{{ route('about') }}" data-i18n="nav.about">Tentang Kami</a>
-      <a href="#services" data-i18n="nav.services">Layanan</a>
-      <a href="#portfolio" data-i18n="nav.portfolio">Portofolio</a>
-      <a href="#contact" data-i18n="nav.contact">Kontak</a>
+    <nav aria-label="Mobile navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#pricing">Cost Estimator</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 
@@ -627,51 +613,51 @@
   {{-- ============================================================ --}}
   <dialog id="contactModal" class="contact-modal" aria-labelledby="modalTitle">
     <div class="modal-dialog">
-      <button type="button" class="modal-close" id="closeContactModal" aria-label="Tutup dialog">&times;</button>
+      <button type="button" class="modal-close" id="closeContactModal" aria-label="Close dialog">&times;</button>
       <div class="modal-header">
         <div class="card-kicker">
           <svg class="kicker-diamond" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
             <path d="M6 0L12 6L6 12L0 6Z"/>
           </svg>
-          <span data-i18n="modal.kicker">KONSULTASI DESAIN</span>
+          <span>KONSULTASI DESAIN</span>
         </div>
-        <h3 id="modalTitle" data-i18n="modal.title">Mulai Proyek Anda</h3>
-        <p data-i18n="modal.desc">Diskusikan kebutuhan interior atau eksterior Anda dengan tim desainer dan kontraktor Pratama.</p>
+        <h3 id="modalTitle">Mulai Proyek Anda</h3>
+        <p>Diskusikan kebutuhan interior atau eksterior Anda dengan tim desainer dan kontraktor Pratama.</p>
       </div>
       <form id="contactForm" class="contact-form" action="{{ route('consultation.store') }}" method="POST">
         @csrf
         <div class="form-group">
-          <label for="formName" data-i18n="modal.name">Nama Lengkap</label>
-          <input type="text" id="formName" name="name" placeholder="Nama Anda" data-i18n-placeholder="modal.name_placeholder" required />
+          <label for="formName">Nama Lengkap</label>
+          <input type="text" id="formName" name="name" placeholder="Nama Anda" required />
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label for="formEmail" data-i18n="modal.email">Email</label>
-            <input type="email" id="formEmail" name="email" placeholder="nama@email.com" data-i18n-placeholder="modal.email_placeholder" required />
+            <label for="formEmail">Email</label>
+            <input type="email" id="formEmail" name="email" placeholder="nama@email.com" required />
           </div>
           <div class="form-group">
-            <label for="formPhone" data-i18n="modal.phone">Nomor WhatsApp / HP</label>
-            <input type="tel" id="formPhone" name="phone" placeholder="+62 8..." data-i18n-placeholder="modal.phone_placeholder" required />
+            <label for="formPhone">Nomor WhatsApp / HP</label>
+            <input type="tel" id="formPhone" name="phone" placeholder="+62 8..." required />
           </div>
         </div>
         <div class="form-group">
-          <label for="formSubject" data-i18n="modal.service">Jenis Layanan</label>
+          <label for="formSubject">Jenis Layanan</label>
           <select id="formSubject" name="subject">
-            <option value="residential" data-i18n="modal.opt_res">Interior Rumah Tinggal (Landed House)</option>
-            <option value="apartment" data-i18n="modal.opt_apt">Interior Apartemen</option>
-            <option value="commercial" data-i18n="modal.opt_com">Komersial / F&amp;B / Cafe / Resto</option>
-            <option value="office" data-i18n="modal.opt_off">Kantor / Office &amp; Reception</option>
-            <option value="booth" data-i18n="modal.opt_bth">Booth Pameran</option>
-            <option value="consultation" data-i18n="modal.opt_cns">Konsultasi &amp; Estimasi Biaya</option>
+            <option value="residential">Interior Rumah Tinggal (Landed House)</option>
+            <option value="apartment">Interior Apartemen</option>
+            <option value="commercial">Komersial / F&amp;B / Cafe / Resto</option>
+            <option value="office">Kantor / Office &amp; Reception</option>
+            <option value="booth">Booth Pameran</option>
+            <option value="consultation">Konsultasi &amp; Estimasi Biaya</option>
           </select>
         </div>
         <div class="form-group">
-          <label for="formMessage" data-i18n="modal.msg">Detail Proyek / Pesan</label>
-          <textarea id="formMessage" name="message" rows="4" placeholder="Ceritakan ukuran lokasi, konsep yang diinginkan, atau estimasi jadwal..." data-i18n-placeholder="modal.msg_placeholder" required></textarea>
+          <label for="formMessage">Detail Proyek / Pesan</label>
+          <textarea id="formMessage" name="message" rows="4" placeholder="Ceritakan ukuran lokasi, konsep yang diinginkan, atau estimasi jadwal..." required></textarea>
         </div>
         <button type="submit" class="btn-modal-submit">
-          <span data-i18n="modal.submit">Kirim Pesan Konsultasi</span>
-          <span aria-hidden="true">â†’</span>
+          <span>Kirim Pesan Konsultasi</span>
+          <span aria-hidden="true">→</span>
         </button>
       </form>
       <div id="formSuccessToast" class="form-toast" hidden>
@@ -679,7 +665,7 @@
           <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
           <polyline points="22 4 12 14.01 9 11.01"></polyline>
         </svg>
-        <span data-i18n="modal.success">Terima kasih! Pesan Anda telah terkirim. Tim Pratama akan segera menghubungi Anda.</span>
+        <span>Terima kasih! Pesan Anda telah terkirim. Tim Pratama akan segera menghubungi Anda.</span>
       </div>
     </div>
   </dialog>
@@ -699,7 +685,9 @@
             <span class="brand-sub-title">PT Pratama Berkah Utama</span>
           </div>
         </div>
-        <p class="brand-desc" data-i18n="footer.desc">Pratama Design Studio &amp; Build spesialis konsultasi interior dan eksterior, desain arsitektur, perencanaan tata ruang, produksi custom workshop, dan renovasi di Jakarta.</p>
+        <p class="brand-desc">
+          Pratama Design Studio &amp; Build spesialis konsultasi interior dan eksterior, desain arsitektur, perencanaan tata ruang, produksi custom workshop, dan renovasi di Jakarta.
+        </p>
         <div class="social-icon-row" aria-label="Media Sosial Pratama">
           <a href="https://instagram.com/pratamaid.studio" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="Instagram">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -731,23 +719,22 @@
 
       <!-- Column 2: Menu Utama -->
       <div class="footer-col footer-col-menu reveal">
-        <h3 class="footer-col-title" data-i18n="footer.menu_title">Menu Utama</h3>
+        <h3 class="footer-col-title">Menu Utama</h3>
         <div class="footer-title-bar"></div>
         <ul class="footer-menu-list">
-          <li><a href="#home"><span class="menu-chevron">&gt;</span> <span data-i18n="footer.nav_home">Beranda</span></a></li>
-          <li><a href="{{ route('about') }}"><span class="menu-chevron">&gt;</span> <span data-i18n="footer.nav_about">Tentang Kami</span></a></li>
-          <li><a href="#services"><span class="menu-chevron">&gt;</span> <span data-i18n="footer.nav_services">Layanan</span></a></li>
-          <li><a href="#portfolio"><span class="menu-chevron">&gt;</span> <span data-i18n="footer.nav_portfolio">Portofolio</span></a></li>
-          <li><a href="#process"><span class="menu-chevron">&gt;</span> <span data-i18n="footer.nav_process">Cara Kerja Kami</span></a></li>
-          <li><a href="#testimonials"><span class="menu-chevron">&gt;</span> <span data-i18n="footer.nav_testimonials">Kata Klien Kami</span></a></li>
-          <li><a href="#cta-consult"><span class="menu-chevron">&gt;</span> <span data-i18n="footer.nav_principal">Konsultasi Desain</span></a></li>
-          <li><a href="#contact" class="trigger-contact-modal"><span class="menu-chevron">&gt;</span> <span data-i18n="footer.nav_consult">Form Konsultasi</span></a></li>
+          <li><a href="#home"><span class="menu-chevron">&gt;</span> Home</a></li>
+          <li><a href="#about"><span class="menu-chevron">&gt;</span> About Us</a></li>
+          <li><a href="#services"><span class="menu-chevron">&gt;</span> Services</a></li>
+          <li><a href="#portfolio"><span class="menu-chevron">&gt;</span> Portfolio</a></li>
+          <li><a href="#process"><span class="menu-chevron">&gt;</span> How We Work</a></li>
+          <li><a href="{{ route('estimator.index') }}"><span class="menu-chevron">&gt;</span> Price List</a></li>
+          <li><a href="#contact" class="trigger-contact-modal"><span class="menu-chevron">&gt;</span> Konsultasi Form</a></li>
         </ul>
       </div>
 
       <!-- Column 3: Hubungi Kami -->
       <div class="footer-col footer-col-contact reveal">
-        <h3 class="footer-col-title" data-i18n="footer.contact_title">Hubungi Kami</h3>
+        <h3 class="footer-col-title">Hubungi Kami</h3>
         <div class="footer-title-bar"></div>
         <div class="contact-info-list">
           <div class="contact-info-item">
@@ -761,7 +748,18 @@
               <span>Puri Orchard Apt. Orange Grove 21/09, Jakarta Barat 11740</span>
             </div>
           </div>
-    
+
+          <a href="tel:+6282213641995" class="contact-info-item contact-info-link">
+            <span class="info-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </span>
+            <div class="info-content">
+              <span>Telepon: +62 822 1364 1995</span>
+            </div>
+          </a>
+
           <a href="mailto:pratamadsb@gmail.com" class="contact-info-item contact-info-link">
             <span class="info-icon" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -793,7 +791,7 @@
               </svg>
             </span>
             <div class="info-content">
-              <span data-i18n="footer.hours">Jam Kerja: Senin â€“ Sabtu 08:30 â€“ 17:30</span>
+              <span>Jam Kerja: Senin – Sabtu 08:30 – 17:30</span>
             </div>
           </div>
         </div>
@@ -801,11 +799,11 @@
 
       <!-- Column 4: Lokasi Kami (Map) -->
       <div class="footer-col footer-col-location reveal">
-        <h3 class="footer-col-title" data-i18n="footer.location_title">Lokasi Kami</h3>
+        <h3 class="footer-col-title">Lokasi Kami</h3>
         <div class="footer-title-bar"></div>
         <div class="map-card-container">
           <a href="https://maps.google.com/?q=Puri+Orchard+Apartment+Jakarta" target="_blank" rel="noopener noreferrer" class="map-open-badge">
-            <span data-i18n="footer.map_badge">Buka di Maps</span>
+            <span>Open In Maps</span>
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
               <polyline points="15 3 21 3 21 9"></polyline>
@@ -827,61 +825,17 @@
 
     <!-- Sub-Footer Copyright Bar -->
     <div class="footer-bottom-bar">
-      <p class="copyright-text" data-i18n="footer.copyright">&copy; 2026 PT Pratama Berkah Utama. Seluruh hak cipta dilindungi.</p>
-      <p class="tagline-text" data-i18n="footer.tagline">Desain &amp; Bangun Interior dan Eksterior &middot; Jakarta</p>
+      <p class="copyright-text">&copy; 2026 PT Pratama Berkah Utama. All rights reserved.</p>
+      <p class="tagline-text">Interior &amp; Exterior Design and Build &middot; Jakarta</p>
     </div>
 
     <!-- Floating Back to Top Button -->
-    <a href="#top" class="back-to-top" id="backToTop" aria-label="Kembali ke atas">
+    <a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <line x1="12" y1="19" x2="12" y2="5"></line>
         <polyline points="5 12 12 5 19 12"></polyline>
       </svg>
     </a>
   </footer>
-@endsection
 
-@section('scripts')
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const filterButtons = document.querySelectorAll('.home-portfolio-filter-bar .filter-pill');
-    const portfolioCards = document.querySelectorAll('#portfolioGrid .project-card[data-category]');
-    const viewAllBtn = document.getElementById('homePortfolioViewAllBtn');
-    const basePortfolioUrl = @json(route('portfolio.index'));
-
-    if (!filterButtons.length || !portfolioCards.length) return;
-
-    filterButtons.forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        const selected = this.getAttribute('data-filter');
-
-        filterButtons.forEach(function(b) {
-          b.classList.remove('is-active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        this.classList.add('is-active');
-        this.setAttribute('aria-selected', 'true');
-
-        let shownCount = 0;
-        portfolioCards.forEach(function(card) {
-          const cat = card.getAttribute('data-category');
-          const matches = (selected === 'all' || cat === selected);
-
-          if (matches && shownCount < 6) {
-            card.classList.remove('is-filtered-out');
-            shownCount++;
-          } else {
-            card.classList.add('is-filtered-out');
-          }
-        });
-
-        if (viewAllBtn) {
-          viewAllBtn.href = selected === 'all'
-            ? basePortfolioUrl
-            : basePortfolioUrl + '?category=' + encodeURIComponent(selected);
-        }
-      });
-    });
-  });
-</script>
 @endsection

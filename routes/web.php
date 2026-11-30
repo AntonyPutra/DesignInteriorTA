@@ -10,7 +10,10 @@ use App\Http\Controllers\Admin\AdminTestimonialController;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\ConsultationController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\CostEstimatorController;
+use App\Http\Controllers\AIEstimatorController;
+use App\Http\Controllers\AIPortfolioController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ServiceController;
@@ -40,8 +43,24 @@ Route::post('/consultation', [ConsultationController::class, 'store'])->name('co
 // Cost Estimator
 Route::get('/cost-estimator', [CostEstimatorController::class, 'index'])->name('estimator.index');
 
+// AI Smart Cost Estimator (Rate limit 10/min)
+Route::get('/ai-estimator', [AIEstimatorController::class, 'index'])->name('ai-estimator.index');
+Route::post('/ai-estimator/generate', [AIEstimatorController::class, 'generateEstimate'])
+    ->middleware('throttle:10,1')
+    ->name('ai-estimator.generate');
+
+// AI Portfolio Search (Rate limit 10/min)
+Route::get('/ai-portfolio', [AIPortfolioController::class, 'index'])
+    ->middleware('throttle:10,1')
+    ->name('ai-portfolio.index');
+
 // Contact
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
+
+// Chatbot AI (Rate limit 10/min)
+Route::post('/chat', [ChatbotController::class, 'chat'])
+    ->middleware('throttle:10,1')
+    ->name('chat');
 
 // ============================================================
 // AUTH ROUTES (Breeze)
@@ -65,11 +84,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified'])->group(
     Route::resource('portfolio-categories', AdminPortfolioCategoryController::class)
         ->except(['show'])
         ->names([
-            'index'   => 'portfolio-categories.index',
-            'create'  => 'portfolio-categories.create',
-            'store'   => 'portfolio-categories.store',
-            'edit'    => 'portfolio-categories.edit',
-            'update'  => 'portfolio-categories.update',
+            'index' => 'portfolio-categories.index',
+            'create' => 'portfolio-categories.create',
+            'store' => 'portfolio-categories.store',
+            'edit' => 'portfolio-categories.edit',
+            'update' => 'portfolio-categories.update',
             'destroy' => 'portfolio-categories.destroy',
         ]);
 

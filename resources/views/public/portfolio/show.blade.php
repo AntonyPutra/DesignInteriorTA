@@ -5,303 +5,202 @@
 
 @section('content')
 
-  {{-- ============================================================ --}}
-  {{-- SITE HEADER (Always Visible on Subpages)                     --}}
-  {{-- ============================================================ --}}
-  <header class="site-header is-subpage is-visible" id="top">
-    <a class="brand" href="{{ route('home') }}" aria-label="Pratamaid home">
-      <span class="brand-icon">P</span>
-      <span class="brand-copy">
-        <span class="brand-word">Pratama Design Studio</span>
-        <span class="brand-subtitle">Interior Design &amp; Build</span>
-      </span>
-    </a>
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="{{ route('home') }}#home" data-i18n="nav.home">Beranda</a>
-      <a href="{{ route('about') }}" data-i18n="nav.about">Tentang</a>
-      <a href="{{ route('home') }}#services" data-i18n="nav.services">Layanan</a>
-      <a class="active" href="{{ route('portfolio.index') }}" data-i18n="nav.portfolio">Portofolio</a>
-      <a href="{{ route('home') }}#contact" data-i18n="nav.contact">Kontak</a>
-    </nav>
-    <div class="header-actions">
-      {{-- Language Switcher --}}
-      <button class="lang-toggle-btn" id="langToggle" onclick="window.toggleLanguage && window.toggleLanguage()" type="button" role="switch" aria-checked="false" aria-label="Ganti Bahasa (ID / EN)" title="Ubah Bahasa (ID / EN)">
-        <span class="lang-slider" aria-hidden="true"></span>
-        <span class="lang-label lang-label-id">ID</span>
-        <span class="lang-label lang-label-en">EN</span>
-      </button>
-
-      {{-- Theme Switcher --}}
-      <button class="theme-toggle-btn" id="themeToggle" onclick="toggleTheme()" type="button" aria-label="Ganti mode gelap / terang" title="Ganti Mode Gelap / Terang">
-        <svg class="theme-icon moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-        <svg class="theme-icon sun-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="5"></circle>
-          <line x1="12" y1="1" x2="12" y2="3"></line>
-          <line x1="12" y1="21" x2="12" y2="23"></line>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-          <line x1="1" y1="12" x2="3" y2="12"></line>
-          <line x1="21" y1="12" x2="23" y2="12"></line>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </svg>
-      </button>
-
-      <a class="consult-button trigger-contact-modal" href="#contactModal">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM9 11H7V9H9V11ZM13 11H11V9H13V11ZM17 11H15V9H17V11Z"/>
-        </svg>
-        <span data-i18n="nav.consult">Konsultasi</span>
-      </a>
-
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-    </div>
-  </header>
-
-  {{-- Mobile Navigation Dropdown --}}
-  <div class="mobile-menu" aria-hidden="true">
-    <div class="mobile-menu-top">
-      <div class="mobile-theme-switch-wrap">
-        <span class="mobile-theme-text" data-i18n="nav.mode_label">Mode Tampilan</span>
-        <button class="theme-toggle-btn mobile-theme-toggle" onclick="toggleTheme()" type="button" aria-label="Ganti mode gelap / terang">
-          <svg class="theme-icon moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg class="theme-icon sun-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-      </div>
-      <div class="mobile-theme-switch-wrap" style="margin-top: 14px;">
-        <span class="mobile-theme-text" data-i18n="nav.lang_label">Pilihan Bahasa</span>
-        <button class="lang-toggle-btn mobile-lang-toggle" onclick="window.toggleLanguage && window.toggleLanguage()" type="button" role="switch" aria-checked="false" aria-label="Ganti Bahasa (ID / EN)" title="Ubah Bahasa (ID / EN)">
-          <span class="lang-slider" aria-hidden="true"></span>
-          <span class="lang-label lang-label-id">ID</span>
-          <span class="lang-label lang-label-en">EN</span>
-        </button>
-      </div>
-    </div>
-    <nav aria-label="Mobile navigation">
-      <a href="{{ route('home') }}#home" data-i18n="nav.home">Beranda</a>
-      <a href="{{ route('about') }}" data-i18n="nav.about">Tentang Kami</a>
-      <a href="{{ route('home') }}#services" data-i18n="nav.services">Layanan</a>
-      <a class="active" href="{{ route('portfolio.index') }}" data-i18n="nav.portfolio">Portofolio</a>
-      <a href="{{ route('home') }}#contact" data-i18n="nav.contact">Kontak</a>
-    </nav>
-  </div>
-
-  <main class="portfolio-detail-main">
-    {{-- ============================================================ --}}
-    {{-- PANORAMIC DETAIL HERO                                        --}}
-    {{-- ============================================================ --}}
-    <section class="detail-hero" aria-label="{{ $portfolio->title }}">
-      <div class="detail-hero-backdrop">
-        <img src="{{ $portfolio->image_url }}" alt="{{ $portfolio->title }}" class="detail-hero-bg-img" />
-        <div class="detail-hero-overlay"></div>
-      </div>
-
-      <div class="detail-hero-content">
-        <nav class="page-breadcrumb light-breadcrumb" aria-label="Breadcrumb">
-          <a href="{{ route('home') }}">Home</a>
-          <span class="breadcrumb-sep" aria-hidden="true">›</span>
-          <a href="{{ route('portfolio.index') }}">Portfolio</a>
-          <span class="breadcrumb-sep" aria-hidden="true">›</span>
-          <span class="breadcrumb-current">{{ Str::limit($portfolio->title, 26) }}</span>
-        </nav>
-
-        <div class="detail-hero-badges">
-          @if($portfolio->category)
-            <span class="badge-cat-tag">{{ $portfolio->category->name }}</span>
-          @endif
-          @if($portfolio->year)
-            <span class="badge-year-tag">{{ $portfolio->year }}</span>
-          @endif
-        </div>
-
-        <h1 class="detail-hero-title">{{ $portfolio->title }}</h1>
-
-        <div class="detail-hero-meta-row">
-          @if($portfolio->location)
-            <span class="hero-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-              {{ $portfolio->location }}
-            </span>
-          @endif
-          @if($portfolio->design_style)
-            <span class="hero-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-              {{ $portfolio->design_style }}
-            </span>
-          @endif
-          @if($portfolio->room_type)
-            <span class="hero-meta-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
-              {{ $portfolio->room_type }}
-            </span>
-          @endif
-        </div>
-      </div>
-    </section>
-
-    {{-- ============================================================ --}}
-    {{-- DETAIL CONTENT & SIDEBAR SECTION                             --}}
-    {{-- ============================================================ --}}
-    <section class="detail-content-section section-pad">
-      <div class="detail-container">
-        
-        <div class="detail-grid">
-          
-          {{-- Left Column: Narrative, Gallery & CTA --}}
-          <div class="detail-main-col">
-            
-            <div class="detail-block">
-              <div class="block-heading-wrap">
-                <span class="block-eyebrow">Deskripsi Proyek</span>
-                <h2 class="block-heading">Tentang Proyek</h2>
-                <div class="block-divider"></div>
-              </div>
-
-              @if($portfolio->description)
-                <div class="detail-prose">
-                  {!! nl2br(e($portfolio->description)) !!}
-                </div>
-              @else
-                <p class="prose-empty">Deskripsi dan rincian teknis untuk proyek ini sedang dalam penyusunan oleh tim desain kami.</p>
-              @endif
+{{-- ============================================================ --}}
+{{-- MAIN IMAGE HERO                                               --}}
+{{-- ============================================================ --}}
+<section class="relative min-h-[55vh] flex items-end overflow-hidden" style="background-color: #1E1812;">
+    {{-- Background Image / Placeholder --}}
+    @if($portfolio->main_image && Storage::disk('public')->exists($portfolio->main_image))
+        <img src="{{ Storage::url($portfolio->main_image) }}"
+             alt="{{ $portfolio->title }}"
+             class="absolute inset-0 w-full h-full object-cover">
+    @else
+        <div class="absolute inset-0"
+             style="background: linear-gradient(135deg, #2A2219 0%, #3E372C 40%, #5A4A38 70%, #8A6F55 100%);">
+            <div class="absolute inset-0 flex items-center justify-center opacity-10">
+                <i class="fas fa-couch" style="font-size: 10rem; color: white;"></i>
             </div>
+        </div>
+    @endif
 
-            {{-- Gallery Showcase --}}
-            @if($portfolio->images && $portfolio->images->count())
-              <div class="detail-block gallery-block">
-                <div class="block-heading-wrap">
-                  <span class="block-eyebrow">Visual Gallery</span>
-                  <h3 class="block-heading">Galeri Foto Proyek</h3>
-                  <div class="block-divider"></div>
-                </div>
+    {{-- Dark gradient overlay --}}
+    <div class="absolute inset-0"
+         style="background: linear-gradient(to top, rgba(20,16,12,0.92) 0%, rgba(20,16,12,0.4) 50%, rgba(20,16,12,0.15) 100%);"></div>
 
-                <div class="gallery-grid">
-                  @foreach($portfolio->images as $img)
-                    <div class="gallery-item" onclick="openLightbox('{{ Storage::url($img->image) }}', '{{ addslashes($img->caption ?? $portfolio->title) }}')">
-                      <img src="{{ Storage::url($img->image) }}" alt="{{ $img->caption ?? $portfolio->title }}" loading="lazy" />
-                      <div class="gallery-item-overlay">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-                        <span>Perbesar</span>
-                      </div>
-                    </div>
-                  @endforeach
-                </div>
-              </div>
+    {{-- Content --}}
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 pt-24">
+        {{-- Breadcrumb --}}
+        <div class="flex items-center gap-2 text-sm mb-4" style="color: rgba(255,255,255,0.5);">
+            <a href="{{ route('home') }}" class="hover:text-white transition-colors">Home</a>
+            <i class="fas fa-chevron-right text-[0.6rem]"></i>
+            <a href="{{ route('portfolio.index') }}" class="hover:text-white transition-colors">Portfolio</a>
+            <i class="fas fa-chevron-right text-[0.6rem]"></i>
+            <span style="color: #B85C4A;">{{ Str::limit($portfolio->title, 30) }}</span>
+        </div>
+
+        {{-- Category badge --}}
+        <div class="mb-3">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold text-white"
+                  style="background-color: rgba(184,92,74,0.85);">
+                {{ $portfolio->category->name ?? 'Portfolio' }}
+            </span>
+        </div>
+
+        {{-- Title --}}
+        <h1 class="font-display text-3xl lg:text-5xl font-semibold text-white leading-tight"
+            style="font-family: 'Cormorant Garamond', serif;">
+            {{ $portfolio->title }}
+        </h1>
+
+        <div class="flex flex-wrap items-center gap-4 mt-3">
+            @if($portfolio->location)
+            <span class="flex items-center gap-1.5 text-sm" style="color: rgba(255,255,255,0.65);">
+                <i class="fas fa-map-marker-alt text-xs" style="color: #B85C4A;"></i>
+                {{ $portfolio->location }}
+            </span>
             @endif
+            @if($portfolio->year)
+            <span class="flex items-center gap-1.5 text-sm" style="color: rgba(255,255,255,0.65);">
+                <i class="fas fa-calendar text-xs" style="color: #B85C4A;"></i>
+                {{ $portfolio->year }}
+            </span>
+          @endif
+        </div>
+      </div>
+    </section>
 
-            {{-- Similar Project CTA Card --}}
-            <div class="detail-cta-card">
-              <div class="cta-card-content">
-                <span class="cta-tag">Konsultasi Eksklusif</span>
-                <h3>Tertarik dengan Konsep Desain Serupa?</h3>
-                <p>Tim Pratama Design Studio siap mendiskusikan kebutuhan ruang, estimasi budget, dan konsep 3D sesuai lokasi Anda.</p>
-              </div>
-              <div class="cta-card-buttons">
-                <a href="#contactModal" class="btn-primary-action trigger-contact-modal">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM9 11H7V9H9V11ZM13 11H11V9H13V11ZM17 11H15V9H17V11Z"/></svg>
-                  <span>Konsultasi Sekarang</span>
-                </a>
-                <a href="{{ route('portfolio.index') }}" class="btn-secondary-action">
-                  <span>Semua Portofolio</span>
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </a>
-              </div>
-            </div>
+{{-- ============================================================ --}}
+{{-- PROJECT DETAILS + DESCRIPTION                                 --}}
+{{-- ============================================================ --}}
+<section class="py-16 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-3 gap-12 lg:gap-16">
 
-          </div>
+            {{-- Left: Description --}}
+            <div class="lg:col-span-2">
+                <h2 class="font-display text-2xl font-semibold mb-3"
+                    style="font-family: 'Cormorant Garamond', serif; color: #3E372C;">
+                    Tentang Proyek
+                </h2>
+                <div class="w-10 h-0.5 mb-6" style="background-color: #B85C4A;"></div>
 
-          {{-- Right Column: Sticky Project Specs --}}
-          <div class="detail-sidebar-col">
-            <div class="spec-card">
-              <div class="spec-card-header">
-                <h3>Detail Spesifikasi</h3>
-                <span>Project Fact Sheet</span>
-              </div>
-              
-              <div class="spec-list">
-                @php
-                  $specItems = [
-                    ['icon' => '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>', 'label' => 'Kategori', 'val' => $portfolio->category?->name],
-                    ['icon' => '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>', 'label' => 'Jenis Proyek', 'val' => $portfolio->project_type],
-                    ['icon' => '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>', 'label' => 'Jenis Ruangan', 'val' => $portfolio->room_type],
-                    ['icon' => '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><line x1="2" y1="12" x2="22" y2="12"></line></svg>', 'label' => 'Design Style', 'val' => $portfolio->design_style],
-                    ['icon' => '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>', 'label' => 'Lokasi', 'val' => $portfolio->location],
-                    ['icon' => '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>', 'label' => 'Klien', 'val' => $portfolio->public_client_name],
-                    ['icon' => '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>', 'label' => 'Tahun', 'val' => $portfolio->year],
-                  ];
-                @endphp
+                @if($portfolio->description)
+                <div class="prose prose-sm max-w-none text-gray-600 leading-relaxed">
+                    {!! nl2br(e($portfolio->description)) !!}
+                </div>
+                @else
+                <p class="text-gray-400 italic">Deskripsi proyek tidak tersedia.</p>
+                @endif
 
-                @foreach($specItems as $item)
-                  @if(!empty($item['val']))
-                    <div class="spec-row">
-                      <div class="spec-row-icon">{!! $item['icon'] !!}</div>
-                      <div class="spec-row-content">
-                        <span class="spec-label">{{ $item['label'] }}</span>
-                        <strong class="spec-val">{{ $item['val'] }}</strong>
-                      </div>
+                {{-- Gallery --}}
+                @if($portfolio->images->count())
+                <div class="mt-12">
+                    <h3 class="font-display text-xl font-semibold mb-2"
+                        style="font-family: 'Cormorant Garamond', serif; color: #3E372C;">
+                        Galeri Foto
+                    </h3>
+                    <div class="w-8 h-0.5 mb-6" style="background-color: #B85C4A;"></div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        @foreach($portfolio->images as $img)
+                        <div class="group relative aspect-square rounded-lg overflow-hidden cursor-pointer"
+                             onclick="openLightbox('{{ Storage::url($img->image) }}', '{{ $img->caption }}')"
+                             style="background-color: #F8F5EF;">
+                            <img src="{{ Storage::url($img->image) }}"
+                                 alt="{{ $img->caption ?? $portfolio->title }}"
+                                 class="w-full h-full object-cover transition-transform duration-400 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
+                                <i class="fas fa-expand-alt text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+                            </div>
+                        </div>
+                        @endforeach
                     </div>
-                  @endif
-                @endforeach
-              </div>
+                </div>
+                @endif
 
-              {{-- WhatsApp Quick Action --}}
-              <div class="spec-card-action">
-                <a href="https://wa.me/6282213641995?text=Halo%20Pratama%20Design%20Studio%2C%20saya%20tertarik%20dengan%20proyek%20{{ urlencode($portfolio->title) }}."
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn-whatsapp-direct">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                  </svg>
-                  <span>Chat Tim via WhatsApp</span>
-                </a>
-              </div>
+                {{-- CTA --}}
+                <div class="mt-12 p-7 rounded-2xl" style="background-color: #F8F5EF; border: 1px solid #E2DDD6;">
+                    <h3 class="font-semibold text-base mb-2" style="color: #3E372C;">Tertarik dengan Proyek Serupa?</h3>
+                    <p class="text-sm text-gray-500 mb-4">Konsultasikan kebutuhan desain Anda dan dapatkan pre-layout concept gratis.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="{{ route('consultation.create') }}?category={{ $portfolio->category?->slug }}"
+                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded text-sm font-semibold text-white transition-all duration-200 hover:opacity-90"
+                           style="background-color: #B85C4A;">
+                            <i class="fas fa-comment-dots"></i>
+                            Konsultasi Proyek Serupa
+                        </a>
+                        <a href="{{ route('portfolio.index') }}"
+                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded text-sm font-semibold transition-all duration-200 hover:opacity-80"
+                           style="background-color: #3E372C; color: white;">
+                            <i class="fas fa-arrow-left text-xs"></i>
+                            Kembali ke Portfolio
+                        </a>
+                    </div>
+                </div>
             </div>
-          </div>
 
+            {{-- Right: Project Details Panel --}}
+            <div>
+                <div class="sticky top-24 rounded-2xl overflow-hidden" style="border: 1px solid #E2DDD6;">
+                    {{-- Header --}}
+                    <div class="p-5" style="background-color: #3E372C;">
+                        <h3 class="font-semibold text-white text-sm tracking-wider uppercase">Detail Proyek</h3>
+                    </div>
+
+                    {{-- Details --}}
+                    <div class="divide-y" style="divide-color: #F0EDEA; background: white;">
+                        @foreach([
+                            ['fas fa-tag',          'Kategori',     $portfolio->category?->name],
+                            ['fas fa-tools',        'Jenis Proyek', $portfolio->project_type],
+                            ['fas fa-door-open',    'Jenis Ruangan',$portfolio->room_type],
+                            ['fas fa-paint-brush',  'Design Style', $portfolio->design_style],
+                            ['fas fa-map-marker',   'Lokasi',       $portfolio->location],
+                            ['fas fa-user',         'Klien',        $portfolio->client_name],
+                            ['fas fa-calendar',     'Tahun',        $portfolio->year],
+                        ] as [$icon, $label, $value])
+                        @if($value)
+                        <div class="flex items-start gap-3 px-5 py-3.5">
+                            <div class="w-7 h-7 rounded flex items-center justify-center flex-shrink-0 mt-0.5"
+                                 style="background-color: #FEF6F4;">
+                                <i class="{{ $icon }} text-xs" style="color: #B85C4A;"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-[0.65rem] font-medium uppercase tracking-wider mb-0.5" style="color: #8A6F55;">{{ $label }}</div>
+                                <div class="text-sm font-medium" style="color: #3E372C;">{{ $value }}</div>
+                            </div>
+                        </div>
+                        @endif
+                        @endforeach
+                    </div>
+
+                    {{-- WhatsApp CTA --}}
+                    <div class="p-4" style="background-color: #F8F5EF; border-top: 1px solid #E2DDD6;">
+                        <a href="https://wa.me/6282213641995?text=Halo%2C%20saya%20tertarik%20dengan%20proyek%20{{ urlencode($portfolio->title) }}%20di%20Pratama%20Design%20Studio."
+                           target="_blank"
+                           class="flex items-center justify-center gap-2 w-full py-3 rounded-lg text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                           style="background-color: #25D366;">
+                            <i class="fab fa-whatsapp text-lg"></i>
+                            Chat WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
 
       </div>
     </section>
 
-    {{-- ============================================================ --}}
-    {{-- RELATED PORTFOLIOS SECTION                                   --}}
-    {{-- ============================================================ --}}
-    @if(isset($related) && $related->count())
-      <section class="related-portfolio-section section-pad">
-        <div class="portfolio-container">
-          <div class="related-section-header">
-            <div>
-              <p class="section-eyebrow" data-i18n="portfolio.related_eyebrow">Proyek Serupa</p>
-              <h2 class="section-title" data-i18n="portfolio.related_title">Karya Terkait Lainnya</h2>
-            </div>
-            <a href="{{ route('portfolio.index', $portfolio->category ? ['category' => $portfolio->category->slug] : []) }}" class="btn-view-all-link">
-              @if($portfolio->category)
-                <span><span data-i18n="portfolio.view_all_category">Lihat Semua</span> {{ $portfolio->category->name }}</span>
-              @else
-                <span data-i18n="portfolio.btn_all">Lihat Semua Proyek</span>
-              @endif
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-
-          <div class="portfolio-grid">
+{{-- ============================================================ --}}
+{{-- RELATED PORTFOLIOS                                            --}}
+{{-- ============================================================ --}}
+@if($related->count())
+<section class="py-16" style="background-color: #F8F5EF; border-top: 1px solid #E2DDD6;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-display text-2xl font-semibold mb-8"
+            style="font-family: 'Cormorant Garamond', serif; color: #3E372C;">
+            Proyek Serupa
+        </h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach($related as $rel)
               <x-portfolio-card :portfolio="$rel" />
             @endforeach

@@ -1,184 +1,173 @@
-{{-- Navbar Component --}}
-{{-- Hidden on top of homepage until scrolled to About Us, fixed on other pages --}}
+{{-- Pratama Design Studio - Canonical Site Header --}}
+<header class="site-header" id="top">
+  <a class="brand" href="{{ route('home') }}" aria-label="Pratama Design Studio">
+    <span class="brand-icon">
+      <img src="{{ asset('assets/images/logo-mark.png') }}?v=3"
+        onerror="this.onerror=null; this.src='/assets/images/logo-mark.png?v=3';"
+        alt="Pratama Design Studio"
+        class="h-9 md:h-10 w-auto object-contain block">
+    </span>
+    <span class="brand-copy">
+      <span class="brand-word">Pratama Design Studio</span>
+      <span class="brand-subtitle">Interior Design &amp; Build</span>
+    </span>
+  </a>
 
-@php
-    $isHome = request()->routeIs('home');
-@endphp
+  <nav class="desktop-nav" aria-label="Main navigation">
+    <a class="{{ request()->routeIs('home') ? 'active' : '' }}"
+      href="{{ route('home') }}">Home</a>
+    <a class="{{ request()->routeIs('about') ? 'active' : '' }}"
+      href="{{ route('about') }}">About</a>
+    <a class="{{ request()->routeIs('services.*') ? 'active' : '' }}"
+      href="{{ route('services.index') }}">Services</a>
+    <a class="{{ request()->routeIs('portfolio.*') ? 'active' : '' }}"
+      href="{{ route('portfolio.index') }}">Portfolio</a>
+    <a class="{{ request()->routeIs('ai-portfolio.*') ? 'active' : '' }}" href="{{ route('ai-portfolio.index') }}">Cari
+      AI</a>
 
-<nav id="main-navbar"
-     x-data="{ open: false, activeSection: 'home' }"
-     class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md transition-all duration-300 ease-in-out {{ $isHome ? '-translate-y-full opacity-0 pointer-events-none' : 'translate-y-0 opacity-100 shadow-sm' }}"
-     style="border-bottom: 1px solid #E5E0D8;">
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-[72px]">
-
-            {{-- Brand / Logo --}}
-            <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                <div class="w-9 h-9 rounded flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-105"
-                     style="background-color: #2E2A23;">
-                    <span class="text-white font-bold text-base leading-none font-display tracking-widest">P</span>
-                </div>
-                <div class="leading-tight">
-                    <div class="font-semibold tracking-wide leading-none"
-                         style="font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: #221F1B;">
-                        Pratama Design Studio
-                    </div>
-                    <div class="text-[9.5px] tracking-[0.2em] uppercase font-semibold mt-1"
-                         style="color: #8C7355;">INTERIOR DESIGN & BUILD</div>
-                </div>
-            </a>
-
-            {{-- Desktop Navigation Links --}}
-            <div class="hidden lg:flex items-center gap-8">
-                <a href="{{ $isHome ? '#hero' : route('home') }}"
-                   @click="activeSection = 'home'"
-                   :class="activeSection === 'home' ? 'text-[#B85C4A] font-semibold' : 'text-[#4A453E] hover:text-[#B85C4A]'"
-                   class="relative text-[13.5px] font-medium tracking-wide transition-colors py-1 group">
-                    Beranda
-                    <span :class="activeSection === 'home' ? 'w-full' : 'w-0 group-hover:w-full'"
-                          class="absolute -bottom-0.5 left-0 h-[2px] rounded-full transition-all duration-200 bg-[#B85C4A]"></span>
-                </a>
-
-                <a href="{{ route('about') }}"
-                   @click="activeSection = 'about'"
-                   :class="activeSection === 'about' || '{{ request()->routeIs('about') }}' === '1' ? 'text-[#B85C4A] font-semibold' : 'text-[#4A453E] hover:text-[#B85C4A]'"
-                   class="relative text-[13.5px] font-medium tracking-wide transition-colors py-1 group">
-                    <span data-i18n="nav.about">Tentang</span>
-                    <span :class="activeSection === 'about' || '{{ request()->routeIs('about') }}' === '1' ? 'w-full' : 'w-0 group-hover:w-full'"
-                          class="absolute -bottom-0.5 left-0 h-[2px] rounded-full transition-all duration-200 bg-[#B85C4A]"></span>
-                </a>
-
-                <a href="{{ $isHome ? '#services' : route('services.index') }}"
-                   @click="activeSection = 'services'"
-                   :class="activeSection === 'services' ? 'text-[#B85C4A] font-semibold' : 'text-[#4A453E] hover:text-[#B85C4A]'"
-                   class="relative text-[13.5px] font-medium tracking-wide transition-colors py-1 group">
-                    Layanan
-                    <span :class="activeSection === 'services' ? 'w-full' : 'w-0 group-hover:w-full'"
-                          class="absolute -bottom-0.5 left-0 h-[2px] rounded-full transition-all duration-200 bg-[#B85C4A]"></span>
-                </a>
-
-                <a href="{{ route('portfolio.index') }}"
-                   @click="activeSection = 'portfolio'"
-                   :class="activeSection === 'portfolio' || '{{ request()->routeIs('portfolio.*') }}' === '1' ? 'text-[#B85C4A] font-semibold' : 'text-[#4A453E] hover:text-[#B85C4A]'"
-                   class="relative text-[13.5px] font-medium tracking-wide transition-colors py-1 group">
-                    Portofolio
-                    <span :class="activeSection === 'portfolio' || '{{ request()->routeIs('portfolio.*') }}' === '1' ? 'w-full' : 'w-0 group-hover:w-full'"
-                          class="absolute -bottom-0.5 left-0 h-[2px] rounded-full transition-all duration-200 bg-[#B85C4A]"></span>
-                </a>
-
-                <a href="{{ route('contact') }}"
-                   @click="activeSection = 'contact'"
-                   :class="activeSection === 'contact' || '{{ request()->routeIs('contact') }}' === '1' ? 'text-[#B85C4A] font-semibold' : 'text-[#4A453E] hover:text-[#B85C4A]'"
-                   class="relative text-[13.5px] font-medium tracking-wide transition-colors py-1 group">
-                    Kontak
-                    <span :class="activeSection === 'contact' || '{{ request()->routeIs('contact') }}' === '1' ? 'w-full' : 'w-0 group-hover:w-full'"
-                          class="absolute -bottom-0.5 left-0 h-[2px] rounded-full transition-all duration-200 bg-[#B85C4A]"></span>
-                </a>
-            </div>
-
-            {{-- Desktop CTA + Mobile Hamburger --}}
-            <div class="flex items-center gap-3">
-                {{-- Language Switcher (Switch-style toggle) --}}
-                <button class="lang-toggle-btn" onclick="window.toggleLanguage && window.toggleLanguage()" type="button" role="switch" aria-checked="false" aria-label="Ganti Bahasa (ID / EN)" title="Ubah Bahasa (ID / EN)">
-                    <span class="lang-slider" aria-hidden="true"></span>
-                    <span class="lang-label lang-label-id">ID</span>
-                    <span class="lang-label lang-label-en">EN</span>
-                </button>
-
-                <button class="theme-toggle-btn" type="button" aria-label="Ganti mode gelap / terang" title="Ganti Mode Gelap / Terang">
-                    <svg class="theme-icon moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                    <svg class="theme-icon sun-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="5"></circle>
-                        <line x1="12" y1="1" x2="12" y2="3"></line>
-                        <line x1="12" y1="21" x2="12" y2="23"></line>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                        <line x1="1" y1="12" x2="3" y2="12"></line>
-                        <line x1="21" y1="12" x2="23" y2="12"></line>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                    </svg>
-                </button>
-
-                <a href="{{ route('consultation.create') }}"
-                   class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-xs font-semibold uppercase tracking-wider text-white transition-all duration-200 hover:opacity-90 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0"
-                   style="background-color: #B85C4A;">
-                    <i class="fas fa-comment-dots text-xs"></i>
-                    Konsultasi
-                </a>
-
-                {{-- Mobile Menu Button --}}
-                <button @click="open = !open"
-                        class="lg:hidden w-9 h-9 flex items-center justify-center rounded text-gray-700 hover:bg-gray-100 transition-colors"
-                        :aria-expanded="open">
-                    <svg x-show="!open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                    </svg>
-                    <svg x-show="open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display:none;">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-        </div>
+    {{-- Estimator Dropdown for compact 13" laptop viewports --}}
+    <div class="nav-dropdown-wrapper relative group" x-data="{ open: false }" @mouseenter="open = true"
+      @mouseleave="open = false">
+      <button type="button" @click="open = !open"
+        class="nav-dropdown-trigger flex items-center gap-1.5 transition-colors cursor-pointer {{ request()->routeIs('estimator.*') || request()->routeIs('ai-estimator.*') ? 'active font-semibold' : '' }}"
+        :class="{ 'active': open }" aria-haspopup="true" :aria-expanded="open">
+        <span>Estimator</span>
+        <svg class="w-3.5 h-3.5 transition-transform duration-200 opacity-70 group-hover:opacity-100"
+          :class="{ 'rotate-180': open }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+        </svg>
+      </button>
+      <div x-show="open" x-cloak x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0 translate-y-2 scale-95"
+        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+        x-transition:leave-end="opacity-0 translate-y-2 scale-95"
+        class="nav-dropdown-menu absolute left-0 top-full mt-2 w-60 rounded-xl shadow-xl py-2 z-50 border backdrop-blur-md"
+        style="background-color: var(--card-bg); border-color: var(--card-border);">
+        <a href="{{ route('estimator.index') }}"
+          class="flex items-center gap-3 px-4 py-2.5 text-xs transition-colors hover:bg-black/5 dark:hover:bg-white/5 {{ request()->routeIs('estimator.*') ? 'font-semibold' : '' }}"
+          style="{{ request()->routeIs('estimator.*') ? 'color: var(--accent);' : 'color: var(--ink);' }}">
+          <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+            style="background-color: rgba(181,91,72,0.12); color: var(--accent);">
+            <i class="fas fa-calculator text-xs"></i>
+          </div>
+          <div>
+            <div class="font-semibold text-xs leading-tight">Cost Estimator</div>
+            <div class="text-[10px] opacity-70 mt-0.5">Kalkulator Standar RAB</div>
+          </div>
+        </a>
+        <a href="{{ route('ai-estimator.index') }}"
+          class="flex items-center gap-3 px-4 py-2.5 text-xs transition-colors hover:bg-black/5 dark:hover:bg-white/5 {{ request()->routeIs('ai-estimator.*') ? 'font-semibold' : '' }}"
+          style="{{ request()->routeIs('ai-estimator.*') ? 'color: var(--accent);' : 'color: var(--ink);' }}">
+          <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+            style="background-color: rgba(181,91,72,0.12); color: var(--accent);">
+            <i class="fas fa-magic text-xs"></i>
+          </div>
+          <div>
+            <div class="font-semibold text-xs leading-tight">AI Smart Estimator</div>
+            <div class="text-[10px] opacity-70 mt-0.5">RAB Otomatis via AI</div>
+          </div>
+        </a>
+      </div>
     </div>
 
-    {{-- Mobile Dropdown Menu --}}
-    <div x-show="open"
-         x-transition:enter="transition ease-out duration-200"
-         x-transition:enter-start="opacity-0 -translate-y-2"
-         x-transition:enter-end="opacity-100 translate-y-0"
-         x-transition:leave="transition ease-in duration-150"
-         x-transition:leave-start="opacity-100 translate-y-0"
-         x-transition:leave-end="opacity-0 -translate-y-2"
-         class="lg:hidden bg-white border-t px-4 pt-3 pb-5 space-y-1 shadow-xl"
-         style="border-color: #E5E0D8; display: none;">
+    <a class="{{ request()->routeIs('contact') ? 'active' : '' }}"
+      href="{{ route('contact') }}">Contact</a>
+  </nav>
 
-        <a href="{{ $isHome ? '#hero' : route('home') }}"
-           @click="open = false; activeSection = 'home'"
-           class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium transition-colors hover:bg-gray-50 text-gray-800">
-            <i class="fas fa-home w-4 text-center text-[#8C7355]"></i>
-            Beranda
-        </a>
-        <a href="{{ route('about') }}"
-           @click="open = false; activeSection = 'about'"
-           class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium transition-colors hover:bg-gray-50 text-gray-800">
-            <i class="fas fa-building w-4 text-center text-[#8C7355]"></i>
-            <span data-i18n="nav.about">Tentang</span>
-        </a>
-        <a href="{{ $isHome ? '#services' : route('services.index') }}"
-           @click="open = false; activeSection = 'services'"
-           class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium transition-colors hover:bg-gray-50 text-gray-800">
-            <i class="fas fa-layer-group w-4 text-center text-[#8C7355]"></i>
-            Layanan
-        </a>
-        <a href="{{ route('portfolio.index') }}"
-           @click="open = false; activeSection = 'portfolio'"
-           class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium transition-colors hover:bg-gray-50 text-gray-800">
-            <i class="fas fa-images w-4 text-center text-[#8C7355]"></i>
-            Portofolio
-        </a>
-        <a href="{{ route('contact') }}"
-           @click="open = false; activeSection = 'contact'"
-           class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium transition-colors hover:bg-gray-50 text-gray-800">
-            <i class="fas fa-envelope w-4 text-center text-[#8C7355]"></i>
-            Kontak
-        </a>
+  <div class="header-actions">
+    {{-- Dark / Light Mode Switcher (Matching Reference: Rounded Square Button with Moon/Sun Icon) --}}
+    <button class="theme-toggle-btn" id="themeToggle" type="button" aria-label="Ganti mode gelap / terang"
+      title="Ganti Mode Gelap / Terang">
+      {{-- Moon Icon (shown in Light Mode to switch to Dark) --}}
+      <svg class="theme-icon moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      {{-- Sun Icon (shown in Dark Mode to switch to Light) --}}
+      <svg class="theme-icon sun-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"></circle>
+        <line x1="12" y1="1" x2="12" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="23"></line>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+        <line x1="1" y1="12" x2="3" y2="12"></line>
+        <line x1="21" y1="12" x2="23" y2="12"></line>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+      </svg>
+    </button>
 
-        <div class="pt-3 border-t border-[#E5E0D8]">
-            <a href="{{ route('consultation.create') }}"
-               class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-lg text-xs font-semibold uppercase tracking-wider text-white transition-opacity hover:opacity-90"
-               style="background-color: #B85C4A;">
-                <i class="fas fa-comment-dots"></i>
-                Konsultasi Sekarang
-            </a>
-        </div>
+    <a class="consult-button trigger-contact-modal" href="{{ route('consultation.create') }}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM9 11H7V9H9V11ZM13 11H11V9H13V11ZM17 11H15V9H17V11Z" />
+      </svg>
+      <span>Konsultasi</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+{{-- Mobile Navigation Dropdown --}}
+<div class="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu-top">
+    <div class="mobile-theme-switch-wrap">
+      <span class="mobile-theme-text">Mode Tampilan</span>
+      <button class="theme-toggle-btn mobile-theme-toggle" type="button" aria-label="Ganti mode gelap / terang">
+        <svg class="theme-icon moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="theme-icon sun-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
     </div>
-</nav>
+  </div>
+  <nav aria-label="Mobile navigation">
+    <a class="{{ request()->routeIs('home') ? 'active' : '' }}"
+      href="{{ route('home') }}">Home</a>
+    <a class="{{ request()->routeIs('about') ? 'active' : '' }}"
+      href="{{ route('about') }}">About</a>
+    <a class="{{ request()->routeIs('services.*') ? 'active' : '' }}"
+      href="{{ route('services.index') }}">Services</a>
+    <a class="{{ request()->routeIs('portfolio.*') ? 'active' : '' }}"
+      href="{{ route('portfolio.index') }}">Portfolio</a>
+    <a class="{{ request()->routeIs('ai-portfolio.*') ? 'active' : '' }}" href="{{ route('ai-portfolio.index') }}">Cari
+      AI Portofolio</a>
+    <div class="mobile-estimator-group py-1 my-1 border-y" style="border-color: rgba(255,255,255,0.08);">
+      <div class="px-4 py-1 text-[10px] font-semibold tracking-wider uppercase" style="color: var(--accent);">Kalkulator
+        Estimasi</div>
+      <a class="{{ request()->routeIs('estimator.*') ? 'active' : '' }} pl-6 flex items-center gap-2"
+        href="{{ route('estimator.index') }}">
+        <i class="fas fa-calculator text-xs opacity-75"></i> Cost Estimator
+      </a>
+      <a class="{{ request()->routeIs('ai-estimator.*') ? 'active' : '' }} pl-6 flex items-center gap-2"
+        href="{{ route('ai-estimator.index') }}">
+        <i class="fas fa-magic text-xs opacity-75"></i> AI Smart Estimator
+      </a>
+    </div>
+    <a class="{{ request()->routeIs('contact') ? 'active' : '' }}"
+      href="{{ route('contact') }}">Contact</a>
+  </nav>
+</div>
 
-{{-- Spacer ONLY for non-homepage pages so content is not behind fixed navbar --}}
-@if(!$isHome)
-<div style="height: 72px;"></div>
+{{-- Subpage Header Spacer: Prevents content from clipping under fixed 80px navbar when not on homepage --}}
+@if(!request()->routeIs('home'))
+  <div class="site-header-spacer" style="height: 80px; width: 100%; flex-shrink: 0;" aria-hidden="true"></div>
 @endif

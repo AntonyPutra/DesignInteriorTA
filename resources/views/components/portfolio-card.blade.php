@@ -5,7 +5,7 @@
     <a href="{{ route('portfolio.show', $portfolio->slug) }}" class="project-card-link" aria-label="{{ $portfolio->title }}">
         <div class="project-image">
             <img src="{{ $portfolio->image_url }}" alt="{{ $portfolio->title }}" loading="lazy" />
-            
+
             <div class="card-badges">
                 @if($portfolio->category)
                     <span class="card-badge-cat">{{ $portfolio->category->name }}</span>
