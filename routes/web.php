@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminCompanyProfileController;
 use App\Http\Controllers\Admin\AdminConsultationController;
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminEstimatorController;
 use App\Http\Controllers\Admin\AdminPortfolioCategoryController;
 use App\Http\Controllers\Admin\AdminPortfolioController;
 use App\Http\Controllers\Admin\AdminServiceController;
@@ -111,4 +112,15 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified'])->group(
     // Company Profile
     Route::get('/company-profile', [AdminCompanyProfileController::class, 'edit'])->name('company-profile.edit');
     Route::put('/company-profile', [AdminCompanyProfileController::class, 'update'])->name('company-profile.update');
+
+    // Estimator Management
+    Route::get('/estimator', [AdminEstimatorController::class, 'index'])->name('estimator.index');
+    Route::put('/estimator/settings', [AdminEstimatorController::class, 'updateSettings'])->name('estimator.settings.update');
+    Route::put('/estimator/grades/{grade}', [AdminEstimatorController::class, 'updateGrade'])->name('estimator.grades.update');
+    Route::post('/estimator/services', [AdminEstimatorController::class, 'storeService'])->name('estimator.services.store');
+    Route::put('/estimator/services/{service}', [AdminEstimatorController::class, 'updateService'])->name('estimator.services.update');
+    Route::delete('/estimator/services/{service}', [AdminEstimatorController::class, 'destroyService'])->name('estimator.services.destroy');
+    Route::post('/estimator/addons', [AdminEstimatorController::class, 'storeAddon'])->name('estimator.addons.store');
+    Route::put('/estimator/addons/{addon}', [AdminEstimatorController::class, 'updateAddon'])->name('estimator.addons.update');
+    Route::delete('/estimator/addons/{addon}', [AdminEstimatorController::class, 'destroyAddon'])->name('estimator.addons.destroy');
 });

@@ -62,7 +62,7 @@
                                 <i class="fas fa-edit"></i>
                             </a>
                             @if($category->portfolios_count == 0)
-                            <form action="{{ route('admin.portfolio-categories.destroy', $category) }}" method="POST" class="inline-block" onsubmit="return confirm('Apakah Anda yakin ingin menghapus kategori ini?');">
+                            <form action="{{ route('admin.portfolio-categories.destroy', $category) }}" method="POST" class="inline-block" data-confirm="Apakah Anda yakin ingin menghapus kategori ini?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="admin-action-btn admin-action-delete" title="Hapus Kategori">

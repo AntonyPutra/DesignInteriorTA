@@ -189,6 +189,28 @@
     }
   });
 
+  /* ── Modal File Upload Label Sync ── */
+  document.querySelectorAll('.modal-file-upload input[type="file"]').forEach((fileInput) => {
+    const wrapper = fileInput.closest('.modal-file-upload');
+    const titleEl = wrapper?.querySelector('.modal-file-title');
+    const defaultTitle = titleEl?.textContent || 'Pilih foto inspirasi, denah, atau sketsa';
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files && fileInput.files[0]) {
+        const f = fileInput.files[0];
+        const sizeMB = (f.size / (1024 * 1024)).toFixed(2);
+        if (titleEl) titleEl.textContent = `${f.name} (${sizeMB} MB)`;
+        wrapper?.classList.add('has-file');
+      } else {
+        if (titleEl) titleEl.textContent = defaultTitle;
+        wrapper?.classList.remove('has-file');
+      }
+    });
+    fileInput.closest('form')?.addEventListener('reset', () => {
+      if (titleEl) titleEl.textContent = defaultTitle;
+      wrapper?.classList.remove('has-file');
+    });
+  });
+
   contactForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const submitBtn = contactForm.querySelector('.btn-modal-submit');
@@ -210,6 +232,9 @@
       });
       const data = await response.json();
       if (response.ok && data.success) {
+        if (data.whatsapp_link && !data.whatsapp_sent_auto) {
+          window.open(data.whatsapp_link, '_blank', 'noopener,noreferrer');
+        }
         if (formSuccessToast) {
           formSuccessToast.hidden = false;
           formSuccessToast.innerHTML = `
@@ -218,8 +243,8 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                 <strong style="font-size:14px;">Berhasil Terkirim! Tiket: #${data.ticket_code}</strong>
               </div>
-              <p style="margin:0; font-size:12px; opacity:0.95; line-height:1.5;">Permintaan konsultasi Anda telah tersimpan di sistem Pratama Design Studio. Tim desainer kami akan segera menghubungi WhatsApp Anda.</p>
-              ${data.whatsapp_link ? `<a href="${data.whatsapp_link}" target="_blank" style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; font-weight:600; color:#fff; text-decoration:underline;">Chat Langsung via WhatsApp &rarr;</a>` : ''}
+              <p style="margin:0; font-size:12px; opacity:0.95; line-height:1.5;">Permintaan konsultasi Anda telah tersimpan di sistem Pratama Design Studio. Detail proyek juga diteruskan ke WhatsApp admin kami.</p>
+              ${data.whatsapp_link ? `<a href="${data.whatsapp_link}" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; font-weight:600; color:#fff; text-decoration:underline;">Kirim / Chat Langsung via WhatsApp &rarr;</a>` : ''}
             </div>
           `;
           if (submitBtn) submitBtn.style.display = 'none';

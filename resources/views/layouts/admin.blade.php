@@ -679,6 +679,227 @@
             background-color: var(--admin-paper-2);
         }
 
+        /* Custom Confirm Dialog (Photo-2 Pill Design with Home Palette) */
+        .admin-confirm-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(28, 26, 21, 0.48);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+        .admin-confirm-overlay.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .admin-confirm-ring {
+            padding: 5px;
+            border-radius: 22px;
+            background: rgba(181, 91, 72, 0.14);
+            border: 1px solid rgba(181, 91, 72, 0.30);
+            box-shadow: 0 22px 55px rgba(37, 34, 28, 0.28);
+            transform: translateY(10px) scale(0.96);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            max-width: 100%;
+        }
+        body.dark-theme .admin-confirm-ring,
+        html.dark-theme .admin-confirm-ring {
+            background: rgba(181, 91, 72, 0.16);
+            border-color: rgba(181, 91, 72, 0.38);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+        }
+        .admin-confirm-overlay.is-open .admin-confirm-ring {
+            transform: translateY(0) scale(1);
+        }
+        .admin-confirm-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-width: min(88vw, 480px);
+            max-width: 560px;
+            padding: 14px 18px;
+            border-radius: 17px;
+            background-color: var(--admin-card);
+            border: 1px solid rgba(181, 91, 72, 0.25);
+        }
+        .admin-confirm-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+            flex: 1;
+        }
+        .admin-confirm-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: rgba(181, 91, 72, 0.14);
+            color: var(--admin-accent);
+            font-size: 0.95rem;
+        }
+        .admin-confirm-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--admin-heading);
+            line-height: 1.3;
+        }
+        .admin-confirm-desc {
+            font-size: 0.78rem;
+            color: var(--admin-muted);
+            margin-top: 2px;
+            line-height: 1.4;
+        }
+        .admin-confirm-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .admin-confirm-cancel {
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--admin-heading);
+            background-color: var(--admin-paper-2);
+            border: 1px solid var(--admin-line);
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        .admin-confirm-cancel:hover {
+            background-color: var(--admin-line);
+        }
+        .admin-confirm-ok {
+            padding: 9px 18px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #ffffff;
+            background-color: var(--admin-accent);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(181, 91, 72, 0.34);
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+        .admin-confirm-ok:hover {
+            background-color: var(--admin-accent-hover);
+            transform: translateY(-1px);
+        }
+        @media (max-width: 540px) {
+            .admin-confirm-card {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 14px;
+            }
+            .admin-confirm-actions {
+                justify-content: flex-end;
+            }
+        }
+
+        /* Animated Modern Checkbox Pill (Admin) */
+        .admin-check-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--admin-line);
+            background-color: var(--admin-paper-2);
+            color: var(--admin-heading);
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+        }
+        .admin-check-pill:hover {
+            border-color: rgba(181, 91, 72, 0.45);
+        }
+        .admin-check-pill:has(input:checked) {
+            border-color: rgba(181, 91, 72, 0.42);
+            background-color: rgba(181, 91, 72, 0.10);
+            color: var(--admin-accent);
+        }
+        .admin-check-pill input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+        }
+        .admin-check-box {
+            width: 18px;
+            height: 18px;
+            border-radius: 6px;
+            border: 1.5px solid var(--admin-line);
+            background-color: var(--admin-card);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .admin-check-box svg {
+            width: 11px;
+            height: 11px;
+            color: #ffffff;
+            opacity: 0;
+            transform: scale(0.45) rotate(-10deg);
+            transition: opacity 0.16s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .admin-check-pill input:checked + .admin-check-box {
+            background-color: var(--admin-accent);
+            border-color: var(--admin-accent);
+            transform: scale(1.06);
+            box-shadow: 0 3px 10px rgba(181, 91, 72, 0.28);
+        }
+        .admin-check-pill input:checked + .admin-check-box svg {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+        /* Explicit 12-Col Grid for Admin Estimator Rows */
+        .est-admin-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 12px;
+            align-items: end;
+        }
+        .est-span-1 { grid-column: span 1 / span 1; }
+        .est-span-2 { grid-column: span 2 / span 2; }
+        .est-span-3 { grid-column: span 3 / span 3; }
+        .est-span-4 { grid-column: span 4 / span 4; }
+        .est-span-12 { grid-column: 1 / -1; }
+        @media (max-width: 1024px) {
+            .est-admin-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .est-span-1, .est-span-2, .est-span-3, .est-span-4 {
+                grid-column: span 1 / span 1;
+            }
+            .est-span-12 {
+                grid-column: 1 / -1;
+            }
+        }
+        @media (max-width: 640px) {
+            .est-admin-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
         /* Adapt existing white cards/inputs in sub-views when Dark Mode is active */
         [data-theme="dark"] main .bg-white,
         html.dark-theme main .bg-white {
@@ -759,6 +980,7 @@
                         ['Kategori Portofolio', 'admin.portfolio-categories.index', 'fas fa-folder-tree', 'admin.nav_categories'],
                         ['Konsultasi', 'admin.consultations.index', 'fas fa-comment-dots', 'admin.nav_consultations'],
                         ['Testimoni', 'admin.testimonials.index', 'fas fa-star', 'admin.nav_testimonials'],
+                        ['Cost Estimator', 'admin.estimator.index', 'fas fa-calculator', 'admin.nav_estimator'],
                         ['Profil Perusahaan', 'admin.company-profile.edit', 'fas fa-building', 'admin.nav_company'],
                     ];
                 @endphp
@@ -889,6 +1111,7 @@
                 'admin.nav_categories': 'Kategori Portofolio',
                 'admin.nav_consultations': 'Konsultasi',
                 'admin.nav_testimonials': 'Testimoni',
+                'admin.nav_estimator': 'Cost Estimator',
                 'admin.nav_company': 'Profil Perusahaan',
                 'admin.logout': 'Logout',
                 'admin.view_website': 'Lihat Website',
@@ -917,6 +1140,7 @@
                 'admin.nav_categories': 'Portfolio Categories',
                 'admin.nav_consultations': 'Consultations',
                 'admin.nav_testimonials': 'Testimonials',
+                'admin.nav_estimator': 'Cost Estimator',
                 'admin.nav_company': 'Company Profile',
                 'admin.logout': 'Logout',
                 'admin.view_website': 'View Website',
@@ -1075,6 +1299,72 @@
                 if (e.key === 'Escape') closeAll(null);
             });
         }
+    })();
+    </script>
+
+    {{-- Custom Delete Confirmation Banner Modal --}}
+    <div id="adminConfirmOverlay" class="admin-confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="adminConfirmTitle">
+        <div class="admin-confirm-ring" onclick="event.stopPropagation()">
+            <div class="admin-confirm-card">
+                <div class="admin-confirm-left">
+                    <div class="admin-confirm-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div id="adminConfirmTitle" class="admin-confirm-title">Konfirmasi Penghapusan</div>
+                        <div id="adminConfirmDesc" class="admin-confirm-desc">Apakah Anda yakin ingin menghapus data ini?</div>
+                    </div>
+                </div>
+                <div class="admin-confirm-actions">
+                    <button type="button" id="adminConfirmCancel" class="admin-confirm-cancel">Batal</button>
+                    <button type="button" id="adminConfirmOk" class="admin-confirm-ok">Hapus</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        var overlay = document.getElementById('adminConfirmOverlay');
+        var descEl  = document.getElementById('adminConfirmDesc');
+        var cancelBtn = document.getElementById('adminConfirmCancel');
+        var okBtn     = document.getElementById('adminConfirmOk');
+        var pendingForm = null;
+
+        if (!overlay) return;
+
+        function closeConfirm() {
+            overlay.classList.remove('is-open');
+            pendingForm = null;
+        }
+
+        document.addEventListener('submit', function(e) {
+            var form = e.target;
+            if (!form || !form.matches('form[data-confirm]')) return;
+            if (form.dataset.confirmed === 'true') return;
+
+            e.preventDefault();
+            pendingForm = form;
+            descEl.textContent = form.getAttribute('data-confirm') || 'Apakah Anda yakin ingin menghapus data ini?';
+            overlay.classList.add('is-open');
+            okBtn.focus();
+        });
+
+        okBtn.addEventListener('click', function() {
+            if (!pendingForm) return;
+            var formToSubmit = pendingForm;
+            formToSubmit.dataset.confirmed = 'true';
+            closeConfirm();
+            formToSubmit.submit();
+        });
+
+        cancelBtn.addEventListener('click', closeConfirm);
+        overlay.addEventListener('click', closeConfirm);
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+                closeConfirm();
+            }
+        });
     })();
     </script>
 

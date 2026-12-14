@@ -47,7 +47,7 @@
         <a href="{{ route('consultation.create') }}?service={{ $service->slug }}"
            class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider transition-all duration-200 group/link mt-auto"
            style="color: var(--accent);">
-            Konsultasi Layanan Ini
+            <span data-i18n="services.card_cta">Konsultasi Layanan Ini</span>
             <i class="fas fa-arrow-right text-[10px] transition-transform duration-200 group-hover/link:translate-x-1"></i>
         </a>
     </div>

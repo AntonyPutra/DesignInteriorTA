@@ -31,7 +31,7 @@
                 <i class="fab fa-whatsapp text-sm"></i>
                 <span>Chat Klien via WhatsApp</span>
             </a>
-            <form action="{{ route('admin.consultations.destroy', $consultation) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data konsultasi ini?');">
+            <form action="{{ route('admin.consultations.destroy', $consultation) }}" method="POST" data-confirm="Apakah Anda yakin ingin menghapus data konsultasi ini?">
                 @csrf
                 @method('DELETE')
                 <button type="submit"
@@ -218,15 +218,51 @@
                 </div>
                 <div class="p-6 text-center">
                     @if($consultation->reference_file && Storage::disk('public')->exists($consultation->reference_file))
-                        <div class="admin-icon-box mx-auto mb-3" style="width: 52px; height: 52px; border-radius: 16px;">
-                            <i class="fas fa-file-download text-lg"></i>
+                        @php
+                            $refUrl  = Storage::url($consultation->reference_file);
+                            $refName = basename($consultation->reference_file);
+                            $refExt  = strtolower(pathinfo($refName, PATHINFO_EXTENSION));
+                            $isImage = in_array($refExt, ['jpg', 'jpeg', 'png', 'webp', 'gif']);
+                            $refSizeKB = round(Storage::disk('public')->size($consultation->reference_file) / 1024, 1);
+                            $refSizeLabel = $refSizeKB >= 1024 ? round($refSizeKB / 1024, 2) . ' MB' : $refSizeKB . ' KB';
+                        @endphp
+
+                        @if($isImage)
+                            <a href="{{ $refUrl }}" target="_blank" rel="noopener noreferrer"
+                               class="block mb-4 rounded-xl overflow-hidden border group relative"
+                               style="border-color: var(--admin-line); background-color: var(--admin-paper-2);"
+                               title="Klik untuk memperbesar gambar">
+                                <img src="{{ $refUrl }}"
+                                     alt="Berkas Referensi {{ $consultation->name }}"
+                                     class="w-full max-h-56 object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+                                <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase tracking-wider text-white"
+                                      style="background: rgba(24, 19, 15, 0.72); backdrop-filter: blur(4px);">
+                                    <i class="fas fa-expand-alt mr-1"></i> Perbesar
+                                </span>
+                            </a>
+                        @else
+                            <div class="admin-icon-box mx-auto mb-3" style="width: 52px; height: 52px; border-radius: 16px;">
+                                <i class="fas {{ $refExt === 'pdf' ? 'fa-file-pdf' : 'fa-file-alt' }} text-lg"></i>
+                            </div>
+                        @endif
+
+                        <p class="text-sm font-semibold mb-0.5 truncate" style="color: var(--admin-heading);" title="{{ $refName }}">
+                            {{ $refName }}
+                        </p>
+                        <p class="text-xs mb-4" style="color: var(--admin-muted);">
+                            {{ strtoupper($refExt) }} &middot; {{ $refSizeLabel }}
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <a href="{{ $refUrl }}" target="_blank" rel="noopener noreferrer" class="admin-btn-secondary justify-center">
+                                <i class="fas fa-external-link-alt text-[11px]"></i>
+                                <span>Lihat</span>
+                            </a>
+                            <a href="{{ $refUrl }}" download="{{ $refName }}" class="admin-btn-primary justify-center">
+                                <i class="fas fa-download text-[11px]"></i>
+                                <span>Unduh</span>
+                            </a>
                         </div>
-                        <p class="text-sm font-semibold mb-1" style="color: var(--admin-heading);">Klien Melampirkan File</p>
-                        <p class="text-xs mb-4" style="color: var(--admin-muted);">Denah, foto eksisting, atau moodboard referensi.</p>
-                        <a href="{{ Storage::url($consultation->reference_file) }}" target="_blank" class="admin-btn-secondary w-full justify-center">
-                            <i class="fas fa-download text-[11px]"></i>
-                            <span>Unduh / Buka Berkas</span>
-                        </a>
                     @else
                         <div class="w-13 h-13 rounded-2xl flex items-center justify-center mx-auto mb-3"
                              style="width: 52px; height: 52px; background-color: var(--admin-paper-2); border: 1px solid var(--admin-line); color: var(--admin-muted);">

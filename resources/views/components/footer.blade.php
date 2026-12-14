@@ -5,52 +5,129 @@
   <div class="modal-dialog">
     <button type="button" class="modal-close" id="closeContactModal" aria-label="Close dialog">&times;</button>
     <div class="modal-header">
-      <div class="card-kicker">
+      <div class="card-kicker" style="color: var(--accent);">
         <svg class="kicker-diamond" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
           <path d="M6 0L12 6L6 12L0 6Z" />
         </svg>
-        <span>KONSULTASI DESAIN</span>
+        <span data-i18n="modal.kicker">KONSULTASI DESAIN</span>
       </div>
-      <h3 id="modalTitle">Mulai Proyek Anda</h3>
-      <p>Diskusikan kebutuhan interior atau eksterior Anda dengan tim desainer dan kontraktor Pratama.</p>
+      <h3 id="modalTitle" data-i18n="modal.title">Mulai Proyek Anda</h3>
+      <p data-i18n="modal.subtitle">Diskusikan kebutuhan interior atau eksterior Anda dengan tim desainer dan kontraktor Pratama.</p>
     </div>
-    <form id="contactForm" class="contact-form" action="{{ route('consultation.store') }}" method="POST">
+    <form id="contactForm" class="contact-form" action="{{ route('consultation.store') }}" method="POST" enctype="multipart/form-data">
       @csrf
       <div class="form-group">
-        <label for="formName">Nama Lengkap</label>
-        <input type="text" id="formName" name="name" placeholder="Nama Anda" required />
+        <label for="formName" data-i18n="modal.name_label">Nama Lengkap</label>
+        <input type="text" id="formName" name="name" placeholder="Nama Anda" data-i18n-placeholder="modal.name_ph" required />
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label for="formEmail">Email</label>
-          <input type="email" id="formEmail" name="email" placeholder="nama@email.com" required />
+          <label for="formEmail" data-i18n="modal.email_label">Email</label>
+          <input type="email" id="formEmail" name="email" placeholder="nama@email.com" data-i18n-placeholder="modal.email_ph" required />
         </div>
         <div class="form-group">
-          <label for="formPhone">Nomor WhatsApp / HP</label>
-          <input type="tel" id="formPhone" name="phone" placeholder="+62 8..." required />
+          <label for="formPhone" data-i18n="modal.phone_label">Nomor WhatsApp / HP</label>
+          <input type="tel" id="formPhone" name="phone" placeholder="+62 8..." data-i18n-placeholder="modal.phone_ph" required />
         </div>
       </div>
       <div class="form-group">
-        <label for="formSubject">Jenis Layanan</label>
-        <select id="formSubject" name="subject" required>
-          <option value="residential">Interior Rumah Tinggal (Landed House)</option>
-          <option value="apartment">Interior Apartemen</option>
-          <option value="commercial">Komersial / F&amp;B / Cafe / Resto</option>
-          <option value="office">Kantor / Office &amp; Reception</option>
-          <option value="booth">Booth Pameran</option>
-          <option value="consultation">Konsultasi &amp; Estimasi Biaya</option>
-        </select>
+        <label for="formSubjectTrigger" data-i18n="modal.service_label">Jenis Layanan</label>
+        <div class="est-dropdown" id="modalSubjectDropdown">
+          <select id="formSubject" name="subject" required class="est-dropdown-native" tabindex="-1" aria-hidden="true">
+            <option value="residential">Interior Rumah Tinggal (Landed House)</option>
+            <option value="apartment">Interior Apartemen</option>
+            <option value="commercial">Komersial / F&amp;B / Cafe / Resto</option>
+            <option value="office">Kantor / Office &amp; Reception</option>
+            <option value="booth">Booth Pameran</option>
+            <option value="consultation">Konsultasi &amp; Estimasi Biaya</option>
+          </select>
+          <button type="button" id="formSubjectTrigger" class="est-dropdown-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <span id="formSubjectLabel">Interior Rumah Tinggal (Landed House)</span>
+            <i class="fas fa-chevron-down est-dropdown-arrow"></i>
+          </button>
+          <div class="est-dropdown-menu" role="listbox" aria-label="Pilih Jenis Layanan"></div>
+        </div>
       </div>
       <div class="form-group">
-        <label for="formMessage">Detail Proyek / Pesan</label>
+        <label for="formMessage" data-i18n="modal.notes_label">Detail Proyek / Pesan</label>
         <textarea id="formMessage" name="message" rows="4"
-          placeholder="Ceritakan ukuran lokasi, konsep yang diinginkan, atau estimasi jadwal..." required></textarea>
+          placeholder="Ceritakan ukuran lokasi, konsep yang diinginkan, atau estimasi jadwal..."
+          data-i18n-placeholder="modal.notes_ph" required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="formReferenceFile" data-i18n="modal.file_label">Berkas Referensi / Denah (Opsional)</label>
+        <div class="modal-file-upload">
+          <input type="file" id="formReferenceFile" name="reference_file" accept=".jpg,.jpeg,.png,.pdf" />
+          <div class="modal-file-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+          </div>
+          <div class="modal-file-info">
+            <span class="modal-file-title" data-i18n="modal.file_title">Pilih foto inspirasi, denah, atau sketsa</span>
+            <span class="modal-file-hint" data-i18n="modal.file_hint">Format: JPG, PNG, PDF &middot; Maks. 5MB</span>
+          </div>
+        </div>
       </div>
       <button type="submit" class="btn-modal-submit">
-        <span>Kirim Pesan Konsultasi</span>
+        <span data-i18n="modal.btn_submit">Kirim Pesan Konsultasi</span>
         <span aria-hidden="true">&rarr;</span>
       </button>
     </form>
+    <script>
+      (function () {
+        var wrap = document.getElementById('modalSubjectDropdown');
+        var select = document.getElementById('formSubject');
+        var trigger = document.getElementById('formSubjectTrigger');
+        var labelEl = document.getElementById('formSubjectLabel');
+        var menu = wrap ? wrap.querySelector('.est-dropdown-menu') : null;
+        if (!wrap || !select || !trigger || !labelEl || !menu) return;
+
+        function sync() {
+          var val = select.value;
+          var opt = select.options[select.selectedIndex];
+          if (opt) labelEl.textContent = opt.textContent.trim();
+          menu.querySelectorAll('.est-dropdown-option').forEach(function (btn) {
+            btn.classList.toggle('is-selected', btn.dataset.value === val);
+          });
+        }
+
+        Array.from(select.options).forEach(function (opt) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'est-dropdown-option';
+          btn.setAttribute('role', 'option');
+          btn.dataset.value = opt.value;
+          btn.textContent = opt.textContent.trim();
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            select.value = opt.value;
+            sync();
+            wrap.classList.remove('is-open');
+            trigger.setAttribute('aria-expanded', 'false');
+          });
+          menu.appendChild(btn);
+        });
+
+        trigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var willOpen = !wrap.classList.contains('is-open');
+          wrap.classList.toggle('is-open', willOpen);
+          trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!wrap.contains(e.target)) {
+            wrap.classList.remove('is-open');
+            trigger.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        sync();
+      })();
+    </script>
     <div id="formSuccessToast" class="form-toast" hidden>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
         stroke-linecap="round" stroke-linejoin="round">
@@ -110,6 +187,20 @@
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="https://wa.me/{{ $ftWaDigits }}" target="_blank" rel="noopener noreferrer"
+          class="social-circle-btn" aria-label="WhatsApp {{ $ftBrand }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+        </a>
+        <a href="mailto:{{ $ftEmail }}" class="social-circle-btn" aria-label="Email {{ $ftBrand }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
           </svg>
         </a>
         <a href="{{ $ftWebsite }}" target="_blank" rel="noopener noreferrer" class="social-circle-btn"

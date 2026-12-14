@@ -87,6 +87,14 @@
                 <div class="flex-1 min-w-0">
                     <p class="text-sm font-semibold text-[#24211d]">Berhasil!</p>
                     <p class="text-xs text-[#564e42] mt-0.5">{{ session('success') }}</p>
+                    @if(session('whatsapp_link'))
+                        <a href="{{ session('whatsapp_link') }}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 mt-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-white transition-opacity hover:opacity-90"
+                           style="background-color: #25D366;">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>Kirim ke WhatsApp Admin &rarr;</span>
+                        </a>
+                    @endif
                 </div>
                 <button onclick="document.getElementById('flash-success').remove()"
                     class="text-gray-400 hover:text-gray-600">
@@ -94,6 +102,13 @@
                 </button>
             </div>
         </div>
+        @if(session('whatsapp_link') && !session('whatsapp_sent_auto'))
+            <script>
+                window.addEventListener('DOMContentLoaded', function () {
+                    window.open(@json(session('whatsapp_link')), '_blank', 'noopener,noreferrer');
+                });
+            </script>
+        @endif
     @endif
 
     {{-- Flash Alert: Error --}}

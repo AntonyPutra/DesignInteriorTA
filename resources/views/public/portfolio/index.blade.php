@@ -1,6 +1,6 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
-@section('title', 'Portfolio â€” Karya Kami')
+@section('title', 'Portfolio — Karya Kami')
 @section('meta_description', 'Portfolio proyek Pratama Design Studio: Landed House, Apartment, F&B, Booth, Office. Lihat karya desain interior dan exterior terbaik kami di Jakarta.')
 
 @section('content')
@@ -13,14 +13,14 @@
       <div class="page-hero-inner">
         <nav class="page-breadcrumb" aria-label="Breadcrumb">
           <a href="{{ route('home') }}">Home</a>
-          <span class="breadcrumb-sep" aria-hidden="true">â€º</span>
+          <span class="breadcrumb-sep" aria-hidden="true">&rsaquo;</span>
           <span class="breadcrumb-current">Portfolio</span>
         </nav>
         
         <p class="page-hero-eyebrow" data-i18n="portfolio.eyebrow">Portofolio Proyek</p>
         <h1 class="page-hero-title" id="page-hero-title" data-i18n="portfolio.title">Karya Kami</h1>
         <p class="page-hero-desc" data-i18n="portfolio.page_desc">
-          Setiap proyek adalah cerminan dari kolaborasi kami dengan klien â€” menciptakan ruang yang fungsional, estetis, dan penuh makna.
+          Setiap proyek adalah cerminan dari kolaborasi kami dengan klien &mdash; menciptakan ruang yang fungsional, estetis, dan penuh makna.
         </p>
       </div>
     </section>
@@ -100,13 +100,13 @@
         {{-- Consultation Callout Strip --}}
         <div class="portfolio-callout-strip">
           <div class="callout-copy">
-            <p class="callout-eyebrow">Konsultasi Desain &amp; Build</p>
-            <h3>Tertarik Mewujudkan Ruang Impian Anda?</h3>
-            <p class="callout-desc">Diskusikan ide, ukuran ruang, dan preferensi estetika Anda bersama tim arsitek dan desainer interior Pratama.</p>
+            <p class="callout-eyebrow" data-i18n="portfolio.callout_eyebrow">Konsultasi Desain &amp; Build</p>
+            <h3 data-i18n="portfolio.callout_title">Tertarik Mewujudkan Ruang Impian Anda?</h3>
+            <p class="callout-desc" data-i18n="portfolio.callout_desc">Diskusikan ide, ukuran ruang, dan preferensi estetika Anda bersama tim arsitek dan desainer interior Pratama.</p>
           </div>
           <div class="callout-action">
             <a href="#contactModal" class="btn-callout-consult trigger-contact-modal">
-              <span>Konsultasikan Proyek</span>
+              <span data-i18n="portfolio.callout_btn">Konsultasikan Proyek</span>
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -118,74 +118,4 @@
     </section>
   </main>
 
-  {{-- ============================================================ --}}
-  {{-- KONSULTASI / CONTACT MODAL DIALOG                            --}}
-  {{-- ============================================================ --}}
-  <dialog class="contact-modal" id="contactModal">
-    <div class="contact-modal-backdrop" onclick="document.getElementById('contactModal').close()"></div>
-    <div class="contact-modal-box">
-      <button class="modal-close-btn" type="button" aria-label="Tutup form" onclick="document.getElementById('contactModal').close()">&times;</button>
-      <div class="modal-header">
-        <span class="modal-brand-badge">P</span>
-        <h3 class="modal-title">Konsultasi Proyek</h3>
-        <p class="modal-subtitle">Ceritakan rencana interior atau renovasi Anda. Tim Pratama akan merespons dalam waktu 1x24 jam.</p>
-      </div>
-      <form class="modal-form" id="consultationModalForm" action="{{ route('consultation.store') }}" method="POST">
-        @csrf
-        <div class="form-row">
-          <div class="form-group">
-            <label for="formName">Nama Lengkap</label>
-            <input type="text" id="formName" name="name" placeholder="Nama Anda" required />
-          </div>
-          <div class="form-group">
-            <label for="formEmail">Alamat Email</label>
-            <input type="email" id="formEmail" name="email" placeholder="nama@email.com" required />
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="formPhone">Nomor WhatsApp / HP</label>
-            <input type="tel" id="formPhone" name="phone" placeholder="+62 8..." required />
-          </div>
-          <div class="form-group">
-            <label for="formSubject">Jenis Layanan</label>
-            <select id="formSubject" name="subject">
-              <option value="residential">Interior Rumah Tinggal (Landed House)</option>
-              <option value="apartment">Interior Apartemen</option>
-              <option value="commercial">Komersial / F&amp;B / Cafe / Resto</option>
-              <option value="office">Kantor / Office &amp; Reception</option>
-              <option value="booth">Booth Pameran</option>
-              <option value="consultation">Konsultasi &amp; Estimasi Biaya</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="formMessage">Detail Proyek / Pesan</label>
-          <textarea id="formMessage" name="message" rows="4" placeholder="Ceritakan ukuran lokasi, konsep yang diinginkan, atau estimasi jadwal..." required></textarea>
-        </div>
-        <button type="submit" class="btn-modal-submit">
-          <span>Kirim Pesan Konsultasi</span>
-          <span aria-hidden="true">â†’</span>
-        </button>
-      </form>
-    </div>
-  </dialog>
-
-
-@endsection
-
-@section('scripts')
-<script>
-  // Subpage script for modal triggering and active header
-  document.addEventListener('DOMContentLoaded', function() {
-    const triggers = document.querySelectorAll('.trigger-contact-modal');
-    const modal = document.getElementById('contactModal');
-    triggers.forEach(trigger => {
-      trigger.addEventListener('click', function(e) {
-        e.preventDefault();
-        if (modal) modal.showModal();
-      });
-    });
-  });
-</script>
 @endsection

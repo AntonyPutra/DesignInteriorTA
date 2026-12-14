@@ -38,6 +38,21 @@
                 </div>
                 <h3 class="text-xl font-semibold mb-2" style="font-family: var(--serif); color: var(--text-heading);">Form Berhasil Terkirim!</h3>
                 <p class="text-sm leading-relaxed mb-4" style="color: var(--text-lead);">{{ session('success') }}</p>
+                @if(session('whatsapp_link'))
+                <p class="text-xs" style="color: var(--muted);">
+                    @if(session('whatsapp_sent_auto'))
+                        Notifikasi detail proyek telah otomatis diteruskan ke WhatsApp admin. Anda juga dapat membuka chat langsung:
+                    @else
+                        Mengarahkan ke WhatsApp admin dengan rincian proyek Anda... Jika tab WhatsApp tidak terbuka otomatis, klik tombol di bawah:
+                    @endif
+                </p>
+                <a href="{{ session('whatsapp_link') }}" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 mt-3 px-5 py-2.5 rounded-full text-sm font-semibold text-white shadow-sm"
+                   style="background-color: #25D366;">
+                    <i class="fab fa-whatsapp"></i>
+                    Kirim Detail ke WhatsApp Admin
+                </a>
+                @else
                 <p class="text-xs" style="color: var(--muted);">
                     Sambil menunggu, Anda bisa menghubungi kami langsung via WhatsApp:
                 </p>
@@ -47,6 +62,7 @@
                     <i class="fab fa-whatsapp"></i>
                     Chat WhatsApp
                 </a>
+                @endif
             </div>
         </div>
         @endif

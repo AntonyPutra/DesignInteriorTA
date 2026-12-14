@@ -65,4 +65,14 @@ return [
         'app_bearer_token'  => env('APP_API_BEARER_TOKEN', 'pratama_secret_token_2026'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | WhatsApp Gateway (Opsional - Fonnte / Compatible API)
+    |--------------------------------------------------------------------------
+    */
+    'whatsapp' => [
+        'token'    => env('WHATSAPP_API_TOKEN'),
+        'endpoint' => env('WHATSAPP_API_ENDPOINT', 'https://api.fonnte.com/send'),
+    ],
+
 ];

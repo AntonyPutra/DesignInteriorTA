@@ -94,7 +94,7 @@
                                 <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-2.5 backdrop-blur-[2px]"
                                      style="background-color: rgba(30, 24, 18, 0.72);">
                                     <div class="flex justify-end">
-                                        <form action="{{ route('admin.portfolio.gallery.destroy', [$portfolio, $img->id]) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus foto ini?');">
+                                        <form action="{{ route('admin.portfolio.gallery.destroy', [$portfolio, $img->id]) }}" method="POST" data-confirm="Apakah Anda yakin ingin menghapus foto ini?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"

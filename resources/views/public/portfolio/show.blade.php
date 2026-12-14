@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', $portfolio->title . ' â€” Portfolio')
-@section('meta_description', Str::limit($portfolio->description ?? $portfolio->title . ' â€” Proyek desain interior oleh Pratama Design Studio di Jakarta.', 160))
+@section('title', $portfolio->title . ' — Portfolio')
+@section('meta_description', Str::limit($portfolio->description ?? $portfolio->title . ' — Proyek desain interior oleh Pratama Design Studio di Jakarta.', 160))
 
 @section('content')
 
@@ -218,60 +218,6 @@
       <p id="lightboxCaption" class="lightbox-caption-text"></p>
     </div>
   </div>
-
-  {{-- ============================================================ --}}
-  {{-- KONSULTASI / CONTACT MODAL DIALOG                            --}}
-  {{-- ============================================================ --}}
-  <dialog class="contact-modal" id="contactModal">
-    <div class="contact-modal-backdrop" onclick="document.getElementById('contactModal').close()"></div>
-    <div class="contact-modal-box">
-      <button class="modal-close-btn" type="button" aria-label="Tutup form" onclick="document.getElementById('contactModal').close()">&times;</button>
-      <div class="modal-header">
-        <span class="modal-brand-badge">P</span>
-        <h3 class="modal-title">Konsultasi Proyek</h3>
-        <p class="modal-subtitle">Ceritakan rencana interior atau renovasi Anda. Tim Pratama akan merespons dalam waktu 1x24 jam.</p>
-      </div>
-      <form class="modal-form" id="consultationModalForm" action="{{ route('consultation.store') }}" method="POST">
-        @csrf
-        <div class="form-row">
-          <div class="form-group">
-            <label for="formName">Nama Lengkap</label>
-            <input type="text" id="formName" name="name" placeholder="Nama Anda" required />
-          </div>
-          <div class="form-group">
-            <label for="formEmail">Alamat Email</label>
-            <input type="email" id="formEmail" name="email" placeholder="nama@email.com" required />
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="formPhone">Nomor WhatsApp / HP</label>
-            <input type="tel" id="formPhone" name="phone" placeholder="+62 8..." required />
-          </div>
-          <div class="form-group">
-            <label for="formSubject">Jenis Layanan</label>
-            <select id="formSubject" name="subject">
-              <option value="residential">Interior Rumah Tinggal (Landed House)</option>
-              <option value="apartment">Interior Apartemen</option>
-              <option value="commercial">Komersial / F&amp;B / Cafe / Resto</option>
-              <option value="office">Kantor / Office &amp; Reception</option>
-              <option value="booth">Booth Pameran</option>
-              <option value="consultation">Konsultasi &amp; Estimasi Biaya</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="formMessage">Detail Proyek / Pesan</label>
-          <textarea id="formMessage" name="message" rows="4" placeholder="Ceritakan ukuran lokasi, konsep yang diinginkan, atau estimasi jadwal..." required></textarea>
-        </div>
-        <button type="submit" class="btn-modal-submit">
-          <span>Kirim Pesan Konsultasi</span>
-          <span aria-hidden="true">â†’</span>
-        </button>
-      </form>
-    </div>
-  </dialog>
-
 
 @endsection
 

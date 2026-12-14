@@ -67,7 +67,7 @@
                             <a href="{{ route('admin.portfolio.edit', $portfolio) }}" class="admin-action-btn admin-action-edit" title="Edit Proyek">
                                 <i class="fas fa-edit"></i>
                             </a>
-                            <form action="{{ route('admin.portfolio.destroy', $portfolio) }}" method="POST" class="inline-block" onsubmit="return confirm('Apakah Anda yakin ingin menghapus portofolio ini beserta gambarnya?');">
+                            <form action="{{ route('admin.portfolio.destroy', $portfolio) }}" method="POST" class="inline-block" data-confirm="Apakah Anda yakin ingin menghapus portofolio ini beserta gambarnya?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="admin-action-btn admin-action-delete" title="Hapus Proyek">

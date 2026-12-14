@@ -67,7 +67,7 @@
                             <a href="{{ route('admin.testimonials.edit', $testimonial) }}" class="admin-action-btn admin-action-edit" title="Edit Testimoni">
                                 <i class="fas fa-edit"></i>
                             </a>
-                            <form action="{{ route('admin.testimonials.destroy', $testimonial) }}" method="POST" class="inline-block" onsubmit="return confirm('Apakah Anda yakin ingin menghapus testimoni ini?');">
+                            <form action="{{ route('admin.testimonials.destroy', $testimonial) }}" method="POST" class="inline-block" data-confirm="Apakah Anda yakin ingin menghapus testimoni ini?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="admin-action-btn admin-action-delete" title="Hapus Testimoni">

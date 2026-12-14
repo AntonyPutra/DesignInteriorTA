@@ -7,8 +7,11 @@
 
 <x-subpage-hero
     title="Contact Us"
+    title-key="contact.page_title"
     eyebrow="Hubungi Kami"
+    eyebrow-key="contact.page_eyebrow"
     description="Ada pertanyaan atau ingin mendiskusikan proyek Anda? Kami siap membantu. Hubungi kami melalui saluran yang paling nyaman untuk Anda."
+    desc-key="contact.page_desc"
     :breadcrumbs="['Contact' => '']"
     image-keyword="office"
 />
@@ -32,13 +35,13 @@
                      style="background-color: rgba(37,211,102,0.12); border: 1px solid rgba(37,211,102,0.25);">
                     <i class="fab fa-whatsapp text-3xl" style="color: #25D366;"></i>
                 </div>
-                <div class="text-xs font-semibold tracking-wider uppercase mb-1.5" style="color: var(--muted);">WhatsApp (Utama)</div>
+                <div class="text-xs font-semibold tracking-wider uppercase mb-1.5" style="color: var(--muted);" data-i18n="contact.wa_label">WhatsApp (Utama)</div>
                 <div class="font-semibold text-lg mb-1" style="font-family: var(--serif); font-size: 1.25rem; color: var(--text-heading);">+62 822 1364 1995</div>
-                <div class="text-xs mb-4" style="color: var(--muted);">Respon cepat · Setiap hari</div>
+                <div class="text-xs mb-4" style="color: var(--muted);" data-i18n="contact.wa_sub">Respon cepat &middot; Setiap hari</div>
                 <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full text-white transition-all duration-200 shadow-sm"
                       style="background-color: #25D366;">
                     <i class="fab fa-whatsapp"></i>
-                    Chat Sekarang
+                    <span data-i18n="contact.wa_btn">Chat Sekarang</span>
                 </span>
             </a>
 
@@ -54,11 +57,11 @@
                 </div>
                 <div class="text-xs font-semibold tracking-wider uppercase mb-1.5" style="color: var(--muted);">Email</div>
                 <div class="font-semibold text-base mb-1" style="font-family: var(--serif); font-size: 1.25rem; color: var(--text-heading);">pratamadsb@gmail.com</div>
-                <div class="text-xs mb-4" style="color: var(--muted);">Respon dalam 1×24 jam</div>
+                <div class="text-xs mb-4" style="color: var(--muted);" data-i18n="contact.email_sub">Respon dalam 1×24 jam</div>
                 <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full text-white transition-all duration-200 shadow-sm"
                       style="background-color: var(--accent);">
                     <i class="fas fa-envelope"></i>
-                    Kirim Email
+                    <span data-i18n="contact.email_btn">Kirim Email</span>
                 </span>
             </a>
 
@@ -74,11 +77,11 @@
                 </div>
                 <div class="text-xs font-semibold tracking-wider uppercase mb-1.5" style="color: var(--muted);">Instagram</div>
                 <div class="font-semibold text-lg mb-1" style="font-family: var(--serif); font-size: 1.25rem; color: var(--text-heading);">@pratamaid.studio</div>
-                <div class="text-xs mb-4" style="color: var(--muted);">Lihat portofolio terbaru</div>
+                <div class="text-xs mb-4" style="color: var(--muted);" data-i18n="contact.ig_sub">Lihat portofolio terbaru</div>
                 <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full text-white transition-all duration-200 shadow-sm"
                       style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);">
                     <i class="fab fa-instagram"></i>
-                    Follow Kami
+                    <span data-i18n="contact.ig_btn">Follow Kami</span>
                 </span>
             </a>
         </div>
@@ -94,7 +97,7 @@
                     <i class="fas fa-map-marker-alt text-lg text-white"></i>
                 </div>
                 <div>
-                    <h3 class="font-semibold text-base mb-1.5" style="font-family: var(--serif); font-size: 1.2rem; color: var(--text-heading);">Alamat Kantor</h3>
+                    <h3 class="font-semibold text-base mb-1.5" style="font-family: var(--serif); font-size: 1.2rem; color: var(--text-heading);" data-i18n="contact.addr_title">Alamat Kantor</h3>
                     <p class="text-sm leading-relaxed" style="color: var(--text-lead);">
                         Puri Orchard Apartment<br>
                         Orange Grove Tower 21/09<br>
@@ -102,7 +105,7 @@
                     </p>
                     <div class="mt-3 text-xs" style="color: var(--muted);">
                         <i class="fas fa-info-circle mr-1" style="color: var(--accent);"></i>
-                        Kunjungan sebaiknya dengan janji terlebih dahulu
+                        <span data-i18n="contact.addr_note">Kunjungan sebaiknya dengan janji terlebih dahulu</span>
                     </div>
                 </div>
             </div>
@@ -115,25 +118,25 @@
                     <i class="fas fa-globe text-lg text-white"></i>
                 </div>
                 <div class="flex-1">
-                    <h3 class="font-semibold text-base mb-1.5" style="font-family: var(--serif); font-size: 1.2rem; color: var(--text-heading);">Website Resmi</h3>
+                    <h3 class="font-semibold text-base mb-1.5" style="font-family: var(--serif); font-size: 1.2rem; color: var(--text-heading);" data-i18n="contact.web_title">Website Resmi</h3>
                     <a href="https://pratamadesign.com" target="_blank" rel="noopener noreferrer"
                        class="text-sm font-medium transition-colors hover:underline"
                        style="color: var(--accent);">
                         pratamadesign.com
                     </a>
-                    <p class="text-xs mt-1.5" style="color: var(--muted);">Kunjungi website resmi kami untuk informasi terlengkap</p>
+                    <p class="text-xs mt-1.5" style="color: var(--muted);" data-i18n="contact.web_desc">Kunjungi website resmi kami untuk informasi terlengkap</p>
 
                     {{-- Operational hours --}}
                     <div class="mt-4 pt-4 border-t" style="border-color: var(--line);">
-                        <h4 class="text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--muted);">Jam Operasional</h4>
+                        <h4 class="text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--muted);" data-i18n="contact.hours_title">Jam Operasional</h4>
                         <div class="space-y-1 text-xs" style="color: var(--text-lead);">
                             <div class="flex justify-between">
-                                <span>Senin — Sabtu</span>
+                                <span data-i18n="contact.hours_mon_sat">Senin — Sabtu</span>
                                 <span class="font-medium" style="color: var(--text-heading);">08:30 — 17:30 WIB</span>
                             </div>
                             <div class="flex justify-between">
-                                <span>Minggu / Hari Libur</span>
-                                <span class="font-medium" style="color: var(--muted);">Hanya via WhatsApp</span>
+                                <span data-i18n="contact.hours_sun">Minggu / Hari Libur</span>
+                                <span class="font-medium" style="color: var(--muted);" data-i18n="contact.hours_sun_val">Hanya via WhatsApp</span>
                             </div>
                         </div>
                     </div>
@@ -151,35 +154,35 @@
         <div class="grid lg:grid-cols-2 gap-10 items-center">
 
             <div class="fade-up">
-                <p class="text-xs font-semibold tracking-[0.18em] uppercase mb-3" style="color: var(--accent);">Mulai Proyek</p>
+                <p class="text-xs font-semibold tracking-[0.18em] uppercase mb-3" style="color: var(--accent);" data-i18n="contact.cta_eyebrow">Mulai Proyek</p>
                 <h2 class="font-display text-3xl lg:text-4xl font-semibold text-white mb-4"
-                    style="font-family: var(--serif);">
+                    style="font-family: var(--serif);" data-i18n="contact.cta_title">
                     Siap Berdiskusi tentang Proyek Anda?
                 </h2>
-                <p class="text-sm leading-relaxed mb-6" style="color: rgba(255,255,255,0.7);">
+                <p class="text-sm leading-relaxed mb-6" style="color: rgba(255,255,255,0.7);" data-i18n="contact.cta_desc">
                     Isi form konsultasi kami untuk mendapatkan respons lebih cepat. Tim kami akan menghubungi Anda dalam 1×24 jam untuk mendiskusikan kebutuhan desain Anda.
                 </p>
 
                 <div class="space-y-3">
                     @foreach([
-                        ['fas fa-check', 'Konsultasi awal gratis, tanpa komitmen'],
-                        ['fas fa-check', 'Pre-layout concept gratis sebelum agreement'],
-                        ['fas fa-check', 'Tim berpengalaman multi-segmen'],
-                        ['fas fa-check', 'Transparansi anggaran & timeline'],
-                    ] as [$icon, $text])
+                        ['fas fa-check', 'Konsultasi awal gratis, tanpa komitmen', 'contact.cta_b1'],
+                        ['fas fa-check', 'Pre-layout concept gratis sebelum agreement', 'contact.cta_b2'],
+                        ['fas fa-check', 'Tim berpengalaman multi-segmen', 'contact.cta_b3'],
+                        ['fas fa-check', 'Transparansi anggaran & timeline', 'contact.cta_b4'],
+                    ] as [$icon, $text, $bKey])
                     <div class="flex items-center gap-3">
                         <div class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
                              style="background-color: rgba(181,91,72,0.35);">
                             <i class="{{ $icon }} text-[0.5rem]" style="color: #f7a696;"></i>
                         </div>
-                        <span class="text-sm" style="color: rgba(255,255,255,0.8);">{{ $text }}</span>
+                        <span class="text-sm" style="color: rgba(255,255,255,0.8);" data-i18n="{{ $bKey }}">{{ $text }}</span>
                     </div>
                     @endforeach
                 </div>
             </div>
 
             <div class="fade-up rounded-2xl p-7 border" style="background-color: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12); box-shadow: 0 8px 32px rgba(0,0,0,0.3);">
-                <h3 class="font-semibold mb-5" style="font-family: var(--serif); font-size: 1.25rem; color: #f5f0e8;">Hubungi Kami Langsung</h3>
+                <h3 class="font-semibold mb-5" style="font-family: var(--serif); font-size: 1.25rem; color: #f5f0e8;" data-i18n="contact.direct_title">Hubungi Kami Langsung</h3>
 
                 <div class="space-y-3">
                     {{-- WhatsApp --}}
@@ -207,8 +210,8 @@
                             <i class="fas fa-file-alt text-white"></i>
                         </div>
                         <div class="flex-1 min-w-0">
-                            <div class="text-xs font-medium mb-0.5" style="color: #f7a696;">Form Konsultasi</div>
-                            <div class="text-sm font-semibold truncate" style="color: #f5f0e8;">Isi Form Detail Proyek</div>
+                            <div class="text-xs font-medium mb-0.5" style="color: #f7a696;" data-i18n="contact.form_label">Form Konsultasi</div>
+                            <div class="text-sm font-semibold truncate" style="color: #f5f0e8;" data-i18n="contact.form_sub">Isi Form Detail Proyek</div>
                         </div>
                         <i class="fas fa-arrow-right text-xs flex-shrink-0 transition-transform duration-200 group-hover:translate-x-1" style="color: var(--accent);"></i>
                     </a>

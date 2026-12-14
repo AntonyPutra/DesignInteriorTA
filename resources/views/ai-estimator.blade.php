@@ -6,21 +6,19 @@
 @section('content')
 
     {{-- Subpage Hero with Database Image & Gradient Blend --}}
-    <x-subpage-hero title="AI Smart Cost Estimator" eyebrow="Kalkulator Cerdas Berbasis AI"
+    <x-subpage-hero title="AI Smart Cost Estimator" title-key="ai_est.page_title" eyebrow="Kalkulator Cerdas Berbasis AI" eyebrow-key="ai_est.page_eyebrow"
         description="Ceritakan impian, ukuran, dan kebutuhan ruangan Anda secara bebas. AI studio kami akan membedah item pekerjaan, menghitung estimasi volume, dan menyusun draf RAB transparan."
+        desc-key="ai_est.page_desc"
         :breadcrumbs="['Cost Estimator' => route('estimator.index'), 'AI Smart Estimator' => '']" image-keyword="bedroom">
         {{-- Estimator Mode Switcher Tabs --}}
-        <div class="inline-flex p-1.5 rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 shadow-lg">
-            <a href="{{ route('estimator.index') }}"
-                class="px-4 py-2 rounded-xl text-xs font-semibold text-white/70 hover:text-white transition-all flex items-center gap-2">
-                <i class="fas fa-calculator text-xs"></i>
-                <span>Kalkulator Standar</span>
+        <div class="est-mode-tabs">
+            <a href="{{ route('estimator.index') }}" class="est-mode-tab">
+                <i class="fas fa-calculator"></i>
+                <span data-i18n="est.tab_std">Kalkulator Standar</span>
             </a>
-            <a href="{{ route('ai-estimator.index') }}"
-                class="px-4 py-2 rounded-xl text-xs font-semibold tracking-wide text-white transition-all shadow-md flex items-center gap-2"
-                style="background-color: var(--accent);">
-                <i class="fas fa-magic text-amber-300 text-xs"></i>
-                <span>AI Smart Estimator</span>
+            <a href="{{ route('ai-estimator.index') }}" class="est-mode-tab is-active">
+                <i class="fas fa-magic text-amber-300"></i>
+                <span data-i18n="est.tab_ai">AI Smart Estimator</span>
             </a>
         </div>
     </x-subpage-hero>
@@ -32,151 +30,186 @@
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
             {{-- Input Form Card --}}
-            <div class="rounded-3xl overflow-hidden shadow-md transition-all duration-300 border"
-                style="background-color: var(--card-bg); border-color: var(--card-border); box-shadow: var(--card-shadow);">
+            <div class="transition-all duration-300 border"
+                style="background-color: var(--card-bg); border-color: var(--card-border); box-shadow: var(--card-shadow); border-radius: 22px; overflow: hidden;">
                 
                 {{-- Card Header --}}
-                <div class="px-7 sm:px-8 py-5 flex items-center justify-between" style="background-color: var(--brown-deep);">
-                    <div class="flex items-center gap-3">
-                        <div class="w-8 h-8 rounded-xl flex items-center justify-center text-white"
-                             style="background-color: var(--accent);">
-                            <i class="fas fa-robot text-sm"></i>
+                <div class="flex items-center justify-between" style="background-color: var(--brown-deep); padding: 22px 30px;">
+                    <div style="display: flex; align-items: center; gap: 14px;">
+                        <div class="flex items-center justify-center text-white shrink-0"
+                             style="width: 42px; height: 42px; border-radius: 12px; background-color: var(--accent);">
+                            <i class="fas fa-robot text-base"></i>
                         </div>
                         <div>
-                            <h2 class="text-white font-display font-semibold text-lg sm:text-xl tracking-wide leading-tight">
+                            <h2 class="font-display font-semibold text-lg sm:text-xl tracking-wide leading-tight" style="color: #ffffff;" data-i18n="ai_est.header_title">
                                 Parameter &amp; Kebutuhan Ruang
                             </h2>
-                            <p class="text-[11px] text-white/60">Didukung oleh Sistem Estimasi AI 9Router Pratama Studio</p>
+                            <p class="text-[11px] mt-0.5" style="color: rgba(255, 255, 255, 0.68);" data-i18n="ai_est.header_sub">Didukung oleh Sistem Estimasi AI 9Router Pratama Studio</p>
                         </div>
                     </div>
-                    <span class="text-xs px-3 py-1 rounded-full text-amber-300 border border-amber-400/30 bg-amber-400/10 font-medium hidden sm:inline">
-                        Tarif Resmi Studio
+                    <span class="text-[11px] font-medium hidden sm:inline-flex items-center gap-1.5"
+                          style="padding: 6px 14px; border-radius: 999px; color: #f7c78f; border: 1px solid rgba(247, 199, 143, 0.32); background: rgba(247, 199, 143, 0.10);">
+                        <i class="fas fa-shield-alt text-[10px]"></i>
+                        <span data-i18n="ai_est.header_badge">Tarif Resmi Studio</span>
                     </span>
                 </div>
 
-                <div class="p-6 sm:p-8">
+                <div class="space-y-7" style="padding: 28px 30px;">
                     {{-- Quick Presets / Templates --}}
-                    <div class="mb-7 pb-6 border-b" style="border-color: var(--line);">
+                    <div class="pb-6 border-b" style="border-color: var(--line);">
                         <div class="flex items-center justify-between mb-3.5">
                             <span class="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5" style="color: var(--text-heading);">
-                                <i class="fas fa-bolt text-amber-500"></i>
-                                <span>Inspirasi Cepat / Quick Presets:</span>
+                                <i class="fas fa-bolt" style="color: var(--accent);"></i>
+                                <span data-i18n="ai_est.presets_title">Inspirasi Cepat / Quick Presets</span>
                             </span>
-                            <span class="text-[11px]" style="color: var(--muted);">(Klik untuk mengisi otomatis)</span>
+                            <span class="text-[11px]" style="color: var(--muted);" data-i18n="ai_est.presets_hint">Klik untuk mengisi otomatis</span>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <button type="button"
-                                class="preset-chip text-left p-3 rounded-xl border transition-all hover:scale-[1.01] hover:border-[#b55b48] group"
-                                style="background-color: var(--paper); border-color: var(--line);"
+                                class="preset-chip ai-preset-card group"
                                 data-room="Master Bedroom" data-size="20" data-style="Japandi Modern"
                                 data-details="Master Bedroom ukuran 4x5 meter (20m²) di apartemen. Gaya Japandi Modern dengan sentuhan warm oak wood. Kebutuhan: wardrobe custom full plafon dengan sliding mirror door, bed frame ukuran 180x200 dengan headboard fabric linen, sepasang nakas gantung, meja rias minimalis, dan panel kisi-kisi kayu di dinding headboard.">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="font-semibold text-xs text-[var(--text-heading)] group-hover:text-[var(--accent)]">🛏️ Master Bedroom 20m²</span>
-                                    <span class="text-[10px] text-[var(--muted)]">Japandi Modern</span>
+                                <span class="ai-preset-icon"><i class="fas fa-bed"></i></span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2 mb-0.5">
+                                        <span class="font-semibold text-xs truncate" style="color: var(--text-heading);">Master Bedroom 20m²</span>
+                                        <span class="text-[10px] shrink-0" style="color: var(--muted);">Japandi</span>
+                                    </div>
+                                    <p class="text-[11px] truncate" style="color: var(--muted);">Wardrobe full plafon, bed frame 180x200, nakas, meja rias...</p>
                                 </div>
-                                <p class="text-[11px] line-clamp-1 text-[var(--text-lead)]">Wardrobe full plafon, bed frame 180x200, nakas, meja rias...</p>
                             </button>
 
                             <button type="button"
-                                class="preset-chip text-left p-3 rounded-xl border transition-all hover:scale-[1.01] hover:border-[#b55b48] group"
-                                style="background-color: var(--paper); border-color: var(--line);"
+                                class="preset-chip ai-preset-card group"
                                 data-room="Kitchen Set & Pantry" data-size="9" data-style="Modern Minimalist"
                                 data-details="Kitchen Set bentuk L ukuran 3x3 meter (9m²) untuk rumah tinggal. Gaya Modern Minimalis dominan warna warm grey dan counter top granit hitam Nero Assoluto. Kebutuhan: kabinet atas full plafon bahan plywood HPL, kabinet bawah, rak piring tarik stainless, sink undermount hitam, backsplash subway tile glossy, dan instalasi hidden LED strip warm white.">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="font-semibold text-xs text-[var(--text-heading)] group-hover:text-[var(--accent)]">🍳 Kitchen Set Minimalis L-Shape</span>
-                                    <span class="text-[10px] text-[var(--muted)]">Modern Minimalist</span>
+                                <span class="ai-preset-icon"><i class="fas fa-utensils"></i></span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2 mb-0.5">
+                                        <span class="font-semibold text-xs truncate" style="color: var(--text-heading);">Kitchen Set L-Shape</span>
+                                        <span class="text-[10px] shrink-0" style="color: var(--muted);">Minimalist</span>
+                                    </div>
+                                    <p class="text-[11px] truncate" style="color: var(--muted);">Kabinet HPL anti-rayap, granit counter, rak piring stainless...</p>
                                 </div>
-                                <p class="text-[11px] line-clamp-1 text-[var(--text-lead)]">Kabinet HPL anti-rayap, granit counter, rak piring stainless...</p>
                             </button>
 
                             <button type="button"
-                                class="preset-chip text-left p-3 rounded-xl border transition-all hover:scale-[1.01] hover:border-[#b55b48] group"
-                                style="background-color: var(--paper); border-color: var(--line);"
+                                class="preset-chip ai-preset-card group"
                                 data-room="Apartemen Studio" data-size="24" data-style="Modern Compact Luxury"
                                 data-details="Apartemen Studio 24m² full fit-out. Konsep Modern Compact Luxury untuk unit sewa premium. Kebutuhan: compact kitchen pantry, lemari pakaian 2 pintu menyatu dengan meja kerja, backdrop TV panel marmer sintetis dengan ambalan gantung, partisi kisi-kisi pemisah tempat tidur, dan queen bed frame dengan storage laci di bawah.">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="font-semibold text-xs text-[var(--text-heading)] group-hover:text-[var(--accent)]">🏢 Studio Apartment 24m²</span>
-                                    <span class="text-[10px] text-[var(--muted)]">Compact Luxury</span>
+                                <span class="ai-preset-icon"><i class="fas fa-building"></i></span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2 mb-0.5">
+                                        <span class="font-semibold text-xs truncate" style="color: var(--text-heading);">Studio Apartment 24m²</span>
+                                        <span class="text-[10px] shrink-0" style="color: var(--muted);">Compact</span>
+                                    </div>
+                                    <p class="text-[11px] truncate" style="color: var(--muted);">Full fit-out, kitchen pantry, TV backdrop, bed storage...</p>
                                 </div>
-                                <p class="text-[11px] line-clamp-1 text-[var(--text-lead)]">Full fit-out, kitchen pantry, TV backdrop, bed storage...</p>
                             </button>
 
                             <button type="button"
-                                class="preset-chip text-left p-3 rounded-xl border transition-all hover:scale-[1.01] hover:border-[#b55b48] group"
-                                style="background-color: var(--paper); border-color: var(--line);"
+                                class="preset-chip ai-preset-card group"
                                 data-room="Living & Dining Room" data-size="25" data-style="Modern Luxury"
                                 data-details="Living Room ukuran 5x5 meter (25m²). Gaya Modern Luxury mewah dan hangat. Kebutuhan: backdrop TV marmer gantung dengan ambient lighting, credenza bawah 3 meter finishing duco matte, partisi sekat ruangan minimalis kayu besi, dan penataan wall paneling aksen moulding halus.">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="font-semibold text-xs text-[var(--text-heading)] group-hover:text-[var(--accent)]">🛋️ Ruang Keluarga / Living 25m²</span>
-                                    <span class="text-[10px] text-[var(--muted)]">Modern Luxury</span>
+                                <span class="ai-preset-icon"><i class="fas fa-couch"></i></span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2 mb-0.5">
+                                        <span class="font-semibold text-xs truncate" style="color: var(--text-heading);">Ruang Keluarga 25m²</span>
+                                        <span class="text-[10px] shrink-0" style="color: var(--muted);">Luxury</span>
+                                    </div>
+                                    <p class="text-[11px] truncate" style="color: var(--muted);">Backdrop TV marmer, credenza gantung, kisi-kisi partisi...</p>
                                 </div>
-                                <p class="text-[11px] line-clamp-1 text-[var(--text-lead)]">Backdrop TV marmer, credenza gantung, kisi-kisi partisi...</p>
                             </button>
                         </div>
                     </div>
 
-                    {{-- Structured Parameter Inputs --}}
-                    <div class="mb-7 p-5 rounded-2xl border"
-                        style="background-color: var(--paper); border-color: var(--line);">
-                        <div class="text-xs font-bold uppercase tracking-wider mb-3.5 flex items-center justify-between"
+                    {{-- Structured Parameter Inputs (2x2 Grid with Custom Animated Dropdowns) --}}
+                    <div class="p-5 sm:p-6 rounded-2xl border"
+                        style="background-color: var(--card-bg); border-color: var(--line);">
+                        <div class="text-xs font-bold uppercase tracking-wider mb-4 flex items-center justify-between"
                             style="color: var(--text-heading);">
-                            <span class="flex items-center gap-1.5">
+                            <span class="flex items-center gap-2">
                                 <i class="fas fa-sliders-h" style="color: var(--accent);"></i>
-                                <span>Spesifikasi Ruangan:</span>
+                                <span data-i18n="ai_est.specs_title">Spesifikasi Ruangan</span>
                             </span>
-                            <span class="text-[11px] font-normal" style="color: var(--muted);">(Tersinkronisasi ke prompt)</span>
+                            <span class="text-[11px] font-normal" style="color: var(--muted);" data-i18n="ai_est.specs_sync">Tersinkronisasi otomatis ke prompt</span>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+                        <div class="ai-param-grid">
+                            {{-- Tipe Ruangan --}}
                             <div>
                                 <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-heading);"
-                                    for="param-room">Tipe Ruangan</label>
-                                <select id="param-room"
-                                    class="w-full text-xs rounded-xl p-3 border transition-colors focus:ring-2 focus:ring-[#b55b48]/30 focus:border-[#b55b48] focus:outline-none"
-                                    style="background-color: var(--card-bg); border-color: var(--line); color: var(--text-heading);">
-                                    <option value="">-- Pilih Tipe --</option>
-                                    <option value="Master Bedroom">Kamar Tidur Utama</option>
-                                    <option value="Kitchen Set & Pantry">Dapur / Kitchen Set</option>
-                                    <option value="Living & Dining Room">Ruang Keluarga &amp; Makan</option>
-                                    <option value="Apartemen Studio">Apartemen Studio</option>
-                                    <option value="Kantor / Workspace">Ruang Kerja / Kantor</option>
-                                    <option value="Cafe / F&B / Komersial">Cafe / Resto / F&amp;B</option>
-                                    <option value="Booth Pameran">Booth Pameran</option>
-                                </select>
+                                    for="param-room-trigger">Tipe Ruangan</label>
+                                <div class="est-dropdown ai-custom-dropdown" data-target="param-room">
+                                    <select id="param-room" class="est-dropdown-native" tabindex="-1" aria-hidden="true">
+                                        <option value="">-- Pilih Tipe Ruangan --</option>
+                                        <option value="Master Bedroom">Kamar Tidur Utama</option>
+                                        <option value="Kitchen Set & Pantry">Dapur / Kitchen Set</option>
+                                        <option value="Living & Dining Room">Ruang Keluarga &amp; Makan</option>
+                                        <option value="Apartemen Studio">Apartemen Studio</option>
+                                        <option value="Kantor / Workspace">Ruang Kerja / Kantor</option>
+                                        <option value="Cafe / F&B / Komersial">Cafe / Resto / F&amp;B</option>
+                                        <option value="Booth Pameran">Booth Pameran</option>
+                                    </select>
+                                    <button type="button" id="param-room-trigger" class="est-dropdown-trigger is-placeholder" aria-haspopup="listbox" aria-expanded="false">
+                                        <span class="ai-dd-label">-- Pilih Tipe Ruangan --</span>
+                                        <i class="fas fa-chevron-down est-dropdown-arrow"></i>
+                                    </button>
+                                    <div class="est-dropdown-menu" role="listbox"></div>
+                                </div>
                             </div>
+
+                            {{-- Luas Area --}}
                             <div>
                                 <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-heading);"
                                     for="param-area">Luas Area (m²)</label>
-                                <div class="relative">
-                                    <input type="number" id="param-area" min="1" step="0.5" placeholder="Contoh: 20"
-                                        class="w-full text-xs rounded-xl p-3 pr-9 border transition-colors focus:ring-2 focus:ring-[#b55b48]/30 focus:border-[#b55b48] focus:outline-none"
-                                        style="background-color: var(--card-bg); border-color: var(--line); color: var(--text-heading);">
-                                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[var(--muted)]">m²</span>
+                                <div class="est-input-wrap">
+                                    <input type="number" id="param-area" min="1" step="0.5" placeholder="Contoh: 20" class="est-input">
+                                    <span class="est-unit-badge">m²</span>
                                 </div>
                             </div>
+
+                            {{-- Gaya Desain --}}
                             <div>
                                 <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-heading);"
-                                    for="param-style">Gaya Desain</label>
-                                <select id="param-style"
-                                    class="w-full text-xs rounded-xl p-3 border transition-colors focus:ring-2 focus:ring-[#b55b48]/30 focus:border-[#b55b48] focus:outline-none"
-                                    style="background-color: var(--card-bg); border-color: var(--line); color: var(--text-heading);">
-                                    <option value="">-- Pilih Gaya --</option>
-                                    <option value="Modern Minimalist">Modern Minimalist</option>
-                                    <option value="Japandi Warm Wood">Japandi Warm Wood</option>
-                                    <option value="Modern Luxury Studio">Modern Luxury Studio</option>
-                                    <option value="Classic Contemporary">Classic Contemporary</option>
-                                    <option value="Industrial Modern">Industrial Modern</option>
-                                </select>
+                                    for="param-style-trigger">Gaya Desain</label>
+                                <div class="est-dropdown ai-custom-dropdown" data-target="param-style">
+                                    <select id="param-style" class="est-dropdown-native" tabindex="-1" aria-hidden="true">
+                                        <option value="">-- Pilih Gaya Desain --</option>
+                                        <option value="Modern Minimalist">Modern Minimalist</option>
+                                        <option value="Japandi Modern">Japandi Modern</option>
+                                        <option value="Japandi Warm Wood">Japandi Warm Wood</option>
+                                        <option value="Modern Compact Luxury">Modern Compact Luxury</option>
+                                        <option value="Modern Luxury">Modern Luxury</option>
+                                        <option value="Classic Contemporary">Classic Contemporary</option>
+                                        <option value="Industrial Modern">Industrial Modern</option>
+                                    </select>
+                                    <button type="button" id="param-style-trigger" class="est-dropdown-trigger is-placeholder" aria-haspopup="listbox" aria-expanded="false">
+                                        <span class="ai-dd-label">-- Pilih Gaya Desain --</span>
+                                        <i class="fas fa-chevron-down est-dropdown-arrow"></i>
+                                    </button>
+                                    <div class="est-dropdown-menu" role="listbox"></div>
+                                </div>
                             </div>
+
+                            {{-- Finishing / Material --}}
                             <div>
                                 <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-heading);"
-                                    for="param-budget">Finishing / Material</label>
-                                <select id="param-budget"
-                                    class="w-full text-xs rounded-xl p-3 border transition-colors focus:ring-2 focus:ring-[#b55b48]/30 focus:border-[#b55b48] focus:outline-none"
-                                    style="background-color: var(--card-bg); border-color: var(--line); color: var(--text-heading);">
-                                    <option value="Standar Plywood & HPL">Standar (Plywood &amp; HPL)</option>
-                                    <option value="Premium Duco & Marmer">Premium (Duco, Kaca, Granit)</option>
-                                    <option value="Luxury Custom High-End">Luxury (Solid Wood &amp; Marmer)</option>
-                                </select>
+                                    for="param-budget-trigger">Finishing / Material</label>
+                                <div class="est-dropdown ai-custom-dropdown" data-target="param-budget">
+                                    <select id="param-budget" class="est-dropdown-native" tabindex="-1" aria-hidden="true">
+                                        @foreach($grades as $g)
+                                            <option value="Grade {{ $g->name }} ({{ $g->tagline }})" {{ $g->slug === 'standard' ? 'selected' : '' }}>
+                                                {{ $g->name }} — {{ $g->tagline }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <button type="button" id="param-budget-trigger" class="est-dropdown-trigger" aria-haspopup="listbox" aria-expanded="false">
+                                        <span class="ai-dd-label">Standar — Paling Populer</span>
+                                        <i class="fas fa-chevron-down est-dropdown-arrow"></i>
+                                    </button>
+                                    <div class="est-dropdown-menu" role="listbox"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -187,15 +220,15 @@
                         <div class="mb-6">
                             <label for="prompt" class="block text-xs font-bold uppercase tracking-wider mb-2"
                                 style="color: var(--text-heading);">
-                                Detail Kebutuhan &amp; Spesifikasi Perabot <span style="color: var(--accent);">*</span>
+                                <span data-i18n="ai_est.prompt_label">Detail Kebutuhan &amp; Spesifikasi Perabot</span> <span style="color: var(--accent);">*</span>
                             </label>
                             <textarea id="prompt" name="prompt" rows="5" required
-                                class="w-full rounded-2xl text-sm transition-all p-4.5 focus:outline-none focus:ring-2 focus:ring-[#b55b48]/30 focus:border-[#b55b48] leading-relaxed border shadow-xs"
-                                style="background-color: var(--paper); border-color: var(--line); color: var(--text-heading);"
+                                class="est-textarea"
+                                data-i18n-placeholder="ai_est.prompt_ph"
                                 placeholder="Jelaskan kebutuhan interior Anda, misalnya: Saya ingin membuat master bedroom 4x5 meter bergaya Japandi. Membutuhkan wardrobe pintu geser kaca cermin, bed frame 180x200 dengan storage laci, nakas kanan kiri gantung, meja rias minimalis, dan panel kisi-kisi kayu di headboard..."></textarea>
                             <p class="text-[11px] mt-2 flex items-center gap-1.5" style="color: var(--muted);">
-                                <i class="fas fa-lightbulb text-amber-500"></i>
-                                <span>Tips: Sebutkan dimensi ruangan, jenis furniture, dan material yang diinginkan untuk estimasi yang semakin akurat.</span>
+                                <i class="fas fa-lightbulb" style="color: var(--accent);"></i>
+                                <span data-i18n="ai_est.prompt_tip">Tips: Sebutkan dimensi ruangan, jenis furniture, dan material yang diinginkan untuk estimasi yang semakin akurat.</span>
                             </p>
                         </div>
 
@@ -203,7 +236,7 @@
                             class="w-full py-4 rounded-2xl text-xs font-bold uppercase tracking-wider text-white transition-all hover:scale-[1.01] hover:opacity-95 flex justify-center items-center gap-2.5 shadow-lg shadow-[#b55b48]/25 cursor-pointer"
                             style="background-color: var(--accent);">
                             <i class="fas fa-magic text-amber-300"></i>
-                            <span>Analisis &amp; Hitung RAB via AI</span>
+                            <span data-i18n="ai_est.btn_generate">Analisis &amp; Hitung RAB via AI</span>
                         </button>
                     </form>
                 </div>
@@ -228,12 +261,12 @@
             </div>
 
             <!-- Result Section: High-End RAB Quotation Breakdown -->
-            <div id="result-section" class="hidden mt-12 rounded-3xl overflow-hidden shadow-xl border fade-up"
-                style="background-color: var(--card-bg); border-color: var(--card-border); box-shadow: var(--card-shadow);">
+            <div id="result-section" class="hidden mt-12 shadow-xl border fade-up"
+                style="background-color: var(--card-bg); border-color: var(--card-border); box-shadow: var(--card-shadow); border-radius: 22px; overflow: hidden;">
                 
                 {{-- Quotation Header Banner --}}
-                <div class="px-7 sm:px-8 py-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 text-white"
-                    style="background-color: var(--accent);">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 text-white"
+                    style="background-color: var(--accent); padding: 22px 30px;">
                     <div>
                         <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80 block mb-0.5">Draf Rencana Anggaran Biaya</span>
                         <h2 class="font-display font-semibold text-2xl text-white flex items-center gap-2">
@@ -250,7 +283,7 @@
                     </div>
                 </div>
 
-                <div class="p-6 sm:p-8 overflow-x-auto print:p-0">
+                <div class="overflow-x-auto print:p-0" style="padding: 28px 30px;">
                     {{-- Print Letterhead --}}
                     <div class="mb-6 hidden print:block text-center border-b pb-4">
                         <h1 class="text-2xl font-bold font-display" style="color: var(--text-heading);">Pratama Design Studio</h1>
@@ -302,14 +335,25 @@
                         </div>
                     </div>
 
-                    <div class="text-[11px] text-center mb-8 leading-relaxed print:mt-12" style="color: var(--muted);">
-                        *Perhitungan di atas disimulasikan secara cerdas berdasarkan parameter tarif resmi company profile Pratama Design Studio.<br>
-                        Untuk gambar kerja arsitektur 2D/3D definitif, spesifikasi fisik HPL/Duco, dan kepastian jadwal, silakan konsultasikan gratis bersama tim kami.
+                    {{-- LAMPIRAN A: Disclaimer Resmi --}}
+                    <div class="p-4 rounded-2xl mb-8 border"
+                         style="background-color: rgba(181, 91, 72, 0.07); border-color: rgba(181, 91, 72, 0.28);">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-exclamation-triangle text-xs mt-0.5 shrink-0" style="color: var(--accent);"></i>
+                            <div>
+                                <div class="text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--accent);">
+                                    Catatan Penting (Disclaimer):
+                                </div>
+                                <p class="text-[11px] leading-relaxed" style="color: var(--text-lead);">
+                                    {{ $setting->disclaimer_text ?: \App\Models\EstimatorSetting::DEFAULT_DISCLAIMER }}
+                                </p>
+                            </div>
+                        </div>
                     </div>
 
                     {{-- Next Step Actions --}}
                     <div class="print:hidden flex flex-wrap justify-center items-center gap-3">
-                        <a id="btn-wa-consult" href="https://wa.me/6282213641995" target="_blank" rel="noopener noreferrer"
+                        <a id="btn-wa-consult" href="https://wa.me/{{ $adminWa }}" target="_blank" rel="noopener noreferrer"
                             class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-xs font-semibold uppercase tracking-wider text-white transition-all hover:scale-105 shadow-md"
                             style="background-color: #25D366;">
                             <i class="fab fa-whatsapp text-base"></i>
@@ -366,15 +410,103 @@
             return 'Rp ' + parseInt(angka).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
 
+        // Custom Animated Dropdowns for AI Estimator
+        const aiDropdownSyncers = {};
+        (function initAIDropdowns() {
+            const wrappers = document.querySelectorAll('.ai-custom-dropdown');
+            function closeAll(except) {
+                wrappers.forEach(w => {
+                    if (w !== except) {
+                        w.classList.remove('is-open');
+                        w.querySelector('.est-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+
+            wrappers.forEach(wrap => {
+                const targetId = wrap.dataset.target;
+                const select   = document.getElementById(targetId);
+                const trigger  = wrap.querySelector('.est-dropdown-trigger');
+                const labelEl  = wrap.querySelector('.ai-dd-label');
+                const menu     = wrap.querySelector('.est-dropdown-menu');
+                if (!select || !trigger || !labelEl || !menu) return;
+
+                function sync() {
+                    const val = select.value;
+                    const opt = select.options[select.selectedIndex];
+                    if (opt && val !== '') {
+                        labelEl.textContent = opt.textContent.trim();
+                        trigger.classList.remove('is-placeholder');
+                    } else if (opt) {
+                        labelEl.textContent = opt.textContent.trim();
+                        trigger.classList.add('is-placeholder');
+                    }
+                    menu.querySelectorAll('.est-dropdown-option').forEach(btn => {
+                        btn.classList.toggle('is-selected', btn.dataset.value === val);
+                    });
+                }
+
+                aiDropdownSyncers[targetId] = sync;
+
+                Array.from(select.options).forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'est-dropdown-option';
+                    btn.setAttribute('role', 'option');
+                    btn.dataset.value = opt.value;
+
+                    const span = document.createElement('span');
+                    span.textContent = opt.textContent.trim();
+                    btn.appendChild(span);
+
+                    btn.addEventListener('click', () => {
+                        select.value = opt.value;
+                        sync();
+                        closeAll(null);
+                        select.dispatchEvent(new Event('change', { bubbles: true }));
+                    });
+
+                    menu.appendChild(btn);
+                });
+
+                trigger.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const willOpen = !wrap.classList.contains('is-open');
+                    closeAll(wrap);
+                    wrap.classList.toggle('is-open', willOpen);
+                    trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                });
+
+                sync();
+            });
+
+            document.addEventListener('click', () => closeAll(null));
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeAll(null);
+            });
+        })();
+
         // Quick Presets Handler
         document.querySelectorAll('.preset-chip').forEach(btn => {
             btn.addEventListener('click', function () {
                 const promptEl = document.getElementById('prompt');
                 promptEl.value = this.dataset.details;
 
-                if (this.dataset.room) document.getElementById('param-room').value = this.dataset.room;
+                if (this.dataset.room) {
+                    const roomSel = document.getElementById('param-room');
+                    if (roomSel) {
+                        roomSel.value = this.dataset.room;
+                        aiDropdownSyncers['param-room']?.();
+                    }
+                }
                 if (this.dataset.size) document.getElementById('param-area').value = this.dataset.size;
-                if (this.dataset.style) document.getElementById('param-style').value = this.dataset.style;
+                if (this.dataset.style) {
+                    const styleSel = document.getElementById('param-style');
+                    if (styleSel) {
+                        styleSel.value = this.dataset.style;
+                        aiDropdownSyncers['param-style']?.();
+                    }
+                }
 
                 promptEl.focus();
             });
@@ -486,7 +618,7 @@
                     if (waBtn) {
                         const roomLabel = room || 'Interior';
                         const waMsg = `Halo Pratama Design Studio, saya baru saja menyimulasikan estimasi AI untuk ${roomLabel} dengan draf total ${grandTotalFormatted}. Saya ingin mendiskusikan survei lokasi dan konsultasi konsep lebih lanjut.`;
-                        waBtn.href = `https://wa.me/6282213641995?text=${encodeURIComponent(waMsg)}`;
+                        waBtn.href = `https://wa.me/{{ $adminWa }}?text=${encodeURIComponent(waMsg)}`;
                     }
 
                     // Show Result

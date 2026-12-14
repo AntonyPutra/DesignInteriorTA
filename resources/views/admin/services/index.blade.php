@@ -70,7 +70,7 @@
                             <a href="{{ route('admin.services.edit', $service) }}" class="admin-action-btn admin-action-edit" title="Edit Layanan">
                                 <i class="fas fa-edit"></i>
                             </a>
-                            <form action="{{ route('admin.services.destroy', $service) }}" method="POST" class="inline-block" onsubmit="return confirm('Apakah Anda yakin ingin menghapus layanan ini?');">
+                            <form action="{{ route('admin.services.destroy', $service) }}" method="POST" class="inline-block" data-confirm="Apakah Anda yakin ingin menghapus layanan ini?">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="admin-action-btn admin-action-delete" title="Hapus Layanan">

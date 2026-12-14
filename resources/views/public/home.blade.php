@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'pratamaid.')
 @section('meta_description', 'Pratamaid - interior & exterior design and build studio in Jakarta.')
@@ -59,7 +59,7 @@
       <div class="about-grid">
         <div class="about-copy reveal">
           <p class="lead" data-i18n="about.lead">Pratama Design Studio &amp; Build adalah studio desain interior dan eksterior yang berfokus pada konsultasi, perencanaan, produksi, fit-out, hingga renovasi.</p>
-          <p data-i18n="about.desc">Kami hadir untuk menciptakan ruang yang mendukung kebutuhan dan gaya hidup pengguna â€” memadukan karakter visual yang kuat dengan fungsi yang praktis. Berbasis di Jakarta, tim kami menangani proyek residensial, ritel, F&amp;B, dan perkantoran, didukung oleh workshop dan fasilitas produksi milik sendiri.</p>
+          <p data-i18n="about.desc">Kami hadir untuk menciptakan ruang yang mendukung kebutuhan dan gaya hidup pengguna &mdash; memadukan karakter visual yang kuat dengan fungsi yang praktis. Berbasis di Jakarta, tim kami menangani proyek residensial, ritel, F&amp;B, dan perkantoran, didukung oleh workshop dan fasilitas produksi milik sendiri.</p>
           <div class="about-values">
             <span data-i18n="about.v1">Profesionalisme</span>
             <span data-i18n="about.v2">Integritas</span>
@@ -174,7 +174,7 @@
               <img src="{{ asset('assets/images/p-landed-05.jpg') }}" alt="Full House Jelambar" loading="lazy" />
               <div class="card-overlay"><span class="card-overlay-label" data-i18n="portfolio.overlay">Selengkapnya</span></div>
             </div>
-            <div class="project-meta"><p>Full House</p><span>Jelambar Ã‚Â· Landed House</span></div>
+            <div class="project-meta"><p>Full House</p><span>Jelambar &middot; Landed House</span></div>
           </a>
 
           <a href="{{ route('portfolio.index') }}" class="project-card card-visible" aria-label="Master Bedroom Cengkareng">
@@ -182,7 +182,7 @@
               <img src="{{ asset('assets/images/p-landed-03.jpg') }}" alt="Master Bedroom Cengkareng" loading="lazy" />
               <div class="card-overlay"><span class="card-overlay-label" data-i18n="portfolio.overlay">Selengkapnya</span></div>
             </div>
-            <div class="project-meta"><p>Master Bedroom</p><span>Cengkareng Ã‚Â· Landed House</span></div>
+            <div class="project-meta"><p>Master Bedroom</p><span>Cengkareng &middot; Landed House</span></div>
           </a>
 
           <a href="{{ route('portfolio.index') }}" class="project-card card-visible" aria-label="Pent House Karawaci">
@@ -190,7 +190,7 @@
               <img src="{{ asset('assets/images/p-apartment-03.jpg') }}" alt="Pent House Karawaci" loading="lazy" />
               <div class="card-overlay"><span class="card-overlay-label" data-i18n="portfolio.overlay">Selengkapnya</span></div>
             </div>
-            <div class="project-meta"><p>Pent House</p><span>Karawaci Ã‚Â· Apartment</span></div>
+            <div class="project-meta"><p>Pent House</p><span>Karawaci &middot; Apartment</span></div>
           </a>
 
           <a href="{{ route('portfolio.index') }}" class="project-card card-visible" aria-label="KATA Kopi PIK">
@@ -198,7 +198,7 @@
               <img src="{{ asset('assets/images/p-fnb-02.jpg') }}" alt="KATA Kopi PIK" loading="lazy" />
               <div class="card-overlay"><span class="card-overlay-label" data-i18n="portfolio.overlay">Selengkapnya</span></div>
             </div>
-            <div class="project-meta"><p>KATA Kopi</p><span>PIK Ã‚Â· F&amp;B</span></div>
+            <div class="project-meta"><p>KATA Kopi</p><span>PIK &middot; F&amp;B</span></div>
           </a>
 
           <a href="{{ route('portfolio.index') }}" class="project-card card-visible" aria-label="G-Power Exhibition Booth">
@@ -206,7 +206,7 @@
               <img src="{{ asset('assets/images/p-booth-02.jpg') }}" alt="G-Power Exhibition Booth" loading="lazy" />
               <div class="card-overlay"><span class="card-overlay-label" data-i18n="portfolio.overlay">Selengkapnya</span></div>
             </div>
-            <div class="project-meta"><p>G-Power Booth</p><span>ICE BSD Ã‚Â· Booth</span></div>
+            <div class="project-meta"><p>G-Power Booth</p><span>ICE BSD &middot; Booth</span></div>
           </a>
 
           <a href="{{ route('portfolio.index') }}" class="project-card card-visible" aria-label="Lobby Lift DPR Jakarta">
@@ -214,7 +214,7 @@
               <img src="{{ asset('assets/images/p-office-01.jpg') }}" alt="Lobby Lift DPR Jakarta" loading="lazy" />
               <div class="card-overlay"><span class="card-overlay-label" data-i18n="portfolio.overlay">Selengkapnya</span></div>
             </div>
-            <div class="project-meta"><p>Lobby Lift DPR</p><span>Jakarta Ã‚Â· Office</span></div>
+            <div class="project-meta"><p>Lobby Lift DPR</p><span>Jakarta &middot; Office</span></div>
           </a>
         @endif
       </div>
@@ -326,36 +326,36 @@
 
             <article class="testi-card">
               <div class="testi-stars" aria-label="5 bintang">
-                Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦
+                &#9733;&#9733;&#9733;&#9733;&#9733;
               </div>
               <blockquote class="testi-quote" data-i18n="testi.q1">"Kami sangat puas dengan hasil desain ruang tamu kami. Tim Pratama benar-benar memahami keinginan kami dan menghadirkan ruang yang elegan, nyaman, dan fungsional sesuai budget yang disepakati."</blockquote>
               <div class="testi-author">
                 <span class="testi-name">Budi &amp; Rini Santoso</span>
-                <span class="testi-service">Full House Ã‚Â· Landed House</span>
+                <span class="testi-service">Full House &middot; Landed House</span>
                 <span class="testi-date">Februari 2024</span>
               </div>
             </article>
 
             <article class="testi-card testi-card-featured">
               <div class="testi-stars" aria-label="5 bintang">
-                Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦
+                &#9733;&#9733;&#9733;&#9733;&#9733;
               </div>
               <blockquote class="testi-quote" data-i18n="testi.q2">"Prosesnya sangat terstruktur dari awal hingga akhir. Visualisasi 3D yang diberikan sangat membantu kami membayangkan hasilnya sebelum konstruksi dimulai. Hasilnya melebihi ekspektasi!"</blockquote>
               <div class="testi-author">
                 <span class="testi-name">Hendri Kurniawan</span>
-                <span class="testi-service">Master Bedroom Ã‚Â· Cengkareng</span>
+                <span class="testi-service">Master Bedroom &middot; Cengkareng</span>
                 <span class="testi-date">Mei 2024</span>
               </div>
             </article>
 
             <article class="testi-card">
               <div class="testi-stars" aria-label="5 bintang">
-                Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦
+                &#9733;&#9733;&#9733;&#9733;&#9733;
               </div>
               <blockquote class="testi-quote" data-i18n="testi.q3">"Komunikasi tim sangat baik dan responsif. Mereka selalu memberikan laporan perkembangan pekerjaan setiap harinya. Sangat puas dengan hasilnya!"</blockquote>
               <div class="testi-author">
                 <span class="testi-name">Anita Wijaya</span>
-                <span class="testi-service">Coffee Shop Ã‚Â· F&amp;B</span>
+                <span class="testi-service">Coffee Shop &middot; F&amp;B</span>
                 <span class="testi-date">Agustus 2024</span>
               </div>
             </article>
@@ -367,36 +367,36 @@
 
             <article class="testi-card">
               <div class="testi-stars" aria-label="5 bintang">
-                Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦
+                &#9733;&#9733;&#9733;&#9733;&#9733;
               </div>
               <blockquote class="testi-quote" data-i18n="testi.q4">"Pratama Design Studio mengubah ruang kantor kami menjadi tempat yang produktif dan representatif. Desainnya modern dan profesional, sangat sesuai dengan identitas perusahaan kami."</blockquote>
               <div class="testi-author">
                 <span class="testi-name">Direktur PT Sarana Maju</span>
-                <span class="testi-service">Office Renovation Ã‚Â· Jakarta</span>
+                <span class="testi-service">Office Renovation &middot; Jakarta</span>
                 <span class="testi-date">Oktober 2023</span>
               </div>
             </article>
 
             <article class="testi-card">
               <div class="testi-stars" aria-label="5 bintang">
-                Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦
+                &#9733;&#9733;&#9733;&#9733;&#9733;
               </div>
               <blockquote class="testi-quote" data-i18n="testi.q5">"Saya rekomendasikan Pratama untuk siapa saja yang mencari interior premium dengan harga yang masuk akal. Material yang digunakan berkualitas tinggi dan finishing-nya sangat rapi."</blockquote>
               <div class="testi-author">
                 <span class="testi-name">Kevin Tandjaya</span>
-                <span class="testi-service">Pent House Ã‚Â· Apartment</span>
+                <span class="testi-service">Pent House &middot; Apartment</span>
                 <span class="testi-date">Januari 2024</span>
               </div>
             </article>
 
             <article class="testi-card testi-card-featured">
               <div class="testi-stars" aria-label="5 bintang">
-                Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦
+                &#9733;&#9733;&#9733;&#9733;&#9733;
               </div>
               <blockquote class="testi-quote" data-i18n="testi.q6">"Workshop mandiri mereka adalah nilai tambah yang besar! Furnitur custom yang diproduksi sangat presisi dan sesuai gambar teknis. Tidak ada celah antara desain dan hasil akhirnya."</blockquote>
               <div class="testi-author">
                 <span class="testi-name">Melissa Hartono</span>
-                <span class="testi-service">Full House Ã‚Â· Jelambar</span>
+                <span class="testi-service">Full House &middot; Jelambar</span>
                 <span class="testi-date">Maret 2024</span>
               </div>
             </article>
@@ -408,31 +408,31 @@
 
             <article class="testi-card">
               <div class="testi-stars" aria-label="5 bintang">
-                Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦
+                &#9733;&#9733;&#9733;&#9733;&#9733;
               </div>
               <blockquote class="testi-quote" data-i18n="testi.q7">"Stand pameran kami di ICE BSD mendapat perhatian luar biasa berkat desain Pratama yang menonjol dan fungsional. Mereka sangat profesional dalam mengelola proyek dengan tenggat waktu yang ketat."</blockquote>
               <div class="testi-author">
                 <span class="testi-name">Tim G-Power Indonesia</span>
-                <span class="testi-service">Exhibition Booth Ã‚Â· ICE BSD</span>
+                <span class="testi-service">Exhibition Booth &middot; ICE BSD</span>
                 <span class="testi-date">September 2023</span>
               </div>
             </article>
 
             <article class="testi-card">
               <div class="testi-stars" aria-label="5 bintang">
-                Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦
+                &#9733;&#9733;&#9733;&#9733;&#9733;
               </div>
               <blockquote class="testi-quote" data-i18n="testi.q8">"Detail perhatian mereka luar biasa. Setiap sudut ruangan diperhatikan dengan baik. Dari pemilihan warna hingga pencahayaan, semuanya kohesif dan menciptakan suasana yang hangat."</blockquote>
               <div class="testi-author">
                 <span class="testi-name">Sari Dewi Rahayu</span>
-                <span class="testi-service">Residential Ã‚Â· Karawaci</span>
+                <span class="testi-service">Residential &middot; Karawaci</span>
                 <span class="testi-date">Juli 2024</span>
               </div>
             </article>
 
             <article class="testi-card">
               <div class="testi-stars" aria-label="5 bintang">
-                Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦Ã¢Ëœâ€¦
+                &#9733;&#9733;&#9733;&#9733;&#9733;
               </div>
               <blockquote class="testi-quote" data-i18n="testi.q9">"Mulai dari konsultasi hingga serah terima kunci, semuanya berjalan lancar. Tim yang ramah, berpengalaman, dan sangat mendengarkan keinginan klien. Akan menggunakan jasa mereka lagi!"</blockquote>
               <div class="testi-author">
@@ -453,12 +453,14 @@
     {{-- ============================================================ --}}
     <section class="cta-consult-section section-pad" id="cta-consult" aria-labelledby="cta-title">
       <div class="cta-consult-container reveal">
-        {{-- Top Customer Service / Consultation Badge Icon --}}
+        {{-- Top PT Pratama Berkah Utama Logo --}}
         <div class="cta-icon-badge" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-          </svg>
+          @php
+            $ctaLogo = (!empty($companyProfile?->logo) && \Illuminate\Support\Facades\Storage::disk('public')->exists($companyProfile->logo))
+                ? $companyProfile->logo_url
+                : asset('assets/images/logo-mark.png') . '?v=3';
+          @endphp
+          <img src="{{ $ctaLogo }}" alt="{{ $companyProfile->company_name ?? 'PT Pratama Berkah Utama' }}" style="width: 30px; height: 30px; object-fit: contain;">
         </div>
 
         {{-- Heading --}}
@@ -523,68 +525,5 @@
       </div>
     </section>
   </main>
-
-  {{-- ============================================================ --}}
-  {{-- 9. INTERACTIVE CONTACT & CONSULTATION MODAL                   --}}
-  {{-- ============================================================ --}}
-  <dialog id="contactModal" class="contact-modal" aria-labelledby="modalTitle">
-    <div class="modal-dialog">
-      <button type="button" class="modal-close" id="closeContactModal" aria-label="Close dialog">&times;</button>
-      <div class="modal-header">
-        <div class="card-kicker">
-          <svg class="kicker-diamond" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-            <path d="M6 0L12 6L6 12L0 6Z"/>
-          </svg>
-          <span>KONSULTASI DESAIN</span>
-        </div>
-        <h3 id="modalTitle">Mulai Proyek Anda</h3>
-        <p>Diskusikan kebutuhan interior atau eksterior Anda dengan tim desainer dan kontraktor Pratama.</p>
-      </div>
-      <form id="contactForm" class="contact-form" action="{{ route('consultation.store') }}" method="POST">
-        @csrf
-        <div class="form-group">
-          <label for="formName">Nama Lengkap</label>
-          <input type="text" id="formName" name="name" placeholder="Nama Anda" required />
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="formEmail">Email</label>
-            <input type="email" id="formEmail" name="email" placeholder="nama@email.com" required />
-          </div>
-          <div class="form-group">
-            <label for="formPhone">Nomor WhatsApp / HP</label>
-            <input type="tel" id="formPhone" name="phone" placeholder="+62 8..." required />
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="formSubject">Jenis Layanan</label>
-          <select id="formSubject" name="subject">
-            <option value="residential">Interior Rumah Tinggal (Landed House)</option>
-            <option value="apartment">Interior Apartemen</option>
-            <option value="commercial">Komersial / F&amp;B / Cafe / Resto</option>
-            <option value="office">Kantor / Office &amp; Reception</option>
-            <option value="booth">Booth Pameran</option>
-            <option value="consultation">Konsultasi &amp; Estimasi Biaya</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="formMessage">Detail Proyek / Pesan</label>
-          <textarea id="formMessage" name="message" rows="4" placeholder="Ceritakan ukuran lokasi, konsep yang diinginkan, atau estimasi jadwal..." required></textarea>
-        </div>
-        <button type="submit" class="btn-modal-submit">
-          <span>Kirim Pesan Konsultasi</span>
-          <span aria-hidden="true">â†’</span>
-        </button>
-      </form>
-      <div id="formSuccessToast" class="form-toast" hidden>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-          <polyline points="22 4 12 14.01 9 11.01"></polyline>
-        </svg>
-        <span>Terima kasih! Pesan Anda telah terkirim. Tim Pratama akan segera menghubungi Anda.</span>
-      </div>
-    </div>
-  </dialog>
-
 
 @endsection

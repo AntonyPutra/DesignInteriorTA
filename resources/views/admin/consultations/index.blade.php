@@ -45,9 +45,16 @@
                     </td>
                     <td>
                         <div class="admin-cell-title text-xs">{{ $consultation->project_type }} &middot; {{ $consultation->room_type }}</div>
-                        <div class="admin-cell-sub flex items-center gap-1.5 mt-0.5">
+                        <div class="admin-cell-sub flex items-center gap-1.5 mt-0.5 flex-wrap">
                             <i class="fas fa-map-marker-alt text-[10px]" style="color: var(--admin-accent);"></i>
                             <span>{{ Str::limit($consultation->project_location, 30) }}</span>
+                            @if($consultation->reference_file)
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium"
+                                      style="background: rgba(181, 91, 72, 0.12); color: var(--admin-accent);"
+                                      title="Klien melampirkan berkas referensi">
+                                    <i class="fas fa-paperclip text-[9px]"></i> Lampiran
+                                </span>
+                            @endif
                         </div>
                     </td>
                     <td class="text-center">

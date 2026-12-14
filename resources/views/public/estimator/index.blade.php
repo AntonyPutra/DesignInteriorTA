@@ -5,24 +5,37 @@
 
 @section('content')
 
+@php
+    $groupedServices = $services->groupBy('category_group');
+    $disclaimerText  = $setting->disclaimer_text ?: \App\Models\EstimatorSetting::DEFAULT_DISCLAIMER;
+    $designFeeBadge  = match($setting->design_fee_type) {
+        'percentage' => rtrim(rtrim(number_format($setting->design_fee_value, 2, '.', ''), '0'), '.') . '%',
+        'per_unit'   => 'Rp ' . number_format($setting->design_fee_value, 0, ',', '.') . ' / m² atau m¹',
+        'fixed'      => 'Rp ' . number_format($setting->design_fee_value, 0, ',', '.'),
+        default      => '12.5%',
+    };
+@endphp
+
 {{-- Subpage Hero with Database Image & Gradient Blend --}}
 <x-subpage-hero
     title="Cost Estimator"
+    title-key="est.page_title"
     eyebrow="Kalkulator Biaya Proyek"
+    eyebrow-key="est.page_eyebrow"
     description="Hitung estimasi awal biaya desain interior & fit-out secara instan dan transparan sesuai kebutuhan ruangan Anda."
+    desc-key="est.page_desc"
     :breadcrumbs="['Cost Estimator' => '']"
     image-keyword="living"
 >
     {{-- Estimator Mode Switcher Tabs --}}
-    <div class="inline-flex p-1 rounded-xl bg-black/40 backdrop-blur-md border border-white/15">
-        <a href="{{ route('estimator.index') }}"
-           class="px-4 py-2 rounded-lg text-xs font-semibold tracking-wide text-white transition-all shadow-sm"
-           style="background-color: var(--accent);">
-            <i class="fas fa-calculator mr-1.5"></i> Kalkulator Standar
+    <div class="est-mode-tabs">
+        <a href="{{ route('estimator.index') }}" class="est-mode-tab is-active">
+            <i class="fas fa-calculator"></i>
+            <span data-i18n="est.tab_std">Kalkulator Standar</span>
         </a>
-        <a href="{{ route('ai-estimator.index') }}"
-           class="px-4 py-2 rounded-lg text-xs font-medium text-gray-300 hover:text-white transition-all">
-            <i class="fas fa-magic mr-1.5 text-amber-300"></i> AI Smart Estimator
+        <a href="{{ route('ai-estimator.index') }}" class="est-mode-tab">
+            <i class="fas fa-magic text-amber-300"></i>
+            <span data-i18n="est.tab_ai">AI Smart Estimator</span>
         </a>
     </div>
 </x-subpage-hero>
@@ -37,115 +50,182 @@
             {{-- Left Column: Calculator Form (7 cols) --}}
             <div class="lg:col-span-7 rounded-2xl overflow-hidden shadow-sm border" style="background-color: var(--card-bg); border-color: var(--card-border); box-shadow: var(--card-shadow);">
                 <div class="px-7 py-5 flex items-center justify-between" style="background-color: var(--brown-deep);">
-                    <h2 class="text-white font-semibold text-base flex items-center gap-2.5">
+                    <h2 class="font-semibold text-base flex items-center gap-2.5" style="color: #ffffff;">
                         <i class="fas fa-sliders-h text-sm" style="color: var(--accent);"></i>
-                        Parameter Ruangan &amp; Proyek
+                        <span data-i18n="est.param_header">Parameter Ruangan &amp; Proyek</span>
                     </h2>
-                    <span class="text-xs text-white/60 hidden sm:inline">Langkah 1 dari 2</span>
+                    <span class="text-xs hidden sm:inline" style="color: rgba(255, 255, 255, 0.72);" data-i18n="est.param_badge">Kustomisasi Lengkap</span>
                 </div>
 
                 <div class="p-7 space-y-6">
 
-                    {{-- Jenis Layanan --}}
+                    {{-- 1. Jenis Layanan (Custom Animated Dropdown) --}}
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--text-heading);" for="est_service_type">
-                            Jenis Layanan / Ruangan <span style="color: var(--accent);">*</span>
+                        <label class="block text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--text-heading);" for="est_service_trigger">
+                            <span data-i18n="est.service_label">Jenis Layanan / Segmen</span> <span style="color: var(--accent);">*</span>
                         </label>
-                        <div class="relative">
-                            <select id="est_service_type" onchange="calculate()" required
-                                    class="w-full rounded-xl text-sm transition-colors py-3 px-4 appearance-none focus:outline-none focus:ring-2 focus:ring-accent"
-                                    style="background-color: var(--paper); border: 1px solid var(--line); color: var(--text-heading);">
+                        <div class="est-dropdown" id="est_service_dropdown">
+                            <select id="est_service_type" onchange="onServiceChange()" required class="est-dropdown-native" tabindex="-1" aria-hidden="true">
                                 <option value="">-- Pilih Jenis Layanan Interior --</option>
-                                <optgroup label="Interior Residential">
-                                    <option value="full_house"       data-min="2500000" data-max="5000000">Full Interior (Rumah / Apartemen)</option>
-                                    <option value="kitchen_set"      data-min="3000000" data-max="6000000">Kitchen Set Custom</option>
-                                    <option value="bedroom"          data-min="2000000" data-max="4000000">Master Bedroom / Bedroom Set</option>
-                                    <option value="living_room"      data-min="1500000" data-max="3500000">Living Room &amp; Entertainment</option>
-                                </optgroup>
-                                <optgroup label="Commercial &amp; Retail">
-                                    <option value="fnb"              data-min="4000000" data-max="8000000">F&amp;B / Café / Restoran</option>
-                                    <option value="office"           data-min="3000000" data-max="6000000">Office Interior &amp; Co-Working</option>
-                                    <option value="booth"            data-min="5000000" data-max="9000000">Booth Exhibition &amp; Pop-up Store</option>
-                                </optgroup>
-                                <optgroup label="Exterior &amp; Fasad">
-                                    <option value="exterior_house"   data-min="1500000" data-max="3000000">Fasad &amp; Exterior Desain</option>
-                                </optgroup>
+                                @foreach($groupedServices as $groupName => $items)
+                                    <optgroup label="{{ $groupName }}">
+                                        @foreach($items as $svc)
+                                            <option value="{{ $svc->slug }}"
+                                                    data-id="{{ $svc->id }}"
+                                                    data-unit="{{ $svc->unit }}"
+                                                    data-unit-label="{{ $svc->unitLabel() }}"
+                                                    data-min="{{ $svc->base_price_min }}"
+                                                    data-max="{{ $svc->base_price_max }}"
+                                                    data-desc="{{ $svc->description }}">
+                                                {{ $svc->name }} ({{ $svc->unitLabel() }})
+                                            </option>
+                                        @endforeach
+                                    </optgroup>
+                                @endforeach
                             </select>
-                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4" style="color: var(--muted);">
-                                <i class="fas fa-chevron-down text-xs"></i>
+
+                            <button type="button"
+                                    id="est_service_trigger"
+                                    class="est-dropdown-trigger is-placeholder"
+                                    aria-haspopup="listbox"
+                                    aria-expanded="false">
+                                <span id="est_service_trigger_label" data-i18n="est.service_ph">-- Pilih Jenis Layanan Interior --</span>
+                                <i class="fas fa-chevron-down est-dropdown-arrow"></i>
+                            </button>
+
+                            <div class="est-dropdown-menu" role="listbox" aria-label="Pilih Jenis Layanan Interior">
+                                @foreach($groupedServices as $groupName => $items)
+                                    <div class="est-dropdown-group">{{ $groupName }}</div>
+                                    @foreach($items as $svc)
+                                        <button type="button"
+                                                class="est-dropdown-option"
+                                                role="option"
+                                                data-value="{{ $svc->slug }}"
+                                                data-label="{{ $svc->name }} ({{ $svc->unitLabel() }})">
+                                            <span>{{ $svc->name }}</span>
+                                            <span class="est-dropdown-unit">{{ $svc->unitLabel() }}</span>
+                                        </button>
+                                    @endforeach
+                                @endforeach
                             </div>
                         </div>
-                        <p class="text-[11px] mt-1.5" style="color: var(--muted);">Biaya per m² disesuaikan dengan tingkat kerumitan pengerjaan.</p>
+                        <p id="service-desc-hint" class="text-[11px] mt-1.5" style="color: var(--muted);" data-i18n="est.service_hint">
+                            Biaya per satuan disesuaikan dengan tingkat kerumitan dan satuan (m² untuk luas ruang, m¹ untuk furnitur memanjang).
+                        </p>
                     </div>
 
-                    {{-- Luas Area --}}
+                    {{-- 2. Dimensi / Luas Area --}}
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--text-heading);" for="est_area">
-                            Perkiraan Luas Area (m²) <span style="color: var(--accent);">*</span>
+                            <span id="area-label-text" data-i18n="est.area_label">Perkiraan Luas Area (m²)</span> <span style="color: var(--accent);">*</span>
                         </label>
-                        <div class="relative">
-                            <input type="number" id="est_area" min="1" step="0.5" required
+                        <div class="est-input-wrap">
+                            <input type="number" id="est_area" min="0.5" step="0.5" required
                                    placeholder="Contoh: 36"
+                                   data-i18n-placeholder="est.area_ph"
                                    oninput="calculate()"
-                                   class="w-full rounded-xl text-sm transition-colors py-3 px-4 pr-12 focus:outline-none focus:ring-2 focus:ring-accent"
-                                   style="background-color: var(--paper); border: 1px solid var(--line); color: var(--text-heading);">
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold" style="color: var(--muted);">m²</span>
+                                   class="est-input">
+                            <span id="area-unit-suffix" class="est-unit-badge">m²</span>
                         </div>
-                        <p class="text-[11px] mt-1.5" style="color: var(--muted);">Masukkan luas lantai atau luas area yang direncanakan.</p>
+                        <p id="area-hint-text" class="text-[11px] mt-1.5" style="color: var(--muted);" data-i18n="est.area_hint">
+                            Masukkan luas area (m²) atau panjang kabinet (m¹) yang direncanakan.
+                        </p>
                     </div>
 
-                    {{-- Kualitas Material (Cards) --}}
+                    {{-- 3. Grade Kualitas Material (Eco, Standar, Premium) --}}
                     <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--text-heading);">
+                        <label class="block text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--text-heading);" data-i18n="est.grade_label">
                             Grade Kualitas Material &amp; Finishing
                         </label>
                         <div class="grid grid-cols-3 gap-3">
-                            @foreach([
-                                ['economy',   'Economy',   'Efisien & Fungsional', '×0.80'],
-                                ['standard',  'Standard',  'Paling Populer',       '×1.00'],
-                                ['premium',   'Premium',   'Luxury & Custom High', '×1.40'],
-                            ] as [$val, $label, $desc, $mult])
+                            @foreach($grades as $idx => $grade)
+                            @php $isDefault = $grade->slug === 'standard' || ($grades->where('slug', 'standard')->isEmpty() && $idx === 0); @endphp
                             <label class="relative cursor-pointer">
-                                <input type="radio" name="est_quality" value="{{ $val }}"
-                                       onchange="calculate()"
-                                       {{ $val === 'standard' ? 'checked' : '' }}
+                                <input type="radio" name="est_quality" value="{{ $grade->slug }}"
+                                       data-name="{{ $grade->name }}"
+                                       data-mult="{{ $grade->multiplier }}"
+                                       data-specs="{{ $grade->material_specs }}"
+                                       onchange="onGradeChange()"
+                                       {{ $isDefault ? 'checked' : '' }}
                                        class="sr-only">
-                                <div class="quality-card flex flex-col items-center p-3.5 rounded-xl text-center transition-all duration-200 border"
-                                     style="{{ $val === 'standard' ? 'border: 2px solid var(--accent); background-color: var(--paper);' : 'border: 1px solid var(--line); background-color: var(--card-bg);' }}"
-                                     data-value="{{ $val }}">
+                                <div class="quality-card est-grade-card {{ $isDefault ? 'is-selected' : '' }}"
+                                     data-value="{{ $grade->slug }}">
                                     <span class="text-xs font-bold mb-1"
-                                          style="{{ $val === 'standard' ? 'color: var(--accent);' : 'color: var(--text-heading);' }}">
-                                        {{ $label }}
+                                          style="color: {{ $isDefault ? 'var(--accent)' : 'var(--text-heading)' }};">
+                                        {{ $grade->name }}
                                     </span>
-                                    <span class="text-[10px] leading-tight mb-1" style="color: var(--muted);">{{ $desc }}</span>
-                                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full"
-                                          style="{{ $val === 'standard' ? 'background-color: rgba(181,91,72,0.15); color: var(--accent);' : 'background-color: var(--line); color: var(--muted);' }}">
-                                        {{ $mult }}
+                                    <span class="text-[10px] leading-tight mb-1.5" style="color: var(--muted);">{{ $grade->tagline }}</span>
+                                    <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full"
+                                          style="{{ $isDefault ? 'background-color: rgba(181,91,72,0.14); color: var(--accent);' : 'background-color: var(--line); color: var(--muted);' }}">
+                                        ×{{ number_format($grade->multiplier, 2) }}
                                     </span>
                                 </div>
                             </label>
                             @endforeach
                         </div>
+
+                        {{-- Rincian Spesifikasi Material per Grade --}}
+                        <div id="grade-specs-box" class="mt-3 p-4 rounded-xl border text-xs leading-relaxed"
+                             style="background-color: var(--paper); border-color: var(--line); color: var(--text-lead);">
+                            <div class="font-bold text-[11px] uppercase tracking-wider mb-1.5 flex items-center gap-1.5" style="color: var(--accent);">
+                                <i class="fas fa-layer-group text-[10px]"></i>
+                                <span><span data-i18n="est.specs_prefix">Spesifikasi Material</span> <span id="grade-specs-title">Standar</span>:</span>
+                            </div>
+                            <div id="grade-specs-body" class="space-y-1 text-[11px]"></div>
+                        </div>
                     </div>
 
-                    {{-- Tambahan: Fee Desain --}}
-                    <div class="pt-2 border-t" style="border-color: var(--line);">
-                        <label class="flex items-center gap-3 cursor-pointer">
-                            <div class="relative">
-                                <input type="checkbox" id="incl_design_fee" onchange="calculate()" checked
-                                       class="sr-only peer">
-                                <div class="w-11 h-6 rounded-full transition-colors duration-200 peer-checked:bg-[#b55b48] bg-gray-300"></div>
-                                <div class="absolute left-1 top-1 w-4 h-4 rounded-full bg-white shadow transition-transform duration-200 peer-checked:translate-x-5"></div>
-                            </div>
-                            <div>
-                                <span class="text-xs font-semibold block" style="color: var(--text-heading);">
-                                    Sertakan Biaya Jasa Desain &amp; Supervisi Proyek
+                    {{-- 4. Kustomisasi Komponen (Add-on & Pengurang Item) --}}
+                    <div id="addons-section" class="pt-4 border-t" style="border-color: var(--line);">
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider" style="color: var(--text-heading);" data-i18n="est.addons_label">
+                                Kustomisasi Komponen (Add-on / Opsional)
+                            </label>
+                            <span class="text-[10px] px-2.5 py-0.5 rounded-full font-semibold"
+                                  style="background-color: rgba(181,91,72,0.12); color: var(--accent);" data-i18n="est.addons_badge">
+                                Centang sesuai kebutuhan
+                            </span>
+                        </div>
+                        <p class="text-[11px] mb-3" style="color: var(--muted);" data-i18n="est.addons_hint">
+                            Hapus centang jika komponen sudah tersedia di lokasi (misal: meja cor dapur untuk Kitchen Set).
+                        </p>
+                        <div id="addons-list" class="space-y-2.5">
+                            {{-- Populated dynamically via JS based on selected service --}}
+                        </div>
+                    </div>
+
+                    {{-- 5. Biaya Jasa Desain & Supervisi --}}
+                    <div class="pt-4 border-t space-y-3" style="border-color: var(--line);">
+                        <label class="est-switch-row">
+                            <span class="est-switch">
+                                <input type="checkbox" id="incl_design_fee" onchange="calculate()" checked>
+                                <span class="est-switch-track">
+                                    <span class="est-switch-thumb"></span>
                                 </span>
-                                <span class="text-[11px]" style="color: var(--muted);">
-                                    Termasuk 3D rendering, gambar kerja detail (DED), dan pengawasan berkala (est. 12.5%).
+                            </span>
+                            <div class="flex-1 min-w-0">
+                                <span class="text-xs font-semibold block" style="color: var(--text-heading);">
+                                    {{ $setting->design_fee_label }}
+                                    <span class="ml-1.5 inline-block text-[10px] font-bold px-2 py-0.5 rounded-full"
+                                          style="background-color: rgba(181,91,72,0.12); color: var(--accent);">
+                                        {{ $designFeeBadge }}
+                                    </span>
+                                </span>
+                                <span class="text-[11px] block mt-0.5 leading-relaxed" style="color: var(--muted);">
+                                    {{ $setting->design_fee_description }}
                                 </span>
                             </div>
                         </label>
+
+                        @if($setting->consultation_fee > 0)
+                        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs border"
+                             style="background-color: var(--paper); border-color: var(--line);">
+                            <span style="color: var(--muted);">Biaya Konsultasi / Survey Awal:</span>
+                            <span class="font-bold" style="color: var(--text-heading);">
+                                Rp {{ number_format($setting->consultation_fee, 0, ',', '.') }}
+                            </span>
+                        </div>
+                        @endif
                     </div>
 
                 </div>
@@ -160,9 +240,9 @@
                     <div class="px-7 py-5 flex items-center justify-between" style="background-color: var(--accent);">
                         <h2 class="text-white font-semibold text-base flex items-center gap-2">
                             <i class="fas fa-file-invoice-dollar text-sm"></i>
-                            Hasil Estimasi Anggaran
+                            <span data-i18n="est.result_header">Hasil Estimasi Anggaran</span>
                         </h2>
-                        <span class="text-xs text-white/80 font-medium">Estimasi Awal</span>
+                        <span class="text-xs font-medium" style="color: rgba(255, 255, 255, 0.85);" data-i18n="est.result_badge">Estimasi Awal</span>
                     </div>
 
                     {{-- Empty State (Placeholder) --}}
@@ -171,40 +251,48 @@
                              style="background-color: var(--paper); border-color: var(--line);">
                             <i class="fas fa-calculator text-2xl" style="color: var(--muted);"></i>
                         </div>
-                        <h3 class="text-sm font-semibold mb-1" style="color: var(--text-heading);">Siap Menghitung</h3>
-                        <p class="text-xs max-w-xs mx-auto leading-relaxed" style="color: var(--muted);">
-                            Pilih jenis layanan dan tentukan luas ruangan Anda di form sebelah kiri untuk memunculkan estimasi biaya.
+                        <h3 class="text-sm font-semibold mb-1" style="color: var(--text-heading);" data-i18n="est.ready_title">Siap Menghitung</h3>
+                        <p class="text-xs max-w-xs mx-auto leading-relaxed" style="color: var(--muted);" data-i18n="est.ready_desc">
+                            Pilih jenis layanan dan tentukan dimensi/luas di form sebelah kiri untuk memunculkan estimasi biaya.
                         </p>
                     </div>
 
                     {{-- Active Result Content --}}
-                    <div id="result-content" class="p-7 space-y-6" style="display: none;">
+                    <div id="result-content" class="p-7 space-y-5" style="display: none;">
 
                         {{-- Parameter Summary Pill --}}
                         <div class="p-4 rounded-xl text-xs space-y-2 border" style="background-color: var(--paper); border-color: var(--line);">
-                            <div class="flex justify-between items-center">
-                                <span style="color: var(--muted);">Layanan:</span>
+                            <div class="flex justify-between items-center gap-2">
+                                <span style="color: var(--muted);" data-i18n="est.sum_service">Layanan:</span>
                                 <span class="font-semibold text-right" style="color: var(--text-heading);" id="summary-service">-</span>
                             </div>
-                            <div class="flex justify-between items-center">
-                                <span style="color: var(--muted);">Luas Area:</span>
+                            <div class="flex justify-between items-center gap-2">
+                                <span style="color: var(--muted);" data-i18n="est.sum_area">Dimensi / Luas:</span>
                                 <span class="font-semibold" style="color: var(--text-heading);" id="summary-area">-</span>
                             </div>
-                            <div class="flex justify-between items-center">
-                                <span style="color: var(--muted);">Material Grade:</span>
+                            <div class="flex justify-between items-center gap-2">
+                                <span style="color: var(--muted);" data-i18n="est.sum_grade">Grade Material:</span>
                                 <span class="font-semibold" style="color: var(--text-heading);" id="summary-quality">-</span>
+                            </div>
+                            <div class="flex justify-between items-start gap-2">
+                                <span style="color: var(--muted);" data-i18n="est.sum_addons">Add-on Terpilih:</span>
+                                <span class="font-semibold text-right" style="color: var(--text-heading);" id="summary-addons">Standar Tanpa Add-on</span>
+                            </div>
+                            <div class="flex justify-between items-center gap-2">
+                                <span style="color: var(--muted);" data-i18n="est.sum_design">Jasa Desain:</span>
+                                <span class="font-semibold" style="color: var(--text-heading);" id="summary-design">Termasuk</span>
                             </div>
                         </div>
 
                         {{-- Total Range Box --}}
                         <div class="text-center py-2">
-                            <div class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--muted);">
+                            <div class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--muted);" data-i18n="est.range_label">
                                 Estimasi Rentang Biaya
                             </div>
                             <div class="font-display text-3xl sm:text-4xl font-bold leading-tight"
                                  style="font-family: var(--serif); color: var(--text-heading);">
                                 <div style="color: var(--accent);" id="est-min">Rp 0</div>
-                                <div class="text-xs font-normal my-1" style="color: var(--muted);">sampai dengan</div>
+                                <div class="text-xs font-normal my-1" style="color: var(--muted);" data-i18n="est.upto">sampai dengan</div>
                                 <div style="color: var(--accent);" id="est-max">Rp 0</div>
                             </div>
                         </div>
@@ -212,56 +300,54 @@
                         {{-- Unit Cost Breakdown --}}
                         <div class="grid grid-cols-2 gap-3">
                             <div class="p-3.5 rounded-xl text-center border" style="background-color: var(--paper); border-color: var(--line);">
-                                <div class="text-[10px] uppercase font-bold tracking-wider mb-1" style="color: var(--muted);">Min / m²</div>
+                                <div class="text-[10px] uppercase font-bold tracking-wider mb-1" style="color: var(--muted);" id="est-per-min-label">Min / m²</div>
                                 <div class="text-xs sm:text-sm font-bold" style="color: var(--text-heading);" id="est-per-min">-</div>
                             </div>
                             <div class="p-3.5 rounded-xl text-center border" style="background-color: var(--paper); border-color: var(--line);">
-                                <div class="text-[10px] uppercase font-bold tracking-wider mb-1" style="color: var(--muted);">Maks / m²</div>
+                                <div class="text-[10px] uppercase font-bold tracking-wider mb-1" style="color: var(--muted);" id="est-per-max-label">Maks / m²</div>
                                 <div class="text-xs sm:text-sm font-bold" style="color: var(--text-heading);" id="est-per-max">-</div>
                             </div>
                         </div>
 
-                        {{-- Action Button --}}
-                        <div class="space-y-2.5 pt-2">
-                            {{-- Tombol Bagikan dengan URL Acak Unik --}}
+                        {{-- LAMPIRAN A: Disclaimer Resmi tepat di bawah nominal hasil kalkulasi --}}
+                        <div class="p-4 rounded-xl border text-left"
+                             style="background-color: rgba(181, 91, 72, 0.07); border-color: rgba(181, 91, 72, 0.28);">
+                            <div class="flex items-start gap-2.5">
+                                <i class="fas fa-exclamation-triangle text-xs mt-0.5 shrink-0" style="color: var(--accent);"></i>
+                                <div>
+                                    <div class="text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--accent);" data-i18n="est.disclaimer_title">
+                                        Catatan Penting (Disclaimer):
+                                    </div>
+                                    <p class="text-[11px] leading-relaxed" style="color: var(--text-lead);">
+                                        {{ $disclaimerText }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Action Buttons --}}
+                        <div class="space-y-2.5 pt-1">
+                            {{-- Tombol Copy Link & Format Pesan WhatsApp (Lampiran B) --}}
                             <button type="button" onclick="shareEstimate()"
                                     class="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 border"
                                     style="border-color: var(--accent); color: var(--accent); background-color: transparent;"
-                                    title="Dapatkan link acak unik untuk dibagikan">
-                                <i class="fas fa-share-alt"></i>
-                                <span id="btn-share-text">Bagikan Link Hasil Estimasi</span>
+                                    title="Salin ringkasan &amp; tautan hasil kalkulasi untuk dikirim ke WhatsApp admin">
+                                <i class="fas fa-copy"></i>
+                                <span id="btn-share-text" data-i18n="est.btn_copy">Copy Link &amp; Ringkasan WhatsApp</span>
                             </button>
 
                             <a href="{{ route('consultation.create') }}"
                                class="consult-button trigger-contact-modal flex items-center justify-center gap-2 w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white transition-all duration-200 hover:opacity-95 shadow-md"
                                style="background-color: var(--accent);">
                                 <i class="fas fa-calendar-check"></i>
-                                Konsultasikan Anggaran Resmi
+                                <span data-i18n="est.btn_consult">Konsultasikan Anggaran Resmi</span>
                             </a>
-                            <a href="https://wa.me/6282213641995" target="_blank" rel="noopener noreferrer"
+                            <a id="btn-est-wa" href="https://wa.me/{{ $adminWa }}" target="_blank" rel="noopener noreferrer"
                                class="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-xs font-semibold transition-all border"
                                style="color: var(--text-heading); border-color: var(--line); background-color: var(--paper);">
                                 <i class="fab fa-whatsapp text-emerald-600 text-sm"></i>
-                                Diskusi via WhatsApp
+                                <span data-i18n="est.btn_wa">Kirim Hasil ke WhatsApp Admin</span>
                             </a>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- Important Notice Card --}}
-                <div class="rounded-2xl p-6 shadow-sm border" style="background-color: var(--card-bg); border-color: var(--card-border); box-shadow: var(--card-shadow);">
-                    <div class="flex items-start gap-3.5">
-                        <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
-                             style="background-color: rgba(181,91,72,0.15); color: var(--accent);">
-                            <i class="fas fa-info text-xs"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--text-heading);">Catatan Estimasi</h4>
-                            <ul class="text-xs space-y-1.5 leading-relaxed" style="color: var(--text-lead);">
-                                <li>• Hasil kalkulasi ini adalah <strong>perkiraan awal</strong> berdasarkan standar luasan.</li>
-                                <li>• Anggaran resmi dan akurat ditentukan setelah <strong>survei lokasi</strong> dan penyusunan <strong>Bill of Quantity (BQ)</strong> detail.</li>
-                                <li>• Pemilihan material spesifik, aksesoris hardware, dan modifikasi sipil akan memengaruhi total biaya akhir.</li>
-                            </ul>
                         </div>
                     </div>
                 </div>
@@ -269,22 +355,21 @@
                 {{-- Reference Price Guide --}}
                 <div class="rounded-2xl overflow-hidden shadow-sm border" style="background-color: var(--card-bg); border-color: var(--card-border); box-shadow: var(--card-shadow);">
                     <div class="px-5 py-3.5 border-b" style="background-color: var(--paper); border-color: var(--line);">
-                        <h4 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-heading);">
-                            Standar Kisaran Biaya per m²
+                        <h4 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-heading);" data-i18n="est.guide_title">
+                            Standar Kisaran Biaya Dasar
                         </h4>
                     </div>
                     <div class="divide-y text-xs" style="divide-color: var(--line);">
-                        @foreach([
-                            ['Full Interior (Rumah / Apt)', 'Rp 2.5 — 5.0 Juta'],
-                            ['Kitchen Set Custom',           'Rp 3.0 — 6.0 Juta'],
-                            ['Master Bedroom Set',          'Rp 2.0 — 4.0 Juta'],
-                            ['F&B / Café / Restoran',        'Rp 4.0 — 8.0 Juta'],
-                            ['Office Interior',              'Rp 3.0 — 6.0 Juta'],
-                            ['Booth Exhibition',             'Rp 5.0 — 9.0 Juta'],
-                        ] as [$label, $range])
+                        @foreach($services as $svc)
                         <div class="flex items-center justify-between px-5 py-3 transition-colors border-b last:border-b-0" style="border-color: var(--line);">
-                            <span style="color: var(--text-heading);">{{ $label }}</span>
-                            <span class="font-bold" style="color: var(--accent);">{{ $range }}</span>
+                            <span style="color: var(--text-heading);">{{ $svc->name }}</span>
+                            <span class="font-bold whitespace-nowrap ml-2" style="color: var(--accent);">
+                                Rp {{ number_format($svc->base_price_min / 1000000, 1) }}
+                                @if($svc->base_price_max > $svc->base_price_min)
+                                    — {{ number_format($svc->base_price_max / 1000000, 1) }}
+                                @endif
+                                Juta / {{ $svc->unitLabel() }}
+                            </span>
                         </div>
                         @endforeach
                     </div>
@@ -301,10 +386,10 @@
 <section class="py-20" style="background-color: var(--brown-deep); color: #fbfaf7;">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2 class="font-display text-3xl sm:text-4xl font-semibold text-white mb-3"
-            style="font-family: var(--serif);">
+            style="font-family: var(--serif);" data-i18n="est.cta_title">
             Ingin Rincian Anggaran yang Presisi?
         </h2>
-        <p class="text-sm mb-8 max-w-xl mx-auto leading-relaxed" style="color: rgba(255,255,255,0.7);">
+        <p class="text-sm mb-8 max-w-xl mx-auto leading-relaxed" style="color: rgba(255,255,255,0.7);" data-i18n="est.cta_desc">
             Konsultasikan visi ruang Anda langsung dengan desainer Pratama Design Studio. Kami bantu survei lapangan, pre-layout concept, dan rincian BQ transparan.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
@@ -312,13 +397,13 @@
                class="consult-button trigger-contact-modal inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white transition-all duration-200 hover:opacity-95 shadow-lg"
                style="background-color: var(--accent);">
                 <i class="fas fa-file-alt"></i>
-                Isi Form Konsultasi Gratis
+                <span data-i18n="est.cta_btn_form">Isi Form Konsultasi Gratis</span>
             </a>
-            <a href="https://wa.me/6282213641995" target="_blank" rel="noopener noreferrer"
+            <a href="https://wa.me/{{ $adminWa }}" target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white hover:bg-white/10 transition-colors"
                style="border: 1px solid rgba(255,255,255,0.3);">
                 <i class="fab fa-whatsapp text-emerald-400"></i>
-                Hubungi via WhatsApp
+                <span data-i18n="est.cta_btn_wa">Hubungi via WhatsApp</span>
             </a>
         </div>
     </div>
@@ -328,133 +413,412 @@
 
 @section('scripts')
 <script>
-    const qualityMultipliers = { economy: 0.80, standard: 1.00, premium: 1.40 };
-    const qualityLabels     = { economy: 'Economy (×0.80)', standard: 'Standard (×1.00)', premium: 'Premium (×1.40)' };
-    const designFeeRate     = 0.125; // 12.5%
+    const ESTIMATOR_ADDONS = @json($addons);
+    const DESIGN_FEE_CONFIG = {
+        type: @json($setting->design_fee_type),
+        value: {{ (float) $setting->design_fee_value }},
+        consultationFee: {{ (float) $setting->consultation_fee }},
+    };
+    const ADMIN_WA = @json($adminWa);
 
-    function formatRp(value) {
+    let lastCalcState = null;
+
+    function formatRpFull(value) {
+        return 'Rp ' + Math.round(value).toLocaleString('id-ID');
+    }
+
+    function formatRpCompact(value) {
         if (value >= 1_000_000_000) {
             return 'Rp ' + (value / 1_000_000_000).toFixed(2) + ' Miliar';
         } else if (value >= 1_000_000) {
             return 'Rp ' + (value / 1_000_000).toFixed(1) + ' Juta';
         }
-        return 'Rp ' + value.toLocaleString('id-ID');
+        return 'Rp ' + Math.round(value).toLocaleString('id-ID');
+    }
+
+    function onServiceChange(presetAddonIds = null) {
+        const serviceEl = document.getElementById('est_service_type');
+        const selectedOption = serviceEl.options[serviceEl.selectedIndex];
+        const unitLabel = selectedOption?.dataset?.unitLabel || 'm²';
+        const unit = selectedOption?.dataset?.unit || 'm2';
+        const serviceDesc = selectedOption?.dataset?.desc || '';
+        const serviceId = selectedOption?.dataset?.id ? parseInt(selectedOption.dataset.id, 10) : null;
+
+        document.getElementById('area-label-text').textContent =
+            unit === 'm1' ? 'Panjang / Dimensi Furnitur (m¹)' : 'Perkiraan Luas Area (m²)';
+        document.getElementById('area-unit-suffix').textContent = unitLabel;
+        document.getElementById('est-per-min-label').textContent = 'Min / ' + unitLabel;
+        document.getElementById('est-per-max-label').textContent = 'Maks / ' + unitLabel;
+
+        const hintEl = document.getElementById('service-desc-hint');
+        if (hintEl) {
+            hintEl.textContent = serviceDesc || 'Biaya per satuan disesuaikan dengan tingkat kerumitan pengerjaan.';
+        }
+
+        renderAddons(serviceId, unitLabel, presetAddonIds);
+        calculate();
+    }
+
+    function renderAddons(serviceId, unitLabel, presetAddonIds = null) {
+        const listEl = document.getElementById('addons-list');
+        if (!listEl) return;
+
+        const relevant = ESTIMATOR_ADDONS.filter(a =>
+            a.estimator_service_id === null || (serviceId && Number(a.estimator_service_id) === Number(serviceId))
+        );
+
+        if (relevant.length === 0) {
+            listEl.innerHTML = '<p class="text-xs italic" style="color: var(--muted);">Tidak ada komponen tambahan khusus untuk layanan ini.</p>';
+            return;
+        }
+
+        listEl.innerHTML = relevant.map(addon => {
+            const checked = Array.isArray(presetAddonIds)
+                ? presetAddonIds.includes(String(addon.id))
+                : Boolean(addon.is_default_checked);
+            const pricePrefix = addon.price < 0 ? '- ' : '+ ';
+            const absPrice = formatRpFull(Math.abs(addon.price));
+            const priceSuffix = addon.unit_type === 'per_unit' ? ` / ${unitLabel}` : ' (tetap)';
+
+            return `
+                <label class="est-addon-card ${checked ? 'is-checked' : ''}">
+                    <span class="est-addon-check">
+                        <input type="checkbox"
+                               class="addon-checkbox"
+                               value="${addon.id}"
+                               data-name="${escapeHtml(addon.name)}"
+                               data-price="${addon.price}"
+                               data-unit-type="${addon.unit_type}"
+                               ${checked ? 'checked' : ''}
+                               onchange="onAddonToggle(this)">
+                        <span class="est-addon-check-box">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline>
+                            </svg>
+                        </span>
+                    </span>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <span class="text-xs font-semibold" style="color: var(--text-heading);">${escapeHtml(addon.name)}</span>
+                            <span class="text-[11px] font-bold whitespace-nowrap" style="color: var(--accent);">
+                                ${pricePrefix}${absPrice}${priceSuffix}
+                            </span>
+                        </div>
+                        ${addon.description ? `<p class="text-[11px] mt-0.5 leading-snug" style="color: var(--muted);">${escapeHtml(addon.description)}</p>` : ''}
+                    </div>
+                </label>
+            `;
+        }).join('');
+    }
+
+    function onAddonToggle(cb) {
+        const card = cb.closest('.est-addon-card');
+        if (card) {
+            card.classList.toggle('is-checked', cb.checked);
+        }
+        calculate();
+    }
+
+    function onGradeChange() {
+        const checked = document.querySelector('input[name="est_quality"]:checked');
+        document.querySelectorAll('.quality-card').forEach(card => {
+            const isSelected = checked && card.dataset.value === checked.value;
+            card.classList.toggle('is-selected', Boolean(isSelected));
+            const label = card.querySelector('span:first-child');
+            if (label) {
+                label.style.color = isSelected ? 'var(--accent)' : 'var(--text-heading)';
+            }
+        });
+
+        if (checked) {
+            const titleEl = document.getElementById('grade-specs-title');
+            const bodyEl  = document.getElementById('grade-specs-body');
+            if (titleEl) titleEl.textContent = checked.dataset.name || 'Standar';
+            if (bodyEl) {
+                const lines = (checked.dataset.specs || '').split(/\r?\n/).filter(Boolean);
+                bodyEl.innerHTML = lines.length
+                    ? lines.map(l => `<div>• ${escapeHtml(l)}</div>`).join('')
+                    : '<div>Spesifikasi standar studio Pratama Design.</div>';
+            }
+        }
+
+        calculate();
     }
 
     function calculate() {
-        const serviceEl  = document.getElementById('est_service_type');
-        const areaEl     = document.getElementById('est_area');
-        const qualityEl  = document.querySelector('input[name="est_quality"]:checked');
-        const inclFeeEl  = document.getElementById('incl_design_fee');
+        const serviceEl = document.getElementById('est_service_type');
+        const areaEl    = document.getElementById('est_area');
+        const qualityEl = document.querySelector('input[name="est_quality"]:checked');
+        const inclFeeEl = document.getElementById('incl_design_fee');
 
         const selectedOption = serviceEl.options[serviceEl.selectedIndex];
         const area           = parseFloat(areaEl.value) || 0;
-        const quality        = qualityEl ? qualityEl.value : 'standard';
-        const inclFee        = inclFeeEl.checked;
+        const unitLabel      = selectedOption?.dataset?.unitLabel || 'm²';
 
-        const minPerM2 = parseInt(selectedOption?.dataset?.min) || 0;
-        const maxPerM2 = parseInt(selectedOption?.dataset?.max) || 0;
-        const qMult    = qualityMultipliers[quality] || 1;
-        const feeRate  = inclFee ? (1 + designFeeRate) : 1;
-
-        const totalMin = minPerM2 * area * qMult * feeRate;
-        const totalMax = maxPerM2 * area * qMult * feeRate;
+        const minPerUnit = parseFloat(selectedOption?.dataset?.min) || 0;
+        const maxPerUnit = parseFloat(selectedOption?.dataset?.max) || 0;
+        const qMult      = qualityEl ? (parseFloat(qualityEl.dataset.mult) || 1) : 1;
+        const qName      = qualityEl ? (qualityEl.dataset.name || 'Standar') : 'Standar';
+        const inclFee    = inclFeeEl ? inclFeeEl.checked : false;
 
         const placeholder = document.getElementById('result-placeholder');
         const content     = document.getElementById('result-content');
 
-        if (!minPerM2 || !area || area <= 0) {
+        if (!minPerUnit || !area || area <= 0) {
             if (placeholder) placeholder.style.display = '';
             if (content) content.style.display = 'none';
+            lastCalcState = null;
             return;
         }
 
+        // Base = Dimensi x Harga Dasar Grade
+        const baseMin = area * (minPerUnit * qMult);
+        const baseMax = area * (maxPerUnit * qMult);
+
+        // Sum Add-ons terpilih
+        let addonsTotal = 0;
+        const selectedAddons = [];
+        document.querySelectorAll('.addon-checkbox:checked').forEach(cb => {
+            const price    = parseFloat(cb.dataset.price) || 0;
+            const unitType = cb.dataset.unitType || 'fixed';
+            const itemCost = unitType === 'per_unit' ? price * area : price;
+            addonsTotal += itemCost;
+            selectedAddons.push({
+                id: cb.value,
+                name: cb.dataset.name,
+                cost: itemCost,
+            });
+        });
+
+        const subtotalMin = baseMin + addonsTotal;
+        const subtotalMax = baseMax + addonsTotal;
+
+        // Biaya Desain / Supervisi (Opsional) + Biaya Konsultasi Awal
+        let designFeeMin = 0;
+        let designFeeMax = 0;
+        if (inclFee) {
+            if (DESIGN_FEE_CONFIG.type === 'percentage') {
+                const rate = DESIGN_FEE_CONFIG.value / 100;
+                designFeeMin = subtotalMin * rate;
+                designFeeMax = subtotalMax * rate;
+            } else if (DESIGN_FEE_CONFIG.type === 'per_unit') {
+                designFeeMin = DESIGN_FEE_CONFIG.value * area;
+                designFeeMax = DESIGN_FEE_CONFIG.value * area;
+            } else {
+                designFeeMin = DESIGN_FEE_CONFIG.value;
+                designFeeMax = DESIGN_FEE_CONFIG.value;
+            }
+        }
+
+        const consultFee = DESIGN_FEE_CONFIG.consultationFee || 0;
+        const totalMin = Math.max(0, subtotalMin + designFeeMin + consultFee);
+        const totalMax = Math.max(0, subtotalMax + designFeeMax + consultFee);
+
         // Fill results
-        document.getElementById('summary-service').textContent  = selectedOption.text || '-';
-        document.getElementById('summary-area').textContent     = area + ' m²';
-        document.getElementById('summary-quality').textContent  = qualityLabels[quality];
-        document.getElementById('est-min').textContent          = formatRp(Math.round(totalMin));
-        document.getElementById('est-max').textContent          = formatRp(Math.round(totalMax));
-        document.getElementById('est-per-min').textContent      = formatRp(Math.round(minPerM2 * qMult));
-        document.getElementById('est-per-max').textContent      = formatRp(Math.round(maxPerM2 * qMult));
+        const serviceName = selectedOption.text || '-';
+        const addonsSummaryText = selectedAddons.length > 0
+            ? selectedAddons.map(a => a.name).join(', ')
+            : 'Standar Tanpa Add-on';
+
+        document.getElementById('summary-service').textContent = serviceName;
+        document.getElementById('summary-area').textContent    = `${area} ${unitLabel}`;
+        document.getElementById('summary-quality').textContent = `${qName} (×${qMult.toFixed(2)})`;
+        document.getElementById('summary-addons').textContent  = addonsSummaryText;
+        document.getElementById('summary-design').textContent  = inclFee ? 'Termasuk' : 'Tidak Termasuk';
+
+        document.getElementById('est-min').textContent     = formatRpCompact(totalMin);
+        document.getElementById('est-max').textContent     = formatRpCompact(totalMax);
+        document.getElementById('est-per-min').textContent = formatRpCompact(minPerUnit * qMult);
+        document.getElementById('est-per-max').textContent = formatRpCompact(maxPerUnit * qMult);
 
         if (placeholder) placeholder.style.display = 'none';
         if (content) content.style.display = '';
+
+        // Simpan state untuk Lampiran B
+        lastCalcState = {
+            serviceSlug: serviceEl.value,
+            serviceName,
+            area,
+            unitLabel,
+            qualitySlug: qualityEl ? qualityEl.value : 'standard',
+            qualityName: qName,
+            addonIds: selectedAddons.map(a => a.id),
+            addonsText: addonsSummaryText,
+            inclFee,
+            totalMin,
+            totalMax,
+        };
+
+        const shareUrl = buildShareUrl();
+        const waBtn = document.getElementById('btn-est-wa');
+        if (waBtn) {
+            waBtn.href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(buildWhatsAppSummary(shareUrl))}`;
+        }
     }
 
-    // Function to generate random shareable URL and copy to clipboard
+    function buildShareUrl(refCode = null) {
+        if (!lastCalcState) return window.location.href;
+        const ref = refCode || ('EST-' + Math.random().toString(36).substring(2, 8).toUpperCase());
+        const params = new URLSearchParams({
+            ref,
+            service: lastCalcState.serviceSlug,
+            area: lastCalcState.area,
+            quality: lastCalcState.qualitySlug,
+            addons: lastCalcState.addonIds.join(','),
+            design: lastCalcState.inclFee ? '1' : '0',
+        });
+        return `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+    }
+
+    // LAMPIRAN B: Template Pesan Otomatis
+    function buildWhatsAppSummary(shareUrl) {
+        if (!lastCalcState) return '';
+        const estRange = Math.round(lastCalcState.totalMin) === Math.round(lastCalcState.totalMax)
+            ? formatRpFull(lastCalcState.totalMin)
+            : `${formatRpFull(lastCalcState.totalMin)} – ${formatRpFull(lastCalcState.totalMax)}`;
+
+        return [
+            'Halo Pratama Design Studio, saya telah melakukan simulasi AI Cost Estimator di website dengan rincian berikut:',
+            '',
+            `• Layanan: ${lastCalcState.serviceName}`,
+            `• Dimensi / Luas: ${lastCalcState.area} ${lastCalcState.unitLabel}`,
+            `• Grade Material: ${lastCalcState.qualityName}`,
+            `• Kustomisasi (Add-on): ${lastCalcState.addonsText}`,
+            `• Jasa Desain & Supervisi: ${lastCalcState.inclFee ? 'Termasuk' : 'Tidak Termasuk'}`,
+            `• Estimasi Awal: ${estRange}`,
+            '',
+            `Tautan rincian kalkulasi: ${shareUrl}`,
+            '',
+            'Mohon informasi untuk jadwal diskusi atau survei lokasi lebih lanjut. Terima kasih.',
+        ].join('\n');
+    }
+
     function shareEstimate() {
-        const serviceEl = document.getElementById('est_service_type');
-        const areaEl    = document.getElementById('est_area');
-        const qualityEl = document.querySelector('input[name="est_quality"]:checked');
-
-        const service = serviceEl.value;
-        const area    = areaEl.value;
-        const quality = qualityEl ? qualityEl.value : 'standard';
-
-        if (!service || !area) {
-            alert('Silakan pilih jenis layanan dan isi luas area terlebih dahulu untuk membagikan estimasi.');
+        if (!lastCalcState) {
+            alert('Silakan pilih jenis layanan dan isi dimensi terlebih dahulu untuk menyalin estimasi.');
             return;
         }
 
-        // Buat kode referensi acak unik (contoh: EST-9K7F2P)
         const randomRef = 'EST-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-        
-        const shareUrl = `${window.location.origin}${window.location.pathname}?ref=${randomRef}&service=${encodeURIComponent(service)}&area=${encodeURIComponent(area)}&quality=${encodeURIComponent(quality)}`;
+        const shareUrl  = buildShareUrl(randomRef);
+        const fullText  = buildWhatsAppSummary(shareUrl);
 
-        navigator.clipboard.writeText(shareUrl).then(() => {
+        navigator.clipboard.writeText(fullText).then(() => {
             const btnText = document.getElementById('btn-share-text');
             const originalText = btnText.textContent;
-            btnText.textContent = `✓ Link #${randomRef} Berhasil Disalin!`;
-            
-            // Perbarui URL browser tanpa reload
+            btnText.textContent = `✓ Ringkasan & Link #${randomRef} Disalin!`;
             window.history.replaceState({}, '', shareUrl);
 
             setTimeout(() => {
                 btnText.textContent = originalText;
             }, 3000);
         }).catch(() => {
-            prompt('Salin link hasil estimasi unik ini:', shareUrl);
+            prompt('Salin pesan & tautan hasil estimasi ini:', fullText);
         });
     }
 
-    // Quality radio card styling
-    document.querySelectorAll('input[name="est_quality"]').forEach(radio => {
-        radio.addEventListener('change', () => {
-            document.querySelectorAll('.quality-card').forEach(card => {
-                const isSelected = card.dataset.value === radio.value;
-                card.style.borderColor     = isSelected ? 'var(--accent)' : 'var(--line)';
-                card.style.backgroundColor = isSelected ? 'var(--paper)' : 'var(--card-bg)';
-                const label = card.querySelector('span:first-child');
-                if (label) {
-                    label.style.color = isSelected ? 'var(--accent)' : 'var(--text-heading)';
-                }
+    function escapeHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function syncServiceDropdownUI() {
+        const select = document.getElementById('est_service_type');
+        const trigger = document.getElementById('est_service_trigger');
+        const labelEl = document.getElementById('est_service_trigger_label');
+        const menu = document.querySelector('#est_service_dropdown .est-dropdown-menu');
+        if (!select || !trigger || !labelEl || !menu) return;
+
+        const val = select.value;
+        const selectedOpt = select.options[select.selectedIndex];
+        if (val && selectedOpt) {
+            labelEl.textContent = selectedOpt.textContent.trim();
+            trigger.classList.remove('is-placeholder');
+        } else {
+            labelEl.textContent = '-- Pilih Jenis Layanan Interior --';
+            trigger.classList.add('is-placeholder');
+        }
+
+        menu.querySelectorAll('.est-dropdown-option').forEach(btn => {
+            btn.classList.toggle('is-selected', btn.dataset.value === val);
+        });
+    }
+
+    function initServiceDropdown() {
+        const wrap = document.getElementById('est_service_dropdown');
+        const select = document.getElementById('est_service_type');
+        const trigger = document.getElementById('est_service_trigger');
+        const menu = wrap?.querySelector('.est-dropdown-menu');
+        if (!wrap || !select || !trigger || !menu) return;
+
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const willOpen = !wrap.classList.contains('is-open');
+            wrap.classList.toggle('is-open', willOpen);
+            trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+
+        menu.querySelectorAll('.est-dropdown-option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                select.value = btn.dataset.value || '';
+                syncServiceDropdownUI();
+                wrap.classList.remove('is-open');
+                trigger.setAttribute('aria-expanded', 'false');
+                onServiceChange();
             });
         });
-    });
 
-    // Otomatis isi form jika URL memiliki parameter acak unik (?ref=EST-XXXX)
+        document.addEventListener('click', (e) => {
+            if (!wrap.contains(e.target)) {
+                wrap.classList.remove('is-open');
+                trigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && wrap.classList.contains('is-open')) {
+                wrap.classList.remove('is-open');
+                trigger.setAttribute('aria-expanded', 'false');
+                trigger.focus();
+            }
+        });
+
+        syncServiceDropdownUI();
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+        initServiceDropdown();
         const params = new URLSearchParams(window.location.search);
-        if (params.has('service')) {
-            const serviceEl = document.getElementById('est_service_type');
-            if (serviceEl) serviceEl.value = params.get('service');
+        const presetAddons = params.has('addons')
+            ? params.get('addons').split(',').filter(Boolean)
+            : null;
+
+        if (params.has('quality')) {
+            const radio = document.querySelector(`input[name="est_quality"][value="${params.get('quality')}"]`);
+            if (radio) radio.checked = true;
+        }
+        onGradeChange();
+
+        if (params.has('design')) {
+            const inclFeeEl = document.getElementById('incl_design_fee');
+            if (inclFeeEl) inclFeeEl.checked = params.get('design') === '1';
         }
         if (params.has('area')) {
             const areaEl = document.getElementById('est_area');
             if (areaEl) areaEl.value = params.get('area');
         }
-        if (params.has('quality')) {
-            const qualityVal = params.get('quality');
-            const radio = document.querySelector(`input[name="est_quality"][value="${qualityVal}"]`);
-            if (radio) {
-                radio.checked = true;
-                radio.dispatchEvent(new Event('change'));
+        if (params.has('service')) {
+            const serviceEl = document.getElementById('est_service_type');
+            if (serviceEl) {
+                serviceEl.value = params.get('service');
+                syncServiceDropdownUI();
             }
         }
-        if (params.has('service') && params.has('area')) {
-            calculate();
-        }
+
+        onServiceChange(presetAddons);
     });
 </script>
 @endsection

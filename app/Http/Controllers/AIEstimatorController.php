@@ -2,15 +2,54 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CompanyProfile;
+use App\Models\EstimatorGrade;
+use App\Models\EstimatorService;
+use App\Models\EstimatorSetting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Schema;
 
 class AIEstimatorController extends Controller
 {
     public function index()
     {
-        return view('ai-estimator');
+        $grades  = collect();
+        $setting = null;
+
+        try {
+            if (Schema::hasTable('estimator_grades') && Schema::hasTable('estimator_settings')) {
+                $grades  = EstimatorGrade::active()->get();
+                $setting = EstimatorSetting::getInstance();
+            }
+        } catch (\Throwable $e) {
+            // fallback
+        }
+
+        if ($grades->isEmpty()) {
+            $grades = collect([
+                (object) ['slug' => 'eco', 'name' => 'Eco', 'tagline' => 'Efisien & Fungsional', 'material_specs' => 'Plywood 15mm, HPL Ekonomis'],
+                (object) ['slug' => 'standard', 'name' => 'Standar', 'tagline' => 'Paling Populer', 'material_specs' => 'Plywood 18mm, HPL Taco, Soft-Close'],
+                (object) ['slug' => 'premium', 'name' => 'Premium', 'tagline' => 'Luxury & Custom High', 'material_specs' => 'Plywood 18mm HMR, Duco / Aica, Blum / Hafele'],
+            ]);
+        }
+
+        if (!$setting) {
+            $setting = new EstimatorSetting(['disclaimer_text' => EstimatorSetting::DEFAULT_DISCLAIMER]);
+        }
+
+        $adminWa = '6282213641995';
+        try {
+            $digits = preg_replace('/[^0-9]/', '', CompanyProfile::getInstance()->whatsapp ?? '');
+            if (!empty($digits)) {
+                $adminWa = str_starts_with($digits, '0') ? '62' . substr($digits, 1) : $digits;
+            }
+        } catch (\Throwable $e) {
+            // fallback
+        }
+
+        return view('ai-estimator', compact('grades', 'setting', 'adminWa'));
     }
 
     public function generateEstimate(Request $request)
@@ -29,7 +68,7 @@ class AIEstimatorController extends Controller
         $model       = config('services.ninerouter.model', config('services.ai.model', 'pratama_ai'));
         $temperature = (float) config('services.ninerouter.temperature', config('services.ai.temperature', 0.3));
 
-        // Database Grounding: Ambil contoh karya portofolio studio dari database sebagai referensi material & spesifikasi
+        // Database Grounding: Ambil contoh karya portofolio + tarif resmi dari dashboard admin
         $portfolioGrounding = '';
         try {
             $portfolioItems = \App\Models\Portfolio::published()
@@ -38,8 +77,21 @@ class AIEstimatorController extends Controller
                 ->get(['title', 'project_type', 'room_type', 'design_style']);
 
             if ($portfolioItems->isNotEmpty()) {
-                $portfolioGrounding = "\nACUAN SPESIFIKASI & PORTOFOLIO NYATA STUDIO:\n" .
+                $portfolioGrounding .= "\nACUAN SPESIFIKASI & PORTOFOLIO NYATA STUDIO:\n" .
                     $portfolioItems->map(fn($p) => "- {$p->title} (Tipe: {$p->project_type}, Ruang: {$p->room_type}, Gaya: {$p->design_style})")->implode("\n") . "\n";
+            }
+
+            if (Schema::hasTable('estimator_services') && Schema::hasTable('estimator_grades')) {
+                $svcList = EstimatorService::active()->get();
+                $gradeList = EstimatorGrade::active()->get();
+                if ($svcList->isNotEmpty()) {
+                    $portfolioGrounding .= "\nTARIF DASAR ADMIN SAAT INI:\n" .
+                        $svcList->map(fn($s) => "- {$s->name}: Rp " . number_format($s->base_price_min, 0, ',', '.') . " - Rp " . number_format($s->base_price_max, 0, ',', '.') . " / {$s->unitLabel()}")->implode("\n") . "\n";
+                }
+                if ($gradeList->isNotEmpty()) {
+                    $portfolioGrounding .= "\nGRADE MATERIAL:\n" .
+                        $gradeList->map(fn($g) => "- {$g->name} (×{$g->multiplier}): " . str_replace(["\r", "\n"], ' ', (string) $g->material_specs))->implode("\n") . "\n";
+                }
             }
         } catch (\Throwable $e) {
             $portfolioGrounding = '';
