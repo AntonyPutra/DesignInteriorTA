@@ -974,23 +974,26 @@
 
                 @php
                     $navItems = [
-                        ['Dashboard', 'admin.dashboard', 'fas fa-chart-pie', 'admin.nav_dashboard'],
-                        ['Layanan', 'admin.services.index', 'fas fa-layer-group', 'admin.nav_services'],
-                        ['Portofolio', 'admin.portfolio.index', 'fas fa-images', 'admin.nav_portfolio'],
-                        ['Kategori Portofolio', 'admin.portfolio-categories.index', 'fas fa-folder-tree', 'admin.nav_categories'],
-                        ['Konsultasi', 'admin.consultations.index', 'fas fa-comment-dots', 'admin.nav_consultations'],
-                        ['Testimoni', 'admin.testimonials.index', 'fas fa-star', 'admin.nav_testimonials'],
-                        ['Cost Estimator', 'admin.estimator.index', 'fas fa-calculator', 'admin.nav_estimator'],
-                        ['Profil Perusahaan', 'admin.company-profile.edit', 'fas fa-building', 'admin.nav_company'],
+                        ['Dashboard', 'admin.dashboard', 'fas fa-chart-pie', 'admin.nav_dashboard', 'dashboard'],
+                        ['Layanan', 'admin.services.index', 'fas fa-layer-group', 'admin.nav_services', 'services'],
+                        ['Portofolio', 'admin.portfolio.index', 'fas fa-images', 'admin.nav_portfolio', 'portfolio'],
+                        ['Kategori Portofolio', 'admin.portfolio-categories.index', 'fas fa-folder-tree', 'admin.nav_categories', 'portfolio'],
+                        ['Konsultasi', 'admin.consultations.index', 'fas fa-comment-dots', 'admin.nav_consultations', 'consultations'],
+                        ['Testimoni', 'admin.testimonials.index', 'fas fa-star', 'admin.nav_testimonials', 'testimonials'],
+                        ['Cost Estimator', 'admin.estimator.index', 'fas fa-calculator', 'admin.nav_estimator', 'estimator'],
+                        ['Profil Perusahaan', 'admin.company-profile.edit', 'fas fa-building', 'admin.nav_company', 'company_profile'],
+                        ['Manajemen Pengguna', 'admin.users.index', 'fas fa-users-cog', 'admin.nav_users', 'users'],
                     ];
                 @endphp
 
-                @foreach($navItems as [$label, $route, $icon, $i18nKey])
-                <a href="{{ route($route) }}"
-                   class="admin-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl {{ request()->routeIs($route . '*') ? 'is-active' : '' }}">
-                    <i class="{{ $icon }} nav-icon w-5 text-center text-sm"></i>
-                    <span class="text-sm font-medium tracking-tight" data-i18n="{{ $i18nKey }}">{{ $label }}</span>
-                </a>
+                @foreach($navItems as [$label, $route, $icon, $i18nKey, $moduleKey])
+                    @if(Auth::user()->canAccessModule($moduleKey))
+                    <a href="{{ route($route) }}"
+                       class="admin-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl {{ request()->routeIs($route . '*') ? 'is-active' : '' }}">
+                        <i class="{{ $icon }} nav-icon w-5 text-center text-sm"></i>
+                        <span class="text-sm font-medium tracking-tight" data-i18n="{{ $i18nKey }}">{{ $label }}</span>
+                    </a>
+                    @endif
                 @endforeach
             </nav>
 
@@ -1003,7 +1006,7 @@
                     </div>
                     <div class="flex-1 min-w-0">
                         <p class="text-sm font-semibold text-white truncate">{{ Auth::user()->name }}</p>
-                        <p class="text-xs truncate" style="color: #9e9689;">{{ Auth::user()->email }}</p>
+                        <p class="text-[11px] font-medium truncate" style="color: #d98d88;" data-i18n="admin.role.{{ Auth::user()->role ?: 'super_admin' }}">{{ Auth::user()->roleLabel() }}</p>
                     </div>
                 </div>
                 <form method="POST" action="{{ route('logout') }}">
@@ -1026,7 +1029,7 @@
                         <i class="fas fa-bars text-xl"></i>
                     </button>
                     <div>
-                        <h1 class="admin-page-title font-display text-2xl sm:text-3xl font-bold leading-none">@yield('title')</h1>
+                        <h1 id="adminPageTitle" class="admin-page-title font-display text-2xl sm:text-3xl font-bold leading-none">@yield('title')</h1>
                     </div>
                 </div>
 
@@ -1113,6 +1116,7 @@
                 'admin.nav_testimonials': 'Testimoni',
                 'admin.nav_estimator': 'Cost Estimator',
                 'admin.nav_company': 'Profil Perusahaan',
+                'admin.nav_users': 'Manajemen Pengguna',
                 'admin.logout': 'Logout',
                 'admin.view_website': 'Lihat Website',
                 'admin.welcome_badge': 'Studio Management',
@@ -1129,7 +1133,50 @@
                 'admin.col_type': 'Tipe Proyek & Ruangan',
                 'admin.col_status': 'Status',
                 'admin.col_action': 'Aksi',
-                'admin.empty_consult': 'Belum ada data konsultasi masuk saat ini.'
+                'admin.empty_consult': 'Belum ada data konsultasi masuk saat ini.',
+                'admin.role.super_admin': 'Admin Utama',
+                'admin.role.admin_proyek': 'Admin Proyek',
+                'admin.role.keuangan': 'Divisi Keuangan',
+                'admin.role.marketing': 'Divisi Marketing',
+                'admin.role_desc.super_admin': 'Akses penuh ke seluruh modul, pengaturan perusahaan, & manajemen pengguna.',
+                'admin.role_desc.admin_proyek': 'Mengelola layanan interior, portofolio proyek, kategori, dan konsultasi masuk.',
+                'admin.role_desc.keuangan': 'Mengelola tarif dasar estimator, grade material, add-on harga, dan memantau prospek.',
+                'admin.role_desc.marketing': 'Mengelola portofolio karya, testimoni klien, dan follow-up prospek konsultasi.',
+                'admin.users_count_unit': 'akun',
+                'admin.users_subtitle': 'Kelola akun login karyawan dan pembagian hak akses divisi operasional.',
+                'admin.users_reset_filter': 'Reset Filter',
+                'admin.users_add': 'Tambah Pengguna',
+                'admin.users_col_user': 'Pengguna',
+                'admin.users_col_role': 'Divisi / Role',
+                'admin.users_col_registered': 'Terdaftar',
+                'admin.users_you': 'Anda',
+                'admin.users_active': 'Aktif',
+                'admin.users_inactive': 'Nonaktif',
+                'admin.users_empty_title': 'Belum Ada Pengguna',
+                'admin.users_empty_desc': 'Tambahkan akun karyawan sesuai divisi operasional.',
+                'admin.users_create_title': 'Tambah Pengguna Baru',
+                'admin.users_create_subtitle': 'Buat akun login karyawan dan tentukan hak akses divisinya.',
+                'admin.users_form_title': 'Formulir Akun Karyawan',
+                'admin.users_label_name': 'Nama Lengkap',
+                'admin.users_ph_name': 'Contoh: Rina Wijaya',
+                'admin.users_label_email': 'Alamat Email',
+                'admin.users_label_role': 'Divisi / Hak Akses',
+                'admin.users_label_active': 'Akun Aktif (Dapat Login)',
+                'admin.users_ph_pass': 'Minimal 8 karakter',
+                'admin.users_label_pass_confirm': 'Konfirmasi Password',
+                'admin.users_ph_pass_confirm': 'Ulangi password',
+                'admin.users_matrix_title': 'Ringkasan Hak Akses per Divisi',
+                'admin.users_btn_save': 'Simpan Pengguna',
+                'admin.users_edit_prefix': 'Edit Pengguna:',
+                'admin.users_edit_subtitle': 'Perbarui informasi akun, divisi hak akses, status aktif, atau password.',
+                'admin.users_edit_card': 'Detail Akun & Hak Akses',
+                'admin.users_label_new_pass': 'Password Baru',
+                'admin.users_keep_pass': '(kosongkan jika tidak diubah)',
+                'admin.users_label_new_pass_confirm': 'Konfirmasi Password Baru',
+                'admin.users_btn_update': 'Simpan Perubahan',
+                'admin.confirm_title': 'Konfirmasi Penghapusan',
+                'admin.confirm_cancel': 'Batal',
+                'admin.confirm_ok': 'Hapus'
             },
             en: {
                 'admin.subtitle': 'Interior Admin',
@@ -1142,6 +1189,7 @@
                 'admin.nav_testimonials': 'Testimonials',
                 'admin.nav_estimator': 'Cost Estimator',
                 'admin.nav_company': 'Company Profile',
+                'admin.nav_users': 'User Management',
                 'admin.logout': 'Logout',
                 'admin.view_website': 'View Website',
                 'admin.welcome_badge': 'Studio Management',
@@ -1158,8 +1206,73 @@
                 'admin.col_type': 'Project & Room Type',
                 'admin.col_status': 'Status',
                 'admin.col_action': 'Action',
-                'admin.empty_consult': 'No incoming consultation requests yet.'
+                'admin.empty_consult': 'No incoming consultation requests yet.',
+                'admin.role.super_admin': 'Super Admin',
+                'admin.role.admin_proyek': 'Project Admin',
+                'admin.role.keuangan': 'Finance Division',
+                'admin.role.marketing': 'Marketing Division',
+                'admin.role_desc.super_admin': 'Full access to all modules, company profile settings, & user management.',
+                'admin.role_desc.admin_proyek': 'Manages interior services, project portfolio, categories, and incoming consultations.',
+                'admin.role_desc.keuangan': 'Manages estimator base rates, material grades, price add-ons, and monitors leads.',
+                'admin.role_desc.marketing': 'Manages portfolio works, client testimonials, and consultation lead follow-ups.',
+                'admin.users_count_unit': 'accounts',
+                'admin.users_subtitle': 'Manage employee login accounts and operational division access permissions.',
+                'admin.users_reset_filter': 'Reset Filter',
+                'admin.users_add': 'Add User',
+                'admin.users_col_user': 'User',
+                'admin.users_col_role': 'Division / Role',
+                'admin.users_col_registered': 'Registered',
+                'admin.users_you': 'You',
+                'admin.users_active': 'Active',
+                'admin.users_inactive': 'Inactive',
+                'admin.users_empty_title': 'No Users Yet',
+                'admin.users_empty_desc': 'Add employee accounts according to operational divisions.',
+                'admin.users_create_title': 'Add New User',
+                'admin.users_create_subtitle': 'Create an employee login account and assign their division permissions.',
+                'admin.users_form_title': 'Employee Account Form',
+                'admin.users_label_name': 'Full Name',
+                'admin.users_ph_name': 'Example: Rina Wijaya',
+                'admin.users_label_email': 'Email Address',
+                'admin.users_label_role': 'Division / Role',
+                'admin.users_label_active': 'Active Account (Can Log In)',
+                'admin.users_ph_pass': 'Minimum 8 characters',
+                'admin.users_label_pass_confirm': 'Confirm Password',
+                'admin.users_ph_pass_confirm': 'Repeat password',
+                'admin.users_matrix_title': 'Division Access Summary',
+                'admin.users_btn_save': 'Save User',
+                'admin.users_edit_prefix': 'Edit User:',
+                'admin.users_edit_subtitle': 'Update account details, division role, active status, or password.',
+                'admin.users_edit_card': 'Account & Permission Details',
+                'admin.users_label_new_pass': 'New Password',
+                'admin.users_keep_pass': '(leave blank to keep current)',
+                'admin.users_label_new_pass_confirm': 'Confirm New Password',
+                'admin.users_btn_update': 'Save Changes',
+                'admin.confirm_title': 'Confirm Deletion',
+                'admin.confirm_cancel': 'Cancel',
+                'admin.confirm_ok': 'Delete'
             }
+        };
+
+        var adminTitleEnMap = {
+            'Dashboard': 'Dashboard',
+            'Kelola Layanan': 'Manage Services',
+            'Tambah Layanan Baru': 'Add New Service',
+            'Edit Layanan': 'Edit Service',
+            'Kelola Portofolio': 'Manage Portfolio',
+            'Tambah Proyek Portofolio': 'Add Portfolio Project',
+            'Edit Proyek Portofolio': 'Edit Portfolio Project',
+            'Galeri Foto Proyek': 'Project Photo Gallery',
+            'Kategori Portofolio': 'Portfolio Categories',
+            'Kelola Konsultasi': 'Manage Consultations',
+            'Detail Konsultasi': 'Consultation Detail',
+            'Kelola Testimoni': 'Manage Testimonials',
+            'Tambah Testimoni': 'Add Testimonial',
+            'Edit Testimoni': 'Edit Testimonial',
+            'Manajemen Cost Estimator': 'Cost Estimator Management',
+            'Profil Perusahaan': 'Company Profile',
+            'Manajemen Pengguna': 'User Management',
+            'Tambah Pengguna Baru': 'Add New User',
+            'Edit Pengguna': 'Edit User'
         };
 
         function applyAdminLang(lang) {
@@ -1171,6 +1284,35 @@
             document.querySelectorAll('[data-i18n]').forEach(function(el) {
                 var key = el.getAttribute('data-i18n');
                 if (dict[key] !== undefined) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+                var key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+            });
+
+            var titleEl = document.getElementById('adminPageTitle');
+            if (titleEl) {
+                if (!titleEl.dataset.origTitle) {
+                    titleEl.dataset.origTitle = titleEl.textContent.trim();
+                }
+                var origTitle = titleEl.dataset.origTitle;
+                titleEl.textContent = (lang === 'en' && adminTitleEnMap[origTitle]) ? adminTitleEnMap[origTitle] : origTitle;
+            }
+
+            // Refresh enhanced select labels if already initialized
+            document.querySelectorAll('.admin-select-wrap').forEach(function(wrap) {
+                var sel = wrap.querySelector('select.admin-input');
+                var labelSpan = wrap.querySelector('.admin-select-label');
+                var opts = wrap.querySelectorAll('.admin-select-option');
+                if (!sel || !labelSpan) return;
+                opts.forEach(function(btn, idx) {
+                    var opt = sel.options[idx];
+                    var span = btn.querySelector('span');
+                    if (opt && span) span.textContent = opt.textContent.trim();
+                });
+                var selectedOpt = sel.options[sel.selectedIndex];
+                if (selectedOpt) labelSpan.textContent = selectedOpt.textContent.trim();
             });
 
             document.querySelectorAll('.lang-toggle-btn').forEach(function(btn) {
@@ -1311,13 +1453,13 @@
                         <i class="fas fa-exclamation-triangle"></i>
                     </div>
                     <div class="min-w-0">
-                        <div id="adminConfirmTitle" class="admin-confirm-title">Konfirmasi Penghapusan</div>
+                        <div id="adminConfirmTitle" class="admin-confirm-title" data-i18n="admin.confirm_title">Konfirmasi Penghapusan</div>
                         <div id="adminConfirmDesc" class="admin-confirm-desc">Apakah Anda yakin ingin menghapus data ini?</div>
                     </div>
                 </div>
                 <div class="admin-confirm-actions">
-                    <button type="button" id="adminConfirmCancel" class="admin-confirm-cancel">Batal</button>
-                    <button type="button" id="adminConfirmOk" class="admin-confirm-ok">Hapus</button>
+                    <button type="button" id="adminConfirmCancel" class="admin-confirm-cancel" data-i18n="admin.confirm_cancel">Batal</button>
+                    <button type="button" id="adminConfirmOk" class="admin-confirm-ok" data-i18n="admin.confirm_ok">Hapus</button>
                 </div>
             </div>
         </div>

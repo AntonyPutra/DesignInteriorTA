@@ -10,8 +10,8 @@
 {{-- ============================================================ --}}
 <section class="relative min-h-[55vh] flex items-end overflow-hidden" style="background-color: #1E1812;">
     {{-- Background Image / Placeholder --}}
-    @if($portfolio->main_image && Storage::disk('public')->exists($portfolio->main_image))
-        <img src="{{ Storage::url($portfolio->main_image) }}"
+    @if($portfolio->image_url)
+        <img src="{{ $portfolio->image_url }}"
              alt="{{ $portfolio->title }}"
              class="absolute inset-0 w-full h-full object-cover">
     @else
@@ -72,44 +72,49 @@
 {{-- ============================================================ --}}
 {{-- PROJECT DETAILS + DESCRIPTION                                 --}}
 {{-- ============================================================ --}}
-<section class="py-16 lg:py-20 bg-white">
+<section class="py-16 lg:py-20 transition-colors duration-300" style="background-color: var(--paper);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-3 gap-12 lg:gap-16">
 
             {{-- Left: Description --}}
             <div class="lg:col-span-2">
                 <h2 class="font-display text-2xl font-semibold mb-3"
-                    style="font-family: 'Cormorant Garamond', serif; color: #3E372C;">
+                    style="font-family: 'Cormorant Garamond', serif; color: var(--text-heading);" data-i18n="port_show.about">
                     Tentang Proyek
                 </h2>
-                <div class="w-10 h-0.5 mb-6" style="background-color: #B85C4A;"></div>
+                <div class="w-10 h-0.5 mb-6" style="background-color: var(--accent);"></div>
 
                 @if($portfolio->description)
-                <div class="prose prose-sm max-w-none text-gray-600 leading-relaxed">
+                @php
+                    $baseSlug = Str::slug($portfolio->title);
+                    $descKey = 'port_desc.' . $baseSlug;
+                @endphp
+                <div class="prose prose-sm max-w-none leading-relaxed" style="color: var(--text-lead);" data-i18n="{{ $descKey }}" data-auto-i18n>
                     {!! nl2br(e($portfolio->description)) !!}
                 </div>
                 @else
-                <p class="text-gray-400 italic">Deskripsi proyek tidak tersedia.</p>
+                <p class="italic" style="color: var(--muted);" data-i18n="port_show.no_desc">Deskripsi proyek tidak tersedia.</p>
                 @endif
 
                 {{-- Gallery --}}
                 @if($portfolio->images->count())
                 <div class="mt-12">
                     <h3 class="font-display text-xl font-semibold mb-2"
-                        style="font-family: 'Cormorant Garamond', serif; color: #3E372C;">
+                        style="font-family: 'Cormorant Garamond', serif; color: var(--text-heading);" data-i18n="port_show.gallery">
                         Galeri Foto
                     </h3>
-                    <div class="w-8 h-0.5 mb-6" style="background-color: #B85C4A;"></div>
+                    <div class="w-8 h-0.5 mb-6" style="background-color: var(--accent);"></div>
 
-                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
                         @foreach($portfolio->images as $img)
-                        <div class="group relative aspect-square rounded-lg overflow-hidden cursor-pointer"
-                             onclick="openLightbox('{{ Storage::url($img->image) }}', '{{ $img->caption }}')"
-                             style="background-color: #F8F5EF;">
-                            <img src="{{ Storage::url($img->image) }}"
+                        <div class="group relative rounded-xl overflow-hidden cursor-pointer border"
+                             onclick="openLightbox('{{ $img->image_url }}', '{{ addslashes($img->caption ?? '') }}')"
+                             style="aspect-ratio: 1 / 1; background-color: var(--card-bg); border-color: var(--card-border);">
+                            <img src="{{ $img->image_url }}"
                                  alt="{{ $img->caption ?? $portfolio->title }}"
-                                 class="w-full h-full object-cover transition-transform duration-400 group-hover:scale-110">
-                            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
+                                 class="w-full h-full object-cover transition-transform duration-400 group-hover:scale-110"
+                                 style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-all duration-300 flex items-center justify-center">
                                 <i class="fas fa-expand-alt text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
                             </div>
                         </div>
@@ -119,21 +124,22 @@
                 @endif
 
                 {{-- CTA --}}
-                <div class="mt-12 p-7 rounded-2xl" style="background-color: #F8F5EF; border: 1px solid #E2DDD6;">
-                    <h3 class="font-semibold text-base mb-2" style="color: #3E372C;">Tertarik dengan Proyek Serupa?</h3>
-                    <p class="text-sm text-gray-500 mb-4">Konsultasikan kebutuhan desain Anda dan dapatkan pre-layout concept gratis.</p>
+                <div class="mt-12 p-7 rounded-2xl border transition-colors duration-300"
+                     style="background-color: var(--card-bg); border-color: var(--card-border); box-shadow: var(--card-shadow);">
+                    <h3 class="font-semibold text-base mb-2" style="color: var(--text-heading);" data-i18n="ai_port.cta_title">Tertarik dengan Proyek Serupa?</h3>
+                    <p class="text-sm mb-4" style="color: var(--muted);" data-i18n="port_show.cta_desc">Konsultasikan kebutuhan desain Anda dan dapatkan pre-layout concept gratis.</p>
                     <div class="flex flex-wrap gap-3">
                         <a href="{{ route('consultation.create') }}?category={{ $portfolio->category?->slug }}"
-                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded text-sm font-semibold text-white transition-all duration-200 hover:opacity-90"
-                           style="background-color: #B85C4A;">
+                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white transition-all duration-200 hover:opacity-90"
+                           style="background-color: var(--accent);">
                             <i class="fas fa-comment-dots"></i>
-                            Konsultasi Proyek Serupa
+                            <span data-i18n="port_show.cta_btn">Konsultasi Proyek Serupa</span>
                         </a>
                         <a href="{{ route('portfolio.index') }}"
-                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded text-sm font-semibold transition-all duration-200 hover:opacity-80"
-                           style="background-color: #3E372C; color: white;">
+                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 hover:opacity-85"
+                           style="background-color: var(--brown-deep); color: #ffffff;">
                             <i class="fas fa-arrow-left text-xs"></i>
-                            Kembali ke Portfolio
+                            <span data-i18n="port_show.back">Kembali ke Portfolio</span>
                         </a>
                     </div>
                 </div>
@@ -141,32 +147,33 @@
 
             {{-- Right: Project Details Panel --}}
             <div>
-                <div class="sticky top-24 rounded-2xl overflow-hidden" style="border: 1px solid #E2DDD6;">
+                <div class="sticky top-24 rounded-2xl overflow-hidden border transition-colors duration-300"
+                     style="background-color: var(--card-bg); border-color: var(--card-border); box-shadow: var(--card-shadow);">
                     {{-- Header --}}
-                    <div class="p-5" style="background-color: #3E372C;">
-                        <h3 class="font-semibold text-white text-sm tracking-wider uppercase">Detail Proyek</h3>
+                    <div class="p-5" style="background-color: var(--brown-deep);">
+                        <h3 class="font-semibold text-white text-sm tracking-wider uppercase" data-i18n="port_show.detail_title">Detail Proyek</h3>
                     </div>
 
                     {{-- Details --}}
-                    <div class="divide-y" style="divide-color: #F0EDEA; background: white;">
+                    <div style="background-color: var(--card-bg);">
                         @foreach([
-                            ['fas fa-tag',          'Kategori',     $portfolio->category?->name],
-                            ['fas fa-tools',        'Jenis Proyek', $portfolio->project_type],
-                            ['fas fa-door-open',    'Jenis Ruangan',$portfolio->room_type],
-                            ['fas fa-paint-brush',  'Design Style', $portfolio->design_style],
-                            ['fas fa-map-marker',   'Lokasi',       $portfolio->location],
-                            ['fas fa-user',         'Klien',        $portfolio->public_client_name],
-                            ['fas fa-calendar',     'Tahun',        $portfolio->year],
-                        ] as [$icon, $label, $value])
+                            ['fas fa-tag',          'Kategori',      $portfolio->category?->name,   'port_show.lbl_cat'],
+                            ['fas fa-tools',        'Jenis Proyek',  $portfolio->project_type,     'port_show.lbl_type'],
+                            ['fas fa-door-open',    'Jenis Ruangan', $portfolio->room_type,        'port_show.lbl_room'],
+                            ['fas fa-paint-brush',  'Design Style',  $portfolio->design_style,     'port_show.lbl_style'],
+                            ['fas fa-map-marker',   'Lokasi',        $portfolio->location,         'port_show.lbl_loc'],
+                            ['fas fa-user',         'Klien',         $portfolio->public_client_name,'port_show.lbl_client'],
+                            ['fas fa-calendar',     'Tahun',         $portfolio->year,             'port_show.lbl_year'],
+                        ] as [$icon, $label, $value, $lKey])
                         @if($value)
-                        <div class="flex items-start gap-3 px-5 py-3.5">
-                            <div class="w-7 h-7 rounded flex items-center justify-center flex-shrink-0 mt-0.5"
-                                 style="background-color: #FEF6F4;">
-                                <i class="{{ $icon }} text-xs" style="color: #B85C4A;"></i>
+                        <div class="flex items-start gap-3 px-5 py-3.5 border-b last:border-b-0" style="border-color: var(--line);">
+                            <div class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
+                                 style="background-color: rgba(181, 91, 72, 0.12);">
+                                <i class="{{ $icon }} text-xs" style="color: var(--accent);"></i>
                             </div>
                             <div class="flex-1 min-w-0">
-                                <div class="text-[0.65rem] font-medium uppercase tracking-wider mb-0.5" style="color: #8A6F55;">{{ $label }}</div>
-                                <div class="text-sm font-medium" style="color: #3E372C;">{{ $value }}</div>
+                                <div class="text-[0.65rem] font-medium uppercase tracking-wider mb-0.5" style="color: var(--muted);" data-i18n="{{ $lKey }}">{{ $label }}</div>
+                                <div class="text-sm font-medium" style="color: var(--text-heading);">{{ $value }}</div>
                             </div>
                         </div>
                         @endif
@@ -174,13 +181,19 @@
                     </div>
 
                     {{-- WhatsApp CTA --}}
-                    <div class="p-4" style="background-color: #F8F5EF; border-top: 1px solid #E2DDD6;">
-                        <a href="https://wa.me/6282213641995?text=Halo%2C%20saya%20tertarik%20dengan%20proyek%20{{ urlencode($portfolio->title) }}%20di%20Pratama%20Design%20Studio."
+                    @php
+                        $showWaDigits = preg_replace('/[^0-9]/', '', $companyProfile?->whatsapp ?? '') ?: '6282213641995';
+                        if (str_starts_with($showWaDigits, '0')) {
+                            $showWaDigits = '62' . substr($showWaDigits, 1);
+                        }
+                    @endphp
+                    <div class="p-4 border-t" style="background-color: var(--paper); border-color: var(--line);">
+                        <a href="https://wa.me/{{ $showWaDigits }}?text=Halo%2C%20saya%20tertarik%20dengan%20proyek%20{{ urlencode($portfolio->title) }}%20di%20{{ urlencode($companyProfile->brand_name ?? 'Pratama Design Studio') }}."
                            target="_blank"
                            class="flex items-center justify-center gap-2 w-full py-3 rounded-lg text-sm font-semibold text-white transition-opacity hover:opacity-90"
                            style="background-color: #25D366;">
                             <i class="fab fa-whatsapp text-lg"></i>
-                            Chat WhatsApp
+                            <span>Chat WhatsApp</span>
                         </a>
                     </div>
                 </div>
@@ -194,10 +207,10 @@
 {{-- RELATED PORTFOLIOS                                            --}}
 {{-- ============================================================ --}}
 @if($related->count())
-<section class="py-16" style="background-color: #F8F5EF; border-top: 1px solid #E2DDD6;">
+<section class="py-16 border-t transition-colors duration-300" style="background-color: var(--paper); border-color: var(--line);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="font-display text-2xl font-semibold mb-8"
-            style="font-family: 'Cormorant Garamond', serif; color: #3E372C;">
+            style="font-family: 'Cormorant Garamond', serif; color: var(--text-heading);" data-i18n="portfolio.related_eyebrow">
             Proyek Serupa
         </h2>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -213,7 +226,7 @@
   {{-- Lightbox Dialog Modal --}}
   <div id="lightboxModal" class="lightbox-dialog" onclick="closeLightbox()">
     <div class="lightbox-dialog-inner" onclick="event.stopPropagation()">
-      <button class="lightbox-close-btn" type="button" aria-label="Tutup foto" onclick="closeLightbox()">&times;</button>
+      <button class="lightbox-close-btn" type="button" aria-label="Tutup foto" data-i18n-aria-label="port_show.close_photo" onclick="closeLightbox()">&times;</button>
       <img id="lightboxImg" src="" alt="" class="lightbox-main-img" />
       <p id="lightboxCaption" class="lightbox-caption-text"></p>
     </div>

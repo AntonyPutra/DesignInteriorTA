@@ -29,7 +29,7 @@
             <div class="project-meta-left">
                 <h3 class="project-card-title">{{ $portfolio->title }}</h3>
                 @if($portfolio->project_type || $portfolio->room_type)
-                    <span class="project-meta-type">{{ $portfolio->project_type ?? $portfolio->room_type }}</span>
+                    <span class="project-meta-type" data-auto-i18n>{{ $portfolio->project_type ?? $portfolio->room_type }}</span>
                 @endif
             </div>
             @if($portfolio->location)

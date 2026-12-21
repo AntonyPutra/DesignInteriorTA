@@ -230,6 +230,9 @@
                 }
                 btns[b].setAttribute('aria-checked', lang === 'en' ? 'true' : 'false');
             }
+            if (window.autoTranslateDynamic) {
+                window.autoTranslateDynamic(lang);
+            }
         }
 
         function doToggle() {

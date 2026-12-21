@@ -34,12 +34,12 @@
 
         {{-- Name --}}
         <h3 class="font-semibold text-lg mb-2.5 leading-snug transition-colors duration-200 group-hover:text-[var(--accent)]"
-            style="font-family: var(--serif); font-size: 1.25rem; color: var(--text-heading);">
+            style="font-family: var(--serif); font-size: 1.25rem; color: var(--text-heading);" data-auto-i18n>
             {{ $service->name }}
         </h3>
 
         {{-- Description --}}
-        <p class="text-sm leading-relaxed mb-6 flex-1" style="color: var(--text-lead);">
+        <p class="text-sm leading-relaxed mb-6 flex-1" style="color: var(--text-lead);" data-auto-i18n>
             {{ Str::limit($service->description, 130) }}
         </p>
 

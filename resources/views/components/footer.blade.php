@@ -176,7 +176,10 @@
           <span class="brand-sub-title">{{ $ftCompany }}</span>
         </div>
       </div>
-      <p class="brand-desc">
+      @php
+        $isDefaultFtDesc = str_starts_with(trim($ftDesc), 'Pratama Design Studio') || str_starts_with(trim($ftDesc), 'Perusahaan desain interior');
+      @endphp
+      <p class="brand-desc" @if($isDefaultFtDesc) data-i18n="footer.desc" @endif>
         {{ $ftDesc }}
       </p>
       <div class="social-icon-row" aria-label="Media Sosial & Portofolio {{ $ftBrand }}">
@@ -220,15 +223,14 @@
       <h3 class="footer-col-title" data-i18n="footer.menu_title">Menu Utama</h3>
       <div class="footer-title-bar"></div>
       <ul class="footer-menu-list">
-        <li><a href="{{ route('home') }}"><span class="menu-chevron">&gt;</span> Home</a></li>
-        <li><a href="{{ route('about') }}"><span class="menu-chevron">&gt;</span> About Us</a></li>
-        <li><a href="{{ route('services.index') }}"><span class="menu-chevron">&gt;</span> Services</a></li>
-        <li><a href="{{ route('portfolio.index') }}"><span class="menu-chevron">&gt;</span> Portfolio</a></li>
-        <li><a href="{{ route('estimator.index') }}"><span class="menu-chevron">&gt;</span> Cost Estimator</a></li>
-        <li><a href="{{ route('ai-portfolio.index') }}"><span class="menu-chevron">&gt;</span> Cari AI Portofolio</a>
-        </li>
-        <li><a href="{{ route('ai-estimator.index') }}"><span class="menu-chevron">&gt;</span> AI Estimator</a></li>
-        <li><a href="{{ route('contact') }}"><span class="menu-chevron">&gt;</span> Konsultasi Form</a></li>
+        <li><a href="{{ route('home') }}"><span class="menu-chevron">&gt;</span> <span data-i18n="footer.nav_home">Beranda</span></a></li>
+        <li><a href="{{ route('about') }}"><span class="menu-chevron">&gt;</span> <span data-i18n="footer.nav_about">Tentang Kami</span></a></li>
+        <li><a href="{{ route('services.index') }}"><span class="menu-chevron">&gt;</span> <span data-i18n="footer.nav_services">Layanan</span></a></li>
+        <li><a href="{{ route('portfolio.index') }}"><span class="menu-chevron">&gt;</span> <span data-i18n="footer.nav_portfolio">Portofolio</span></a></li>
+        <li><a href="{{ route('estimator.index') }}"><span class="menu-chevron">&gt;</span> <span data-i18n="nav.cost_estimator">Cost Estimator</span></a></li>
+        <li><a href="{{ route('ai-portfolio.index') }}"><span class="menu-chevron">&gt;</span> <span data-i18n="nav.ai_portfolio">Cari AI Portofolio</span></a></li>
+        <li><a href="{{ route('ai-estimator.index') }}"><span class="menu-chevron">&gt;</span> <span data-i18n="nav.ai_estimator">AI Smart Estimator</span></a></li>
+        <li><a href="{{ route('contact') }}"><span class="menu-chevron">&gt;</span> <span data-i18n="footer.nav_consult">Form Konsultasi</span></a></li>
       </ul>
     </div>
 
@@ -261,7 +263,7 @@
             </svg>
           </span>
           <div class="info-content">
-            <span>WhatsApp / Telepon: {{ $ftWhatsapp }}</span>
+            <span><span data-i18n="footer.wa_label">WhatsApp / Telepon:</span> {{ $ftWhatsapp }}</span>
           </div>
         </a>
 
@@ -287,7 +289,7 @@
             </svg>
           </span>
           <div class="info-content">
-            <span>Jam Kerja: Senin – Sabtu 08:30 – 17:30</span>
+            <span data-i18n="footer.hours">Jam Kerja: Senin – Sabtu 08:30 – 17:30</span>
           </div>
         </div>
       </div>

@@ -20,6 +20,10 @@
                 <i class="fas fa-magic text-amber-300"></i>
                 <span data-i18n="est.tab_ai">AI Smart Estimator</span>
             </a>
+            <a href="{{ route('ai-room-planner.index') }}" class="est-mode-tab">
+                <i class="fas fa-drafting-compass"></i>
+                <span data-i18n="planner.tab_planner">AI Room Planner</span>
+            </a>
         </div>
     </x-subpage-hero>
 
@@ -268,17 +272,17 @@
                 <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 text-white"
                     style="background-color: var(--accent); padding: 22px 30px;">
                     <div>
-                        <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80 block mb-0.5">Draf Rencana Anggaran Biaya</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80 block mb-0.5" data-i18n="ai_est.draft_badge">Draf Rencana Anggaran Biaya</span>
                         <h2 class="font-display font-semibold text-2xl text-white flex items-center gap-2">
                             <i class="fas fa-file-invoice-dollar text-lg"></i>
-                            <span>Estimasi RAB Interior</span>
+                            <span data-i18n="ai_est.draft_title">Estimasi RAB Interior</span>
                         </h2>
                     </div>
                     <div class="flex items-center gap-2 print:hidden">
                         <button type="button" onclick="window.print()"
                             class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition-all flex items-center gap-1.5 shadow-sm">
                             <i class="fas fa-print"></i>
-                            <span>Cetak PDF</span>
+                            <span data-i18n="ai_est.btn_print">Cetak PDF</span>
                         </button>
                     </div>
                 </div>
@@ -298,11 +302,11 @@
                                 style="background-color: var(--paper); color: var(--text-heading);">
                                 <tr>
                                     <th class="px-5 py-3.5 border-b" style="border-color: var(--line);">No</th>
-                                    <th class="px-5 py-3.5 border-b" style="border-color: var(--line);">Rincian Pekerjaan / Material</th>
-                                    <th class="px-5 py-3.5 border-b text-center" style="border-color: var(--line);">Vol</th>
-                                    <th class="px-5 py-3.5 border-b text-center" style="border-color: var(--line);">Sat</th>
-                                    <th class="px-5 py-3.5 border-b text-right" style="border-color: var(--line);">Tarif Satuan</th>
-                                    <th class="px-5 py-3.5 border-b text-right" style="border-color: var(--line);">Subtotal</th>
+                                    <th class="px-5 py-3.5 border-b" style="border-color: var(--line);" data-i18n="ai_est.col_item">Rincian Pekerjaan / Material</th>
+                                    <th class="px-5 py-3.5 border-b text-center" style="border-color: var(--line);" data-i18n="ai_est.col_vol">Vol</th>
+                                    <th class="px-5 py-3.5 border-b text-center" style="border-color: var(--line);" data-i18n="ai_est.col_unit">Sat</th>
+                                    <th class="px-5 py-3.5 border-b text-right" style="border-color: var(--line);" data-i18n="ai_est.col_rate">Tarif Satuan</th>
+                                    <th class="px-5 py-3.5 border-b text-right" style="border-color: var(--line);" data-i18n="ai_est.col_subtotal">Subtotal</th>
                                 </tr>
                             </thead>
                             <tbody id="rab-table-body" class="divide-y text-xs" style="divide-color: var(--line);">
@@ -311,7 +315,7 @@
                             <tfoot>
                                 <tr class="font-bold border-t" style="background-color: var(--paper); border-color: var(--line);">
                                     <td colspan="5" class="px-5 py-4 text-right uppercase tracking-wider text-xs"
-                                        style="color: var(--text-heading);">Grand Total Estimasi RAB:</td>
+                                        style="color: var(--text-heading);" data-i18n="ai_est.grand_total">Grand Total Estimasi RAB:</td>
                                     <td class="px-5 py-4 text-right font-display text-2xl sm:text-3xl font-bold"
                                         style="color: var(--accent);" id="rab-grand-total">Rp 0</td>
                                 </tr>
@@ -329,7 +333,7 @@
                             </div>
                             <div>
                                 <h4 class="text-xs font-bold uppercase tracking-wider mb-1"
-                                    style="color: var(--text-heading);">Catatan &amp; Saran Arsitek AI:</h4>
+                                    style="color: var(--text-heading);" data-i18n="ai_est.notes_title">Catatan &amp; Saran Arsitek AI:</h4>
                                 <p class="text-xs leading-relaxed" style="color: var(--text-lead);" id="rab-catatan">-</p>
                             </div>
                         </div>
@@ -341,7 +345,7 @@
                         <div class="flex items-start gap-3">
                             <i class="fas fa-exclamation-triangle text-xs mt-0.5 shrink-0" style="color: var(--accent);"></i>
                             <div>
-                                <div class="text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--accent);">
+                                <div class="text-[11px] font-bold uppercase tracking-wider mb-1" style="color: var(--accent);" data-i18n="est.disclaimer_title">
                                     Catatan Penting (Disclaimer):
                                 </div>
                                 <p class="text-[11px] leading-relaxed" style="color: var(--text-lead);">
@@ -353,18 +357,25 @@
 
                     {{-- Next Step Actions --}}
                     <div class="print:hidden flex flex-wrap justify-center items-center gap-3">
+                        <button type="button" onclick="copyAiEstimate()"
+                            class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl text-xs font-semibold uppercase tracking-wider transition-all hover:scale-105 border cursor-pointer"
+                            style="border-color: var(--accent); color: var(--accent); background-color: transparent;">
+                            <i class="fas fa-copy text-sm"></i>
+                            <span id="btn-ai-copy-text" data-i18n="ai_est.btn_copy">Salin Ringkasan RAB</span>
+                        </button>
+
                         <a id="btn-wa-consult" href="https://wa.me/{{ $adminWa }}" target="_blank" rel="noopener noreferrer"
                             class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-xs font-semibold uppercase tracking-wider text-white transition-all hover:scale-105 shadow-md"
                             style="background-color: #25D366;">
                             <i class="fab fa-whatsapp text-base"></i>
-                            <span>Konsultasikan RAB Ini ke WhatsApp</span>
+                            <span data-i18n="ai_est.btn_wa">Konsultasikan RAB Ini ke WhatsApp</span>
                         </a>
 
                         <a href="{{ route('consultation.create') }}"
                             class="consult-button trigger-contact-modal inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-xs font-semibold uppercase tracking-wider text-white transition-all hover:scale-105 shadow-md"
                             style="background-color: var(--accent);">
                             <i class="fas fa-calendar-check text-xs"></i>
-                            <span>Form Survei &amp; Pre-Layout Gratis</span>
+                            <span data-i18n="ai_est.btn_survey">Form Survei &amp; Pre-Layout Gratis</span>
                         </a>
                     </div>
                 </div>
@@ -613,12 +624,29 @@
                     document.getElementById('rab-grand-total').textContent = grandTotalFormatted;
                     document.getElementById('rab-catatan').textContent = data.data.catatan || 'Tidak ada catatan tambahan.';
 
+                    // Simpan ringkasan untuk Copy & WhatsApp
+                    const roomLabel = room || 'Interior';
+                    const styleLabel = style || '-';
+                    const budgetLabel = budget || '-';
+                    const areaLabel = area ? `${area} m²` : '-';
+                    window._lastAiSummary = [
+                        'Halo Pratama Design Studio, saya telah melakukan simulasi AI Smart Cost Estimator di website dengan rincian berikut:',
+                        '',
+                        `• Layanan / Ruangan: ${roomLabel}`,
+                        `• Dimensi / Luas: ${areaLabel}`,
+                        `• Gaya Desain: ${styleLabel}`,
+                        `• Grade Material: ${budgetLabel}`,
+                        `• Estimasi Awal (Grand Total): ${grandTotalFormatted}`,
+                        '',
+                        `Tautan kalkulator: ${window.location.href}`,
+                        '',
+                        'Mohon informasi untuk jadwal diskusi atau survei lokasi lebih lanjut. Terima kasih.',
+                    ].join('\n');
+
                     // Update prefilled WhatsApp consultation link
                     const waBtn = document.getElementById('btn-wa-consult');
                     if (waBtn) {
-                        const roomLabel = room || 'Interior';
-                        const waMsg = `Halo Pratama Design Studio, saya baru saja menyimulasikan estimasi AI untuk ${roomLabel} dengan draf total ${grandTotalFormatted}. Saya ingin mendiskusikan survei lokasi dan konsultasi konsep lebih lanjut.`;
-                        waBtn.href = `https://wa.me/{{ $adminWa }}?text=${encodeURIComponent(waMsg)}`;
+                        waBtn.href = `https://wa.me/{{ $adminWa }}?text=${encodeURIComponent(window._lastAiSummary)}`;
                     }
 
                     // Show Result
@@ -637,5 +665,21 @@
                 loading.classList.add('hidden');
             }
         });
+
+        function copyAiEstimate() {
+            if (!window._lastAiSummary) {
+                alert('Silakan generate estimasi RAB terlebih dahulu.');
+                return;
+            }
+            navigator.clipboard.writeText(window._lastAiSummary).then(() => {
+                const el = document.getElementById('btn-ai-copy-text');
+                if (!el) return;
+                const orig = el.textContent;
+                el.textContent = '✓ Ringkasan RAB Disalin!';
+                setTimeout(() => { el.textContent = orig; }, 3000);
+            }).catch(() => {
+                prompt('Salin ringkasan RAB berikut:', window._lastAiSummary);
+            });
+        }
     </script>
 @endsection

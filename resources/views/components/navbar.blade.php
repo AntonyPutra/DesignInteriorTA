@@ -34,7 +34,7 @@
     <div class="nav-dropdown-wrapper relative group" x-data="{ open: false }" @mouseenter="open = true"
       @mouseleave="open = false">
       <button type="button" @click="open = !open"
-        class="nav-dropdown-trigger flex items-center gap-1.5 transition-colors cursor-pointer {{ request()->routeIs('estimator.*') || request()->routeIs('ai-estimator.*') ? 'active font-semibold' : '' }}"
+        class="nav-dropdown-trigger flex items-center gap-1.5 transition-colors cursor-pointer {{ request()->routeIs('estimator.*') || request()->routeIs('ai-estimator.*') || request()->routeIs('ai-room-planner.*') ? 'active font-semibold' : '' }}"
         :class="{ 'active': open }" aria-haspopup="true" :aria-expanded="open">
         <span data-i18n="nav.estimator">Estimator</span>
         <svg class="w-3.5 h-3.5 transition-transform duration-200 opacity-70 group-hover:opacity-100"
@@ -72,6 +72,18 @@
           <div>
             <div class="font-semibold text-xs leading-tight" data-i18n="nav.ai_estimator">AI Smart Estimator</div>
             <div class="text-[10px] opacity-70 mt-0.5" data-i18n="nav.ai_estimator_sub">RAB Otomatis via AI</div>
+          </div>
+        </a>
+        <a href="{{ route('ai-room-planner.index') }}"
+          class="flex items-center gap-3 px-4 py-2.5 text-xs transition-colors hover:bg-black/5 dark:hover:bg-white/5 {{ request()->routeIs('ai-room-planner.*') ? 'font-semibold' : '' }}"
+          style="{{ request()->routeIs('ai-room-planner.*') ? 'color: var(--accent);' : 'color: var(--ink);' }}">
+          <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
+            style="background-color: rgba(181,91,72,0.12); color: var(--accent);">
+            <i class="fas fa-drafting-compass text-xs"></i>
+          </div>
+          <div>
+            <div class="font-semibold text-xs leading-tight" data-i18n="nav.room_planner">AI Room Planner</div>
+            <div class="text-[10px] opacity-70 mt-0.5" data-i18n="nav.room_planner_sub">Tata Ruang &amp; Konsep</div>
           </div>
         </a>
       </div>
@@ -182,6 +194,10 @@
       <a class="{{ request()->routeIs('ai-estimator.*') ? 'active' : '' }} pl-6 flex items-center gap-2"
         href="{{ route('ai-estimator.index') }}">
         <i class="fas fa-magic text-xs opacity-75"></i> <span data-i18n="nav.ai_estimator">AI Smart Estimator</span>
+      </a>
+      <a class="{{ request()->routeIs('ai-room-planner.*') ? 'active' : '' }} pl-6 flex items-center gap-2"
+        href="{{ route('ai-room-planner.index') }}">
+        <i class="fas fa-drafting-compass text-xs opacity-75"></i> <span data-i18n="nav.room_planner">AI Room Planner</span>
       </a>
     </div>
     <a class="{{ request()->routeIs('contact') ? 'active' : '' }}"

@@ -8,7 +8,8 @@
     {{-- Welcome Hero Card --}}
     <div class="admin-hero-card relative p-6 sm:p-8 overflow-hidden">
         {{-- Subtle decorative watermark --}}
-        <div class="absolute -right-6 -bottom-10 opacity-5 pointer-events-none select-none font-display text-[160px] font-bold text-white leading-none">
+        <div class="pointer-events-none select-none font-display font-bold text-white"
+             style="position: absolute; right: 28px; bottom: -28px; font-size: 160px; line-height: 1; opacity: 0.05;">
             P
         </div>
 

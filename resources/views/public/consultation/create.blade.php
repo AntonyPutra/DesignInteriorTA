@@ -7,15 +7,23 @@
 
 <x-subpage-hero
     title="Form Konsultasi"
+    title-key="cons.page_title"
     eyebrow="Hubungi Kami"
+    eyebrow-key="cons.page_eyebrow"
     description="Ceritakan kebutuhan desain interior Anda. Tim desainer kami siap memberikan saran terbaik dan menyusun estimasi rencana ruang impian Anda."
+    desc-key="cons.page_desc"
     :breadcrumbs="['Konsultasi' => '']"
     image-keyword="apartment"
 >
     <div class="flex flex-wrap gap-2.5">
-        @foreach(['✓ Gratis Pre-Layout Concept', '✓ Tanpa Biaya Konsultasi', '✓ Respon Cepat 1×24 Jam'] as $item)
+        @foreach([
+            ['✓ Gratis Pre-Layout Concept', 'cons.badge_1'],
+            ['✓ Tanpa Biaya Konsultasi', 'cons.badge_2'],
+            ['✓ Respon Cepat 1×24 Jam', 'cons.badge_3'],
+        ] as [$item, $bKey])
         <span class="text-xs font-medium px-3 py-1.5 rounded-full"
-              style="background-color: rgba(181,91,72,0.22); color: #f7a696; border: 1px solid rgba(181,91,72,0.35);">
+              style="background-color: rgba(181,91,72,0.22); color: #f7a696; border: 1px solid rgba(181,91,72,0.35);"
+              data-i18n="{{ $bKey }}">
             {{ $item }}
         </span>
         @endforeach
@@ -72,8 +80,8 @@
 
             {{-- Form Header --}}
             <div class="px-8 py-5" style="background-color: var(--brown-deep);">
-                <h2 class="text-white font-semibold text-base">Data Konsultasi</h2>
-                <p class="text-xs mt-0.5" style="color: rgba(255,255,255,0.6);">
+                <h2 class="text-white font-semibold text-base" data-i18n="cons.form_header">Data Konsultasi</h2>
+                <p class="text-xs mt-0.5" style="color: rgba(255,255,255,0.6);" data-i18n="cons.form_sub">
                     Lengkapi formulir di bawah ini dengan informasi proyek Anda
                 </p>
             </div>
@@ -85,18 +93,19 @@
                 <div class="mb-8">
                     <h3 class="font-semibold mb-4 flex items-center gap-2" style="font-family: var(--serif); font-size: 1.15rem; color: var(--text-heading);">
                         <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs text-white" style="background-color: var(--accent); font-size: 0.6rem;">1</span>
-                        Data Diri
+                        <span data-i18n="cons.sec1">Data Diri</span>
                     </h3>
                     <div class="grid sm:grid-cols-2 gap-5">
 
                         {{-- Nama --}}
                         <div>
                             <label class="form-label" for="name">
-                                Nama Lengkap <span style="color: var(--accent);">*</span>
+                                <span data-i18n="cons.name">Nama Lengkap</span> <span style="color: var(--accent);">*</span>
                             </label>
                             <input type="text" id="name" name="name"
                                    value="{{ old('name') }}"
                                    required
+                                   data-i18n-placeholder="cons.name_ph"
                                    placeholder="Masukkan nama lengkap Anda"
                                    class="form-input @error('name') border-red-400 @enderror">
                             @error('name')
@@ -109,7 +118,7 @@
                         {{-- WhatsApp --}}
                         <div>
                             <label class="form-label" for="whatsapp">
-                                Nomor WhatsApp <span style="color: var(--accent);">*</span>
+                                <span data-i18n="cons.wa">Nomor WhatsApp</span> <span style="color: var(--accent);">*</span>
                             </label>
                             <div class="relative">
                                 <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium" style="color: var(--muted);">
@@ -131,7 +140,7 @@
                         {{-- Email --}}
                         <div class="sm:col-span-2">
                             <label class="form-label" for="email">
-                                Email <span class="text-xs font-normal" style="color: var(--muted);">(opsional)</span>
+                                Email <span class="text-xs font-normal" style="color: var(--muted);" data-i18n="cons.opt">(opsional)</span>
                             </label>
                             <input type="email" id="email" name="email"
                                    value="{{ old('email') }}"
@@ -150,18 +159,19 @@
                 <div class="mb-8">
                     <h3 class="font-semibold mb-4 flex items-center gap-2" style="font-family: var(--serif); font-size: 1.15rem; color: var(--text-heading);">
                         <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs text-white" style="background-color: var(--accent); font-size: 0.6rem;">2</span>
-                        Detail Proyek
+                        <span data-i18n="cons.sec2">Detail Proyek</span>
                     </h3>
                     <div class="grid sm:grid-cols-2 gap-5">
 
                         {{-- Lokasi Proyek --}}
                         <div class="sm:col-span-2">
                             <label class="form-label" for="project_location">
-                                Lokasi Proyek <span style="color: var(--accent);">*</span>
+                                <span data-i18n="cons.location">Lokasi Proyek</span> <span style="color: var(--accent);">*</span>
                             </label>
                             <input type="text" id="project_location" name="project_location"
                                    value="{{ old('project_location') }}"
                                    required
+                                   data-i18n-placeholder="cons.location_ph"
                                    placeholder="Contoh: Cengkareng, Jakarta Barat"
                                    class="form-input @error('project_location') border-red-400 @enderror">
                             @error('project_location')
@@ -174,7 +184,7 @@
                         {{-- Jenis Proyek --}}
                         <div>
                             <label class="form-label" for="project_type">
-                                Jenis Proyek <span style="color: var(--accent);">*</span>
+                                <span data-i18n="cons.proj_type">Jenis Proyek</span> <span style="color: var(--accent);">*</span>
                             </label>
                             <select id="project_type" name="project_type"
                                     required
@@ -196,7 +206,7 @@
                         {{-- Jenis Ruangan --}}
                         <div>
                             <label class="form-label" for="room_type">
-                                Jenis Ruangan <span style="color: var(--accent);">*</span>
+                                <span data-i18n="cons.room_type">Jenis Ruangan</span> <span style="color: var(--accent);">*</span>
                             </label>
                             <select id="room_type" name="room_type"
                                     required
@@ -282,16 +292,17 @@
                 <div class="mb-8">
                     <h3 class="font-semibold mb-4 flex items-center gap-2" style="font-family: var(--serif); font-size: 1.15rem; color: var(--text-heading);">
                         <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs text-white" style="background-color: var(--accent); font-size: 0.6rem;">3</span>
-                        Pesan &amp; Referensi
+                        <span data-i18n="cons.sec3">Pesan &amp; Referensi</span>
                     </h3>
                     <div class="space-y-5">
 
                         {{-- Pesan --}}
                         <div>
                             <label class="form-label" for="message">
-                                Kebutuhan / Pesan Tambahan <span class="text-xs font-normal" style="color: var(--muted);">(opsional)</span>
+                                <span data-i18n="cons.message">Kebutuhan / Pesan Tambahan</span> <span class="text-xs font-normal" style="color: var(--muted);" data-i18n="cons.opt">(opsional)</span>
                             </label>
                             <textarea id="message" name="message" rows="4"
+                                      data-i18n-placeholder="cons.message_ph"
                                       placeholder="Ceritakan lebih detail kebutuhan desain interior Anda, konsep yang diinginkan, atau pertanyaan lainnya..."
                                       class="form-input resize-none">{{ old('message') }}</textarea>
                         </div>
@@ -299,7 +310,7 @@
                         {{-- Upload Referensi --}}
                         <div>
                             <label class="form-label" for="reference_file">
-                                Upload Referensi <span class="text-xs font-normal" style="color: var(--muted);">(opsional — JPG, PNG, PDF · Maks. 5MB)</span>
+                                <span data-i18n="cons.upload">Upload Referensi</span> <span class="text-xs font-normal" style="color: var(--muted);" data-i18n="cons.upload_hint">(opsional — JPG, PNG, PDF · Maks. 5MB)</span>
                             </label>
                             <div class="relative">
                                 <input type="file" id="reference_file" name="reference_file"
@@ -310,10 +321,10 @@
                                      class="border-2 border-dashed rounded-xl p-6 text-center transition-colors duration-200"
                                      style="border-color: var(--line); background-color: var(--paper);">
                                     <i class="fas fa-cloud-upload-alt text-2xl mb-2" style="color: var(--muted);"></i>
-                                    <p class="text-sm font-medium" style="color: var(--text-lead);">
-                                        Drag &amp; drop atau <span style="color: var(--accent);">klik untuk pilih file</span>
+                                    <p class="text-sm font-medium" style="color: var(--text-lead);" data-i18n="cons.drop_text">
+                                        Drag &amp; drop atau klik untuk pilih file
                                     </p>
-                                    <p id="file-name" class="text-xs mt-1" style="color: var(--muted);">Belum ada file dipilih</p>
+                                    <p id="file-name" class="text-xs mt-1" style="color: var(--muted);" data-i18n="cons.no_file">Belum ada file dipilih</p>
                                 </div>
                             </div>
                             @error('reference_file')
@@ -331,11 +342,11 @@
                             class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-4 rounded-xl text-sm font-semibold text-white transition-all duration-200 hover:opacity-90 hover:-translate-y-px shadow-md"
                             style="background-color: var(--accent);">
                         <i class="fas fa-paper-plane"></i>
-                        Kirim Form Konsultasi
+                        <span data-i18n="cons.btn_submit">Kirim Form Konsultasi</span>
                     </button>
                     <p class="text-xs mt-3" style="color: var(--muted);">
                         <i class="fas fa-shield-alt mr-1" style="color: var(--accent);"></i>
-                        Data Anda terlindungi dan tidak akan disebarkan kepada pihak ketiga.
+                        <span data-i18n="cons.privacy">Data Anda terlindungi dan tidak akan disebarkan kepada pihak ketiga.</span>
                     </p>
                 </div>
             </form>

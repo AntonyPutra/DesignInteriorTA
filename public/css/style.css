@@ -4939,3 +4939,178 @@ body.dark-theme .est-dropdown-menu {
   transform: translateY(-2px);
   box-shadow: 0 8px 22px rgba(181, 91, 72, 0.52);
 }
+
+/* ══════════════════════════════════════════════════════════════
+   PRAMA AI CHATBOT WIDGET — SCROLL REVEAL & MODERN LUXURY UI
+   ══════════════════════════════════════════════════════════════ */
+.prama-chatbot-widget {
+  position: fixed;
+  bottom: 86px;
+  right: 28px;
+  z-index: 95;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.prama-chatbot-widget.is-visible,
+.prama-chatbot-widget.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+@media (max-width: 768px) {
+  .prama-chatbot-widget {
+    bottom: 70px;
+    right: 18px;
+  }
+}
+.prama-chat-toggle {
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  border: none;
+  background-color: var(--accent);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(181, 91, 72, 0.42);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.25s ease;
+}
+.prama-chat-toggle:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 12px 28px rgba(181, 91, 72, 0.52);
+}
+@media (max-width: 768px) {
+  .prama-chat-toggle {
+    width: 42px;
+    height: 42px;
+  }
+}
+.prama-chat-box {
+  position: absolute;
+  bottom: 60px;
+  right: 0;
+  width: min(380px, calc(100vw - 32px));
+  height: 510px;
+  max-height: 74vh;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--ink);
+  box-shadow: 0 22px 55px rgba(20, 16, 12, 0.32);
+}
+.prama-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background-color: var(--brown-deep);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.prama-chat-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.prama-chat-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.prama-chat-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+.prama-chat-input-bar {
+  padding: 12px 14px;
+  background-color: var(--card-bg);
+  border-top: 1px solid var(--card-border);
+}
+.prama-chat-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.prama-chat-textarea {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 42px;
+  max-height: 112px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background-color: var(--paper);
+  border: 1px solid var(--card-border);
+  color: var(--text-heading);
+  font-size: 13.5px;
+  line-height: 1.45;
+  resize: none;
+  outline: none;
+  overflow-y: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.prama-chat-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(181, 91, 72, 0.15);
+}
+.prama-chat-send {
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  border: none;
+  background-color: var(--accent);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(181, 91, 72, 0.35);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, opacity 0.2s ease;
+}
+.prama-chat-send:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  transform: scale(1.06);
+}
+.prama-chat-send:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.prama-chat-chip {
+  padding: 6px 11px;
+  border-radius: 9999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-heading);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+.prama-chat-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}

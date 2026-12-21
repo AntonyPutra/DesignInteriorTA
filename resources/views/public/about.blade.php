@@ -82,7 +82,17 @@
       {{-- Stats Showcase Card --}}
       <div class="about-profile-card">
         <div class="about-brand-box">
-          <div class="about-brand-icon">{{ strtoupper(substr($company->brand_name ?? 'P', 0, 1)) }}</div>
+          @php
+            $aboutLogo = (!empty($company?->logo) && \Illuminate\Support\Facades\Storage::disk('public')->exists($company->logo))
+                ? $company->logo_url
+                : asset('assets/images/logo-mark.png') . '?v=3';
+          @endphp
+          <div class="about-brand-icon" style="padding: 10px;">
+            <img src="{{ $aboutLogo }}"
+                 onerror="this.onerror=null; this.src='/assets/images/logo-mark.png?v=3';"
+                 alt="{{ $company->brand_name ?? 'Pratama Design Studio' }}"
+                 style="width: 100%; height: 100%; object-fit: contain; display: block;">
+          </div>
           <h3 class="about-brand-title">{{ $company->brand_name ?? 'Pratama Design Studio' }}</h3>
           <p class="about-brand-sub" data-i18n="about.badge_sub">INTERIOR · EXTERIOR · DESIGN &amp; BUILD</p>
         </div>
@@ -122,7 +132,11 @@
           <h3 class="vision-card-title" data-i18n="about.vis_title">Visi</h3>
           <div class="vision-line"></div>
           @if(filled($company?->vision))
-            <p class="vision-card-desc">{{ $company->vision }}</p>
+            @if(str_starts_with(trim($company->vision), 'Menjadi perusahaan desain interior'))
+              <p class="vision-card-desc" data-i18n="about.vis_desc">{{ $company->vision }}</p>
+            @else
+              <p class="vision-card-desc">{{ $company->vision }}</p>
+            @endif
           @else
             <p class="vision-card-desc" data-i18n="about.vis_desc">
               Menjadi perusahaan desain interior terpercaya yang tidak hanya mengutamakan estetika, tetapi juga fungsionalitas ruang bagi pemiliknya — menghadirkan karya yang bertahan lama, bermakna, dan mencerminkan kepribadian penghuninya.
@@ -138,7 +152,11 @@
           <h3 class="vision-card-title" data-i18n="about.mis_title">Misi</h3>
           <div class="vision-line"></div>
           @if(filled($company?->mission))
-            <p class="vision-card-desc">{!! nl2br(e($company->mission)) !!}</p>
+            @if(str_starts_with(trim($company->mission), 'Memahami kebutuhan klien'))
+              <p class="vision-card-desc" data-i18n="about.mis_desc">{!! nl2br(e($company->mission)) !!}</p>
+            @else
+              <p class="vision-card-desc">{!! nl2br(e($company->mission)) !!}</p>
+            @endif
           @else
             <p class="vision-card-desc" data-i18n="about.mis_desc">
               Memahami kebutuhan klien secara mendalam dan menerjemahkannya menjadi desain yang menarik, praktis, fungsional, dan sesuai dengan anggaran yang tersedia — dengan komunikasi yang transparan sepanjang proses.

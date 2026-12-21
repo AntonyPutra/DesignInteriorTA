@@ -5,6 +5,20 @@
 
 @section('content')
 
+@php
+    $ctWa       = filled($companyProfile?->whatsapp) ? $companyProfile->whatsapp : '+62 822 1364 1995';
+    $ctWaDigits = preg_replace('/[^0-9]/', '', $ctWa) ?: '6282213641995';
+    if (str_starts_with($ctWaDigits, '0')) {
+        $ctWaDigits = '62' . substr($ctWaDigits, 1);
+    }
+    $ctEmail    = filled($companyProfile?->email) ? $companyProfile->email : 'pratamadsb@gmail.com';
+    $ctIgUrl    = filled($companyProfile?->instagram) ? $companyProfile->instagram : 'https://instagram.com/pratamaid.studio';
+    $ctIgHandle = '@' . ltrim(parse_url($ctIgUrl, PHP_URL_PATH) ?: 'pratamaid.studio', '/');
+    $ctAddress  = filled($companyProfile?->address) ? $companyProfile->address : "Puri Orchard Apartment\nOrange Grove Tower 21/09\nJakarta, Indonesia";
+    $ctWebUrl   = filled($companyProfile?->website) ? $companyProfile->website : 'https://pratamadesign.com';
+    $ctWebHost  = preg_replace('#^https?://#', '', rtrim($ctWebUrl, '/'));
+@endphp
+
 <x-subpage-hero
     title="Contact Us"
     title-key="contact.page_title"
@@ -17,127 +31,172 @@
 />
 
 {{-- ============================================================ --}}
-{{-- CONTACT INFO CARDS                                            --}}
+{{-- CONTACT INFO CARDS (MODERN MINIMALIST STUDIO LAYOUT)          --}}
 {{-- ============================================================ --}}
-<section class="py-16 lg:py-20" style="background-color: var(--paper);">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section class="py-16 lg:py-24" style="background-color: var(--paper); font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        {{-- 3 Primary Contact Channels --}}
+        <div class="grid md:grid-cols-3 gap-6 mb-6">
 
             {{-- WhatsApp --}}
-            <a href="https://wa.me/6282213641995?text=Halo%20Pratama%20Design%20Studio%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20desain%20interior."
+            <a href="https://wa.me/{{ $ctWaDigits }}?text=Halo%20{{ urlencode($companyProfile->brand_name ?? 'Pratama Design Studio') }}%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20desain%20interior."
                target="_blank" rel="noopener noreferrer"
-               class="group flex flex-col items-center text-center p-8 rounded-2xl transition-all duration-300 hover:-translate-y-1 fade-up border"
+               class="group flex flex-col justify-between p-7 rounded-2xl transition-all duration-300 hover:-translate-y-1 fade-up border"
                style="background-color: var(--card-bg); border-color: var(--card-border); box-shadow: var(--card-shadow);"
-               onmouseover="this.style.boxShadow='0 12px 32px rgba(37,211,102,0.15)'; this.style.borderColor='#25D366';"
-               onmouseout="this.style.boxShadow='var(--card-shadow)'; this.style.borderColor='var(--card-border)';">
-                <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-4 transition-transform duration-200 group-hover:scale-110"
-                     style="background-color: rgba(37,211,102,0.12); border: 1px solid rgba(37,211,102,0.25);">
-                    <i class="fab fa-whatsapp text-3xl" style="color: #25D366;"></i>
+               onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 14px 34px rgba(37, 34, 28, 0.08)';"
+               onmouseout="this.style.borderColor='var(--card-border)'; this.style.boxShadow='var(--card-shadow)';">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-11 h-11 rounded-xl flex items-center justify-center transition-colors duration-200"
+                             style="background-color: rgba(181, 91, 72, 0.10); border: 1px solid rgba(181, 91, 72, 0.22); color: var(--accent);">
+                            <i class="fab fa-whatsapp text-lg"></i>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                           style="color: var(--muted);"></i>
+                    </div>
+                    <div class="text-[11px] font-semibold tracking-[0.14em] uppercase mb-1.5" style="color: var(--muted);" data-i18n="contact.wa_label">
+                        WhatsApp (Utama)
+                    </div>
+                    <div class="text-lg font-semibold tracking-tight mb-1.5" style="color: var(--text-heading); font-variant-numeric: tabular-nums;">
+                        {{ $ctWa }}
+                    </div>
+                    <p class="text-xs leading-relaxed" style="color: var(--text-lead);" data-i18n="contact.wa_sub">
+                        Respon cepat &middot; Setiap hari
+                    </p>
                 </div>
-                <div class="text-xs font-semibold tracking-wider uppercase mb-1.5" style="color: var(--muted);" data-i18n="contact.wa_label">WhatsApp (Utama)</div>
-                <div class="font-semibold text-lg mb-1" style="font-family: var(--serif); font-size: 1.25rem; color: var(--text-heading);">+62 822 1364 1995</div>
-                <div class="text-xs mb-4" style="color: var(--muted);" data-i18n="contact.wa_sub">Respon cepat &middot; Setiap hari</div>
-                <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full text-white transition-all duration-200 shadow-sm"
-                      style="background-color: #25D366;">
-                    <i class="fab fa-whatsapp"></i>
+                <div class="mt-6 pt-4 border-t flex items-center justify-between text-xs font-semibold" style="border-color: var(--line); color: var(--accent);">
                     <span data-i18n="contact.wa_btn">Chat Sekarang</span>
-                </span>
+                    <i class="fas fa-arrow-right text-[11px] transition-transform duration-200 group-hover:translate-x-1"></i>
+                </div>
             </a>
 
             {{-- Email --}}
-            <a href="mailto:pratamadsb@gmail.com"
-               class="group flex flex-col items-center text-center p-8 rounded-2xl transition-all duration-300 hover:-translate-y-1 fade-up border"
+            <a href="mailto:{{ $ctEmail }}"
+               class="group flex flex-col justify-between p-7 rounded-2xl transition-all duration-300 hover:-translate-y-1 fade-up border"
                style="background-color: var(--card-bg); border-color: var(--card-border); box-shadow: var(--card-shadow);"
-               onmouseover="this.style.boxShadow='0 12px 32px rgba(181,91,72,0.15)'; this.style.borderColor='var(--accent)';"
-               onmouseout="this.style.boxShadow='var(--card-shadow)'; this.style.borderColor='var(--card-border)';">
-                <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-4 transition-transform duration-200 group-hover:scale-110"
-                     style="background-color: rgba(181,91,72,0.12); border: 1px solid rgba(181,91,72,0.25);">
-                    <i class="fas fa-envelope text-3xl" style="color: var(--accent);"></i>
+               onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 14px 34px rgba(37, 34, 28, 0.08)';"
+               onmouseout="this.style.borderColor='var(--card-border)'; this.style.boxShadow='var(--card-shadow)';">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-11 h-11 rounded-xl flex items-center justify-center transition-colors duration-200"
+                             style="background-color: rgba(181, 91, 72, 0.10); border: 1px solid rgba(181, 91, 72, 0.22); color: var(--accent);">
+                            <i class="fas fa-envelope text-base"></i>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                           style="color: var(--muted);"></i>
+                    </div>
+                    <div class="text-[11px] font-semibold tracking-[0.14em] uppercase mb-1.5" style="color: var(--muted);">
+                        Email
+                    </div>
+                    <div class="text-lg font-semibold tracking-tight mb-1.5 truncate" style="color: var(--text-heading);" title="{{ $ctEmail }}">
+                        {{ $ctEmail }}
+                    </div>
+                    <p class="text-xs leading-relaxed" style="color: var(--text-lead);" data-i18n="contact.email_sub">
+                        Respon dalam 1&times;24 jam
+                    </p>
                 </div>
-                <div class="text-xs font-semibold tracking-wider uppercase mb-1.5" style="color: var(--muted);">Email</div>
-                <div class="font-semibold text-base mb-1" style="font-family: var(--serif); font-size: 1.25rem; color: var(--text-heading);">pratamadsb@gmail.com</div>
-                <div class="text-xs mb-4" style="color: var(--muted);" data-i18n="contact.email_sub">Respon dalam 1×24 jam</div>
-                <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full text-white transition-all duration-200 shadow-sm"
-                      style="background-color: var(--accent);">
-                    <i class="fas fa-envelope"></i>
+                <div class="mt-6 pt-4 border-t flex items-center justify-between text-xs font-semibold" style="border-color: var(--line); color: var(--accent);">
                     <span data-i18n="contact.email_btn">Kirim Email</span>
-                </span>
+                    <i class="fas fa-arrow-right text-[11px] transition-transform duration-200 group-hover:translate-x-1"></i>
+                </div>
             </a>
 
             {{-- Instagram --}}
-            <a href="https://instagram.com/pratamaid.studio" target="_blank" rel="noopener noreferrer"
-               class="group flex flex-col items-center text-center p-8 rounded-2xl transition-all duration-300 hover:-translate-y-1 fade-up border"
+            <a href="{{ $ctIgUrl }}" target="_blank" rel="noopener noreferrer"
+               class="group flex flex-col justify-between p-7 rounded-2xl transition-all duration-300 hover:-translate-y-1 fade-up border"
                style="background-color: var(--card-bg); border-color: var(--card-border); box-shadow: var(--card-shadow);"
-               onmouseover="this.style.boxShadow='0 12px 32px rgba(225,48,108,0.15)'; this.style.borderColor='#E1306C';"
-               onmouseout="this.style.boxShadow='var(--card-shadow)'; this.style.borderColor='var(--card-border)';">
-                <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-4 transition-transform duration-200 group-hover:scale-110"
-                     style="background-color: rgba(225,48,108,0.12); border: 1px solid rgba(225,48,108,0.25);">
-                    <i class="fab fa-instagram text-3xl" style="color: #E1306C;"></i>
+               onmouseover="this.style.borderColor='var(--accent)'; this.style.boxShadow='0 14px 34px rgba(37, 34, 28, 0.08)';"
+               onmouseout="this.style.borderColor='var(--card-border)'; this.style.boxShadow='var(--card-shadow)';">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-11 h-11 rounded-xl flex items-center justify-center transition-colors duration-200"
+                             style="background-color: rgba(181, 91, 72, 0.10); border: 1px solid rgba(181, 91, 72, 0.22); color: var(--accent);">
+                            <i class="fab fa-instagram text-lg"></i>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                           style="color: var(--muted);"></i>
+                    </div>
+                    <div class="text-[11px] font-semibold tracking-[0.14em] uppercase mb-1.5" style="color: var(--muted);">
+                        Instagram
+                    </div>
+                    <div class="text-lg font-semibold tracking-tight mb-1.5 truncate" style="color: var(--text-heading);">
+                        {{ $ctIgHandle }}
+                    </div>
+                    <p class="text-xs leading-relaxed" style="color: var(--text-lead);" data-i18n="contact.ig_sub">
+                        Lihat portofolio terbaru
+                    </p>
                 </div>
-                <div class="text-xs font-semibold tracking-wider uppercase mb-1.5" style="color: var(--muted);">Instagram</div>
-                <div class="font-semibold text-lg mb-1" style="font-family: var(--serif); font-size: 1.25rem; color: var(--text-heading);">@pratamaid.studio</div>
-                <div class="text-xs mb-4" style="color: var(--muted);" data-i18n="contact.ig_sub">Lihat portofolio terbaru</div>
-                <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full text-white transition-all duration-200 shadow-sm"
-                      style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);">
-                    <i class="fab fa-instagram"></i>
+                <div class="mt-6 pt-4 border-t flex items-center justify-between text-xs font-semibold" style="border-color: var(--line); color: var(--accent);">
                     <span data-i18n="contact.ig_btn">Follow Kami</span>
-                </span>
+                    <i class="fas fa-arrow-right text-[11px] transition-transform duration-200 group-hover:translate-x-1"></i>
+                </div>
             </a>
         </div>
 
-        {{-- Additional Info --}}
-        <div class="grid md:grid-cols-2 gap-6">
+        {{-- Additional Info (Office Address & Official Website + Hours) --}}
+        <div class="grid md:grid-cols-2 gap-6 items-stretch">
 
             {{-- Address --}}
-            <div class="flex items-start gap-5 p-7 rounded-2xl fade-up border"
+            <div class="flex flex-col justify-between p-7 rounded-2xl fade-up border h-full"
                  style="background-color: var(--card-bg); border-color: var(--card-border); box-shadow: var(--card-shadow);">
-                <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-                     style="background-color: var(--brown-deep);">
-                    <i class="fas fa-map-marker-alt text-lg text-white"></i>
-                </div>
-                <div>
-                    <h3 class="font-semibold text-base mb-1.5" style="font-family: var(--serif); font-size: 1.2rem; color: var(--text-heading);" data-i18n="contact.addr_title">Alamat Kantor</h3>
-                    <p class="text-sm leading-relaxed" style="color: var(--text-lead);">
-                        Puri Orchard Apartment<br>
-                        Orange Grove Tower 21/09<br>
-                        Jakarta, Indonesia
-                    </p>
-                    <div class="mt-3 text-xs" style="color: var(--muted);">
-                        <i class="fas fa-info-circle mr-1" style="color: var(--accent);"></i>
-                        <span data-i18n="contact.addr_note">Kunjungan sebaiknya dengan janji terlebih dahulu</span>
+                <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                         style="background-color: rgba(181, 91, 72, 0.10); border: 1px solid rgba(181, 91, 72, 0.22); color: var(--accent);">
+                        <i class="fas fa-map-marker-alt text-base"></i>
                     </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-[11px] font-semibold tracking-[0.14em] uppercase mb-1" style="color: var(--muted);" data-i18n="contact.addr_title">
+                            Alamat Kantor
+                        </div>
+                        <p class="text-sm font-medium leading-relaxed" style="color: var(--text-heading);">
+                            {!! nl2br(e($ctAddress)) !!}
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t flex items-center gap-2 text-xs" style="border-color: var(--line); color: var(--muted);">
+                    <i class="fas fa-info-circle shrink-0" style="color: var(--accent);"></i>
+                    <span data-i18n="contact.addr_note">Kunjungan sebaiknya dengan janji terlebih dahulu</span>
                 </div>
             </div>
 
             {{-- Website & Hours --}}
-            <div class="flex items-start gap-5 p-7 rounded-2xl fade-up border"
+            <div class="flex flex-col justify-between p-7 rounded-2xl fade-up border h-full"
                  style="background-color: var(--card-bg); border-color: var(--card-border); box-shadow: var(--card-shadow);">
-                <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-                     style="background-color: var(--brown-deep);">
-                    <i class="fas fa-globe text-lg text-white"></i>
+                <div class="flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                         style="background-color: rgba(181, 91, 72, 0.10); border: 1px solid rgba(181, 91, 72, 0.22); color: var(--accent);">
+                        <i class="fas fa-globe text-base"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-[11px] font-semibold tracking-[0.14em] uppercase mb-1" style="color: var(--muted);" data-i18n="contact.web_title">
+                            Website Resmi
+                        </div>
+                        <a href="{{ $ctWebUrl }}" target="_blank" rel="noopener noreferrer"
+                           class="text-sm font-semibold transition-colors hover:underline inline-flex items-center gap-1.5"
+                           style="color: var(--accent);">
+                            <span>{{ $ctWebHost }}</span>
+                            <i class="fas fa-external-link-alt text-[10px]"></i>
+                        </a>
+                        <p class="text-xs mt-1" style="color: var(--text-lead);" data-i18n="contact.web_desc">
+                            Kunjungi website resmi kami untuk informasi terlengkap
+                        </p>
+                    </div>
                 </div>
-                <div class="flex-1">
-                    <h3 class="font-semibold text-base mb-1.5" style="font-family: var(--serif); font-size: 1.2rem; color: var(--text-heading);" data-i18n="contact.web_title">Website Resmi</h3>
-                    <a href="https://pratamadesign.com" target="_blank" rel="noopener noreferrer"
-                       class="text-sm font-medium transition-colors hover:underline"
-                       style="color: var(--accent);">
-                        pratamadesign.com
-                    </a>
-                    <p class="text-xs mt-1.5" style="color: var(--muted);" data-i18n="contact.web_desc">Kunjungi website resmi kami untuk informasi terlengkap</p>
 
-                    {{-- Operational hours --}}
-                    <div class="mt-4 pt-4 border-t" style="border-color: var(--line);">
-                        <h4 class="text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--muted);" data-i18n="contact.hours_title">Jam Operasional</h4>
-                        <div class="space-y-1 text-xs" style="color: var(--text-lead);">
-                            <div class="flex justify-between">
-                                <span data-i18n="contact.hours_mon_sat">Senin — Sabtu</span>
-                                <span class="font-medium" style="color: var(--text-heading);">08:30 — 17:30 WIB</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span data-i18n="contact.hours_sun">Minggu / Hari Libur</span>
-                                <span class="font-medium" style="color: var(--muted);" data-i18n="contact.hours_sun_val">Hanya via WhatsApp</span>
-                            </div>
+                {{-- Operational hours --}}
+                <div class="mt-6 pt-4 border-t" style="border-color: var(--line);">
+                    <div class="text-[10px] font-bold uppercase tracking-[0.14em] mb-2.5" style="color: var(--muted);" data-i18n="contact.hours_title">
+                        Jam Operasional
+                    </div>
+                    <div class="space-y-1.5 text-xs" style="color: var(--text-lead); font-variant-numeric: tabular-nums;">
+                        <div class="flex justify-between items-center">
+                            <span data-i18n="contact.hours_mon_sat">Senin &mdash; Sabtu</span>
+                            <span class="font-semibold" style="color: var(--text-heading);">08:30 &mdash; 17:30 WIB</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span data-i18n="contact.hours_sun">Minggu / Hari Libur</span>
+                            <span class="font-medium" style="color: var(--muted);" data-i18n="contact.hours_sun_val">Hanya via WhatsApp</span>
                         </div>
                     </div>
                 </div>
@@ -186,7 +245,7 @@
 
                 <div class="space-y-3">
                     {{-- WhatsApp --}}
-                    <a href="https://wa.me/6282213641995?text=Halo%20Pratama%20Design%20Studio%2C%20saya%20ingin%20konsultasi%20desain%20interior."
+                    <a href="https://wa.me/{{ $ctWaDigits }}?text=Halo%20{{ urlencode($companyProfile->brand_name ?? 'Pratama Design Studio') }}%2C%20saya%20ingin%20konsultasi%20desain%20interior."
                        target="_blank" rel="noopener noreferrer"
                        class="flex items-center gap-4 p-4 rounded-xl transition-all duration-200 hover:-translate-y-0.5 group border"
                        style="background-color: rgba(37,211,102,0.12); border-color: rgba(37,211,102,0.3);">
@@ -196,7 +255,7 @@
                         </div>
                         <div class="flex-1 min-w-0">
                             <div class="text-xs font-medium mb-0.5" style="color: #4ade80;">WhatsApp</div>
-                            <div class="text-sm font-semibold truncate" style="color: #f5f0e8;">+62 822 1364 1995</div>
+                            <div class="text-sm font-semibold truncate" style="color: #f5f0e8;">{{ $ctWa }}</div>
                         </div>
                         <i class="fas fa-arrow-right text-xs flex-shrink-0" style="color: #4ade80; transition: transform 0.2s;"></i>
                     </a>
@@ -217,7 +276,7 @@
                     </a>
 
                     {{-- Email --}}
-                    <a href="mailto:pratamadsb@gmail.com"
+                    <a href="mailto:{{ $ctEmail }}"
                        class="flex items-center gap-4 p-4 rounded-xl transition-all duration-200 hover:-translate-y-0.5 group border"
                        style="background-color: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1);">
                         <div class="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 shadow-sm"
@@ -226,7 +285,7 @@
                         </div>
                         <div class="flex-1 min-w-0">
                             <div class="text-xs font-medium mb-0.5" style="color: rgba(255,255,255,0.5);">Email</div>
-                            <div class="text-sm font-semibold truncate" style="color: #f5f0e8;">pratamadsb@gmail.com</div>
+                            <div class="text-sm font-semibold truncate" style="color: #f5f0e8;">{{ $ctEmail }}</div>
                         </div>
                         <i class="fas fa-arrow-right text-xs flex-shrink-0" style="color: rgba(255,255,255,0.4); transition: transform 0.2s;"></i>
                     </a>

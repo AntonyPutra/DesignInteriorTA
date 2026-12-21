@@ -39,7 +39,9 @@ class AIPortfolioController extends Controller
             } else {
                 $query->where('id', -1);
             }
-        } elseif ($activeCategory !== 'all') {
+        }
+
+        if ($activeCategory !== 'all') {
             $query->whereHas('category', function ($q) use ($activeCategory) {
                 $q->where('slug', $activeCategory);
             });

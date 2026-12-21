@@ -18,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Middleware Aliases
         $middleware->alias([
             'api.bearer' => \App\Http\Middleware\VerifyApiBearerToken::class,
+            'role'       => \App\Http\Middleware\CheckRole::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

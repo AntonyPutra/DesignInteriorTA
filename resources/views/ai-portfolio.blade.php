@@ -7,8 +7,11 @@
 
 <x-subpage-hero
     title="Karya Kami"
+    title-key="portfolio.title"
     eyebrow="Project Portfolio & AI Assistant"
+    eyebrow-key="ai_port.eyebrow"
     description="Jelajahi portofolio desain interior kami atau temukan inspirasi spesifik menggunakan asisten pencarian cerdas berbasis AI."
+    desc-key="ai_port.page_desc"
     :breadcrumbs="['Portfolio' => '']"
     image-keyword="apartment"
 />
@@ -46,6 +49,26 @@
                         outline: none !important;
                         box-shadow: none !important;
                     }
+                    .ai-cat-pill {
+                        background-color: var(--card-bg);
+                        color: var(--text-lead);
+                        border-color: var(--card-border);
+                        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+                    }
+                    .ai-cat-pill:hover {
+                        transform: translateY(-2px);
+                        border-color: var(--accent);
+                        color: var(--accent);
+                        background-color: rgba(181, 91, 72, 0.08);
+                        box-shadow: 0 6px 16px rgba(181, 91, 72, 0.14);
+                    }
+                    .ai-cat-pill.is-active,
+                    .ai-cat-pill.is-active:hover {
+                        background-color: var(--accent);
+                        color: #ffffff;
+                        border-color: var(--accent);
+                        box-shadow: 0 6px 16px rgba(181, 91, 72, 0.25);
+                    }
                 </style>
                 @if(!empty($aiPrompt))
                 <div class="mt-4 text-center text-sm font-medium">
@@ -59,16 +82,14 @@
 
         {{-- Category Filter --}}
         <div class="flex flex-wrap justify-center gap-2.5 mb-10 fade-up">
-            <a href="{{ route('ai-portfolio.index') }}"
-               class="inline-flex items-center px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 border"
-               style="{{ $activeCategory === 'all' ? 'background-color: var(--accent); color: white; border-color: var(--accent);' : 'background-color: var(--card-bg); color: var(--text-lead); border-color: var(--card-border);' }}">
+            <a href="{{ route('ai-portfolio.index', array_filter(['ai_search' => $aiPrompt ?: null])) }}"
+               class="ai-cat-pill inline-flex items-center px-5 py-2 rounded-full text-sm font-medium border {{ $activeCategory === 'all' ? 'is-active' : '' }}">
                 <i class="fas fa-th-large mr-2 text-xs"></i>
                 <span data-i18n="ai_port.all">Semua</span>
             </a>
             @foreach($categories as $category)
-            <a href="{{ route('ai-portfolio.index', ['category' => $category->slug]) }}"
-               class="inline-flex items-center px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 border"
-               style="{{ $activeCategory === $category->slug ? 'background-color: var(--accent); color: white; border-color: var(--accent);' : 'background-color: var(--card-bg); color: var(--text-lead); border-color: var(--card-border);' }}">
+            <a href="{{ route('ai-portfolio.index', array_filter(['category' => $category->slug, 'ai_search' => $aiPrompt ?: null])) }}"
+               class="ai-cat-pill inline-flex items-center px-5 py-2 rounded-full text-sm font-medium border {{ $activeCategory === $category->slug ? 'is-active' : '' }}">
                 {{ $category->name }}
             </a>
             @endforeach
@@ -107,13 +128,13 @@
                  style="background-color: var(--card-bg); border-color: var(--card-border);">
                 <i class="fas fa-images text-2xl" style="color: var(--muted);"></i>
             </div>
-            <h3 class="font-semibold text-lg mb-2" style="font-family: var(--serif); font-size: 1.3rem; color: var(--text-heading);">Belum Ada Proyek</h3>
-            <p class="text-sm mb-6" style="color: var(--text-lead);">Proyek dalam kategori ini belum tersedia.</p>
-            <a href="{{ route('portfolio.index') }}"
+            <h3 class="font-semibold text-lg mb-2" style="font-family: var(--serif); font-size: 1.3rem; color: var(--text-heading);" data-i18n="portfolio.empty_title">Belum Ada Proyek</h3>
+            <p class="text-sm mb-6" style="color: var(--text-lead);" data-i18n="portfolio.empty_desc">Proyek dalam kategori ini belum tersedia.</p>
+            <a href="{{ route('ai-portfolio.index') }}"
                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium text-white shadow-sm"
                style="background-color: var(--accent);">
                 <i class="fas fa-arrow-left text-xs"></i>
-                Lihat Semua Proyek
+                <span data-i18n="portfolio.btn_all">Lihat Semua Proyek</span>
             </a>
         </div>
         @endif

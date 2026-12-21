@@ -18,6 +18,8 @@
       "nav.cost_estimator_sub": "Kalkulator Standar RAB",
       "nav.ai_estimator": "AI Smart Estimator",
       "nav.ai_estimator_sub": "RAB Otomatis via AI",
+      "nav.room_planner": "AI Room Planner",
+      "nav.room_planner_sub": "Tata Ruang & Konsep",
       "nav.contact": "Kontak",
       "nav.consult": "Konsultasi",
       "nav.mode_label": "Mode Tampilan",
@@ -36,6 +38,29 @@
       "ai_port.cta_title": "Tertarik dengan Proyek Serupa?",
       "ai_port.cta_desc": "Konsultasikan kebutuhan desain interior Anda bersama kami. Gratis pre-layout concept sebelum agreement.",
       "ai_port.cta_btn": "Konsultasi Proyek",
+      "ai_port.eyebrow": "Portofolio Proyek & Asisten AI",
+      "ai_port.page_desc": "Jelajahi portofolio desain interior kami atau temukan inspirasi spesifik menggunakan asisten pencarian cerdas berbasis AI.",
+      "footer.wa_label": "WhatsApp / Telepon:",
+      "footer.hours": "Jam Kerja: Senin – Sabtu 08:30 – 17:30",
+      "port_show.about": "Tentang Proyek",
+      "port_show.no_desc": "Deskripsi proyek tidak tersedia.",
+      "port_show.gallery": "Galeri Foto",
+      "port_show.cta_desc": "Konsultasikan kebutuhan desain Anda dan dapatkan pre-layout concept gratis.",
+      "port_show.cta_btn": "Konsultasi Proyek Serupa",
+      "port_show.back": "Kembali ke Portfolio",
+      "port_show.detail_title": "Detail Proyek",
+      "port_show.lbl_cat": "Kategori",
+      "port_show.lbl_type": "Jenis Proyek",
+      "port_show.lbl_room": "Jenis Ruangan",
+      "port_show.lbl_style": "Design Style",
+      "port_show.lbl_loc": "Lokasi",
+      "port_show.lbl_client": "Klien",
+      "port_show.lbl_year": "Tahun",
+      "port_show.close_photo": "Tutup foto",
+      "port_desc.kitchen-set-pik": "Proyek kitchen set modern minimalist dengan material HPL premium dan finishing duco putih. Desain mengutamakan efisiensi ruang dan kemudahan akses untuk kegiatan memasak sehari-hari.",
+      "port_desc.master-bedroom-cengkareng": "Desain kamar tidur utama dengan nuansa mewah dan elegan. Menggunakan material premium seperti wallpaper tekstur, headboard custom, dan pencahayaan ambient yang hangat.",
+      "port_desc.full-house-jelambar": "Proyek full house renovation mencakup seluruh ruangan rumah 2 lantai. Desain kontemporer dengan sentuhan warna earth tone yang hangat dan fungsional untuk keluarga.",
+      "port_desc.kata-kopi-pik": "Desain coffee shop dengan tema industrial modern. Kombinasi exposed bricks, besi hitam, dan kayu reclaimed menciptakan suasana yang cozy namun tetap stylish untuk pelanggan.",
 
       // Services Subpage
       "services.page_eyebrow": "What We Do",
@@ -166,6 +191,36 @@
       "ai_est.prompt_ph": "Jelaskan kebutuhan interior Anda, misalnya: Saya ingin membuat master bedroom 4x5 meter bergaya Japandi. Membutuhkan wardrobe pintu geser kaca cermin, bed frame 180x200 dengan storage laci, nakas kanan kiri gantung, meja rias minimalis, dan panel kisi-kisi kayu di headboard...",
       "ai_est.prompt_tip": "Tips: Sebutkan dimensi ruangan, jenis furniture, dan material yang diinginkan untuk estimasi yang semakin akurat.",
       "ai_est.btn_generate": "Analisis & Hitung RAB via AI",
+      "ai_est.btn_copy": "Salin Ringkasan RAB",
+
+      // Consultation Page (/consultation)
+      "cons.page_title": "Form Konsultasi",
+      "cons.page_eyebrow": "Hubungi Kami",
+      "cons.page_desc": "Ceritakan kebutuhan desain interior Anda. Tim desainer kami siap memberikan saran terbaik dan menyusun estimasi rencana ruang impian Anda.",
+      "cons.badge_1": "✓ Gratis Pre-Layout Concept",
+      "cons.badge_2": "✓ Tanpa Biaya Konsultasi",
+      "cons.badge_3": "✓ Respon Cepat 1×24 Jam",
+      "cons.form_header": "Data Konsultasi",
+      "cons.form_sub": "Lengkapi formulir di bawah ini dengan informasi proyek Anda",
+      "cons.sec1": "Data Diri",
+      "cons.name": "Nama Lengkap",
+      "cons.name_ph": "Masukkan nama lengkap Anda",
+      "cons.wa": "Nomor WhatsApp",
+      "cons.opt": "(opsional)",
+      "cons.sec2": "Detail Proyek",
+      "cons.location": "Lokasi Proyek",
+      "cons.location_ph": "Contoh: Cengkareng, Jakarta Barat",
+      "cons.proj_type": "Jenis Proyek",
+      "cons.room_type": "Jenis Ruangan",
+      "cons.sec3": "Pesan & Referensi",
+      "cons.message": "Kebutuhan / Pesan Tambahan",
+      "cons.message_ph": "Ceritakan lebih detail kebutuhan desain interior Anda, konsep yang diinginkan, atau pertanyaan lainnya...",
+      "cons.upload": "Upload Referensi",
+      "cons.upload_hint": "(opsional — JPG, PNG, PDF · Maks. 5MB)",
+      "cons.drop_text": "Drag & drop atau klik untuk pilih file",
+      "cons.no_file": "Belum ada file dipilih",
+      "cons.btn_submit": "Kirim Form Konsultasi",
+      "cons.privacy": "Data Anda terlindungi dan tidak akan disebarkan kepada pihak ketiga.",
 
       // Hero
       "hero.eyebrow": "PT Pratama Berkah Utama",
@@ -361,7 +416,62 @@
       "footer.nav_process": "Cara Kerja Kami",
       "footer.nav_testimonials": "Kata Klien Kami",
       "footer.nav_principal": "Konsultasi Desain",
-      "footer.nav_consult": "Form Konsultasi"
+      "footer.nav_consult": "Form Konsultasi",
+
+      // Chatbot & AI Estimator Result
+      "chat.subtitle": "Asisten Studio Pratama",
+      "chat.chip_cost": "Kisaran Biaya",
+      "chat.chip_survey": "Alur & Survei",
+      "chat.chip_material": "Material Workshop",
+      "chat.placeholder": "Tanya biaya, desain, atau survei...",
+      "chat.handover_btn": "Hubungi Tim Pratama via WhatsApp",
+      "ai_est.draft_badge": "Draf Rencana Anggaran Biaya",
+      "ai_est.draft_title": "Estimasi RAB Interior",
+      "ai_est.btn_print": "Cetak PDF",
+      "ai_est.col_item": "Rincian Pekerjaan / Material",
+      "ai_est.col_vol": "Vol",
+      "ai_est.col_unit": "Sat",
+      "ai_est.col_rate": "Tarif Satuan",
+      "ai_est.col_subtotal": "Subtotal",
+      "ai_est.grand_total": "Grand Total Estimasi RAB:",
+      "ai_est.notes_title": "Catatan & Saran Arsitek AI:",
+      "ai_est.btn_wa": "Konsultasikan RAB Ini ke WhatsApp",
+      "ai_est.btn_survey": "Form Survei & Pre-Layout Gratis",
+
+      // AI Room Planner
+      "planner.page_title": "AI Room Planner",
+      "planner.page_eyebrow": "Design Thinking & Gaya Studio",
+      "planner.page_desc": "Masukkan dimensi dan kebutuhan ruangan Anda. AI kami menganalisis sirkulasi, zonasi ruang, palet material workshop, dan mencocokkannya dengan referensi proyek nyata Pratama Design Studio.",
+      "planner.tab_planner": "AI Room Planner",
+      "planner.card_title": "Analisis Tata Ruang & Konsep Studio",
+      "planner.card_sub": "Berbasis Design Thinking Principal Pratama Design Studio & 9Router AI",
+      "planner.badge_studio": "Studio Signature",
+      "planner.presets_title": "Contoh Skenario Ruangan",
+      "planner.presets_hint": "Klik untuk mengisi cepat",
+      "planner.lbl_room": "Tipe Ruangan *",
+      "planner.lbl_style": "Arah Gaya Desain",
+      "planner.lbl_length": "Panjang (meter)",
+      "planner.lbl_width": "Lebar (meter)",
+      "planner.lbl_area": "Total Luas (m²) *",
+      "planner.lbl_needs": "Kebutuhan Aktivitas & Catatan Ruang (Opsional)",
+      "planner.ph_needs": "Ceritakan aktivitas utama, jumlah pengguna, posisi jendela/pintu, atau barang yang wajib ada...",
+      "planner.hint_note": "Hasil mencakup zonasi ruang, panduan sirkulasi, material, dan referensi portofolio nyata.",
+      "planner.btn_submit": "Analisis Tata Ruang AI",
+      "planner.loading_title": "Menyusun Konsep & Zonasi Ruang...",
+      "planner.loading_desc": "AI sedang menganalisis dimensi, ergonomi sirkulasi, dan mencocokkan karya terbaik dari portofolio Pratama Design Studio.",
+      "planner.res_eyebrow": "Rekomendasi Tata Ruang & Konsep Studio",
+      "planner.res_zones": "Pembagian Zona & Tata Ruang (Spatial Zoning)",
+      "planner.res_materials": "Palet Material & Pencahayaan Studio",
+      "planner.res_tips": "Panduan Ergonomi & Sirkulasi",
+      "planner.res_furniture": "Rekomendasi Furnitur & Penempatan",
+      "planner.col_item": "Item Furnitur",
+      "planner.col_dim": "Dimensi Ideal",
+      "planner.col_place": "Posisi Penempatan",
+      "planner.cta_estimator": "Simulasikan Biaya di Cost Estimator",
+      "planner.cta_wa": "Diskusikan Layout Ini via WhatsApp",
+      "planner.cta_consult": "Jadwalkan Survei Gratis",
+      "planner.ref_eyebrow": "Referensi Karya Studio",
+      "planner.ref_title": "Proyek Nyata Pratama yang Paling Mendekati"
     },
     en: {
       // Nav
@@ -377,6 +487,8 @@
       "nav.cost_estimator_sub": "Standard RAB Calculator",
       "nav.ai_estimator": "AI Smart Estimator",
       "nav.ai_estimator_sub": "Automated AI RAB",
+      "nav.room_planner": "AI Room Planner",
+      "nav.room_planner_sub": "Space Layout & Concept",
       "nav.contact": "Contact",
       "nav.consult": "Consultation",
       "nav.mode_label": "Display Mode",
@@ -395,6 +507,29 @@
       "ai_port.cta_title": "Interested in a Similar Project?",
       "ai_port.cta_desc": "Consult your interior design needs with us. Free pre-layout concept before agreement.",
       "ai_port.cta_btn": "Consult Project",
+      "ai_port.eyebrow": "Project Portfolio & AI Assistant",
+      "ai_port.page_desc": "Explore our interior design portfolio or discover specific inspiration using our AI-powered smart search assistant.",
+      "footer.wa_label": "WhatsApp / Phone:",
+      "footer.hours": "Hours: Mon – Sat 08:30 – 17:30",
+      "port_show.about": "About Project",
+      "port_show.no_desc": "Project description is not available.",
+      "port_show.gallery": "Photo Gallery",
+      "port_show.cta_desc": "Consult your design needs and get a free pre-layout concept.",
+      "port_show.cta_btn": "Consult Similar Project",
+      "port_show.back": "Back to Portfolio",
+      "port_show.detail_title": "Project Details",
+      "port_show.lbl_cat": "Category",
+      "port_show.lbl_type": "Project Type",
+      "port_show.lbl_room": "Room Type",
+      "port_show.lbl_style": "Design Style",
+      "port_show.lbl_loc": "Location",
+      "port_show.lbl_client": "Client",
+      "port_show.lbl_year": "Year",
+      "port_show.close_photo": "Close photo",
+      "port_desc.kitchen-set-pik": "Modern minimalist kitchen set project crafted with premium HPL material and white duco finishing. The design prioritizes space efficiency and easy access for everyday cooking.",
+      "port_desc.master-bedroom-cengkareng": "Master bedroom design with a luxurious and elegant ambiance. Features premium materials including textured wallpaper, a custom headboard, and warm ambient lighting.",
+      "port_desc.full-house-jelambar": "Full house renovation project covering all rooms of a 2-story residence. A contemporary design accented with warm earth tones and functional family-friendly layouts.",
+      "port_desc.kata-kopi-pik": "Coffee shop design with a modern industrial theme. A combination of exposed bricks, black steel, and reclaimed wood creates a cozy yet stylish atmosphere for guests.",
 
       // Services Subpage
       "services.page_eyebrow": "What We Do",
@@ -525,6 +660,36 @@
       "ai_est.prompt_ph": "Describe your interior needs, e.g.: I want a 4x5m Japandi master bedroom with a sliding mirror wardrobe, 180x200 storage bed frame, floating nightstands, minimalist vanity, and wood slat headboard panel...",
       "ai_est.prompt_tip": "Tip: Mention room dimensions, furniture items, and preferred materials for a more accurate estimate.",
       "ai_est.btn_generate": "Analyze & Calculate BoQ via AI",
+      "ai_est.btn_copy": "Copy BoQ Summary",
+
+      // Consultation Page (/consultation)
+      "cons.page_title": "Consultation Form",
+      "cons.page_eyebrow": "Contact Us",
+      "cons.page_desc": "Tell us about your interior design needs. Our design team is ready to advise and draft a plan for your dream space.",
+      "cons.badge_1": "✓ Free Pre-Layout Concept",
+      "cons.badge_2": "✓ Free Initial Consultation",
+      "cons.badge_3": "✓ Fast 24-Hour Response",
+      "cons.form_header": "Consultation Details",
+      "cons.form_sub": "Complete the form below with your project information",
+      "cons.sec1": "Personal Info",
+      "cons.name": "Full Name",
+      "cons.name_ph": "Enter your full name",
+      "cons.wa": "WhatsApp Number",
+      "cons.opt": "(optional)",
+      "cons.sec2": "Project Details",
+      "cons.location": "Project Location",
+      "cons.location_ph": "Example: West Jakarta",
+      "cons.proj_type": "Project Type",
+      "cons.room_type": "Room Type",
+      "cons.sec3": "Notes & Reference",
+      "cons.message": "Needs / Additional Notes",
+      "cons.message_ph": "Describe your interior design needs, preferred concept, or any questions...",
+      "cons.upload": "Upload Reference",
+      "cons.upload_hint": "(optional — JPG, PNG, PDF · Max. 5MB)",
+      "cons.drop_text": "Drag & drop or click to choose file",
+      "cons.no_file": "No file selected",
+      "cons.btn_submit": "Submit Consultation Form",
+      "cons.privacy": "Your data is protected and will never be shared with third parties.",
 
       // Hero
       "hero.eyebrow": "PT Pratama Berkah Utama",
@@ -720,7 +885,62 @@
       "footer.nav_process": "How We Work",
       "footer.nav_testimonials": "Client Testimonials",
       "footer.nav_principal": "Design Consultation",
-      "footer.nav_consult": "Consultation Form"
+      "footer.nav_consult": "Consultation Form",
+
+      // Chatbot & AI Estimator Result
+      "chat.subtitle": "Pratama Studio Assistant",
+      "chat.chip_cost": "Cost Range",
+      "chat.chip_survey": "Process & Survey",
+      "chat.chip_material": "Workshop Materials",
+      "chat.placeholder": "Ask about pricing, design, or survey...",
+      "chat.handover_btn": "Contact Pratama Team on WhatsApp",
+      "ai_est.draft_badge": "Draft Bill of Quantities (RAB)",
+      "ai_est.draft_title": "Interior RAB Estimate",
+      "ai_est.btn_print": "Print PDF",
+      "ai_est.col_item": "Work Item / Material Details",
+      "ai_est.col_vol": "Vol",
+      "ai_est.col_unit": "Unit",
+      "ai_est.col_rate": "Unit Rate",
+      "ai_est.col_subtotal": "Subtotal",
+      "ai_est.grand_total": "Estimated RAB Grand Total:",
+      "ai_est.notes_title": "AI Architect Notes & Suggestions:",
+      "ai_est.btn_wa": "Consult This RAB on WhatsApp",
+      "ai_est.btn_survey": "Free Survey & Pre-Layout Form",
+
+      // AI Room Planner
+      "planner.page_title": "AI Room Planner",
+      "planner.page_eyebrow": "Design Thinking & Studio Signature",
+      "planner.page_desc": "Enter your room dimensions and needs. Our AI analyzes circulation, spatial zoning, workshop material palettes, and matches your space with real Pratama Design Studio projects.",
+      "planner.tab_planner": "AI Room Planner",
+      "planner.card_title": "Space Layout & Studio Concept Analysis",
+      "planner.card_sub": "Powered by Pratama Design Studio Principal Design Thinking & 9Router AI",
+      "planner.badge_studio": "Studio Signature",
+      "planner.presets_title": "Quick Room Scenarios",
+      "planner.presets_hint": "Click to auto-fill",
+      "planner.lbl_room": "Room Type *",
+      "planner.lbl_style": "Design Style Direction",
+      "planner.lbl_length": "Length (meters)",
+      "planner.lbl_width": "Width (meters)",
+      "planner.lbl_area": "Total Area (m²) *",
+      "planner.lbl_needs": "Activities & Room Notes (Optional)",
+      "planner.ph_needs": "Describe primary activities, number of users, window/door positions, or must-have items...",
+      "planner.hint_note": "Includes spatial zoning, circulation tips, material palette, and real portfolio references.",
+      "planner.btn_submit": "Analyze Space Layout",
+      "planner.loading_title": "Crafting Space Concept & Zoning...",
+      "planner.loading_desc": "AI is analyzing dimensions, ergonomic circulation, and matching top references from Pratama Design Studio.",
+      "planner.res_eyebrow": "Space Layout & Studio Concept Recommendation",
+      "planner.res_zones": "Spatial Zoning & Layout Allocation",
+      "planner.res_materials": "Studio Material & Lighting Palette",
+      "planner.res_tips": "Ergonomics & Circulation Guidelines",
+      "planner.res_furniture": "Furniture & Placement Checklist",
+      "planner.col_item": "Furniture Item",
+      "planner.col_dim": "Ideal Dimensions",
+      "planner.col_place": "Placement",
+      "planner.cta_estimator": "Simulate Cost in Cost Estimator",
+      "planner.cta_wa": "Discuss This Layout on WhatsApp",
+      "planner.cta_consult": "Schedule Free Survey",
+      "planner.ref_eyebrow": "Studio Project References",
+      "planner.ref_title": "Closest Real Pratama Studio Projects"
     }
   };
 
@@ -797,6 +1017,82 @@
       langBtns[b].setAttribute('aria-checked', String(isEn));
       langBtns[b].setAttribute('title', isEn ? 'Switch to Indonesian (ID)' : 'Ubah ke Bahasa Inggris (EN)');
     }
+  };
+
+  /**
+   * Automatic Dynamic Content Translator (ID <-> EN) with sessionStorage + backend cache.
+   * Translates any element with [data-auto-i18n] so admin-authored Indonesian content
+   * automatically adapts when users switch language — zero manual dictionary updates needed.
+   */
+  window.autoTranslateDynamic = function(targetLang) {
+    var lang = (targetLang === 'en') ? 'en' : 'id';
+    var els = document.querySelectorAll('[data-auto-i18n]');
+    if (!els || !els.length) return;
+
+    var toFetch = [];
+    var fetchItems = [];
+
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!el.dataset.i18nOrig) {
+        el.dataset.i18nOrig = el.textContent.trim();
+      }
+      var orig = el.dataset.i18nOrig;
+      if (!orig) continue;
+
+      // If element also has a static dictionary hit, prefer it for zero latency
+      var staticKey = el.getAttribute('data-i18n');
+      if (staticKey && translations[lang] && translations[lang][staticKey] !== undefined) {
+        el.textContent = translations[lang][staticKey];
+        continue;
+      }
+
+      if (lang === 'id') {
+        el.textContent = orig;
+        continue;
+      }
+
+      var storeKey = 'pratama_tr_' + lang + '_' + orig.length + '_' + orig.slice(0, 48);
+      var cached = null;
+      try { cached = sessionStorage.getItem(storeKey); } catch (e) {}
+
+      if (cached) {
+        el.textContent = cached;
+      } else {
+        toFetch.push(orig);
+        fetchItems.push({ el: el, orig: orig, storeKey: storeKey });
+      }
+    }
+
+    if (!toFetch.length) return;
+
+    var csrfMeta = document.querySelector('meta[name="csrf-token"]');
+    var csrf = csrfMeta ? csrfMeta.getAttribute('content') : '';
+
+    fetch('/translate', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'X-CSRF-TOKEN': csrf
+      },
+      body: JSON.stringify({ target: lang, texts: toFetch.slice(0, 40) })
+    })
+    .then(function(res) { return res.ok ? res.json() : null; })
+    .then(function(data) {
+      if (!data || !Array.isArray(data.translations)) return;
+      for (var j = 0; j < fetchItems.length && j < data.translations.length; j++) {
+        var tr = (data.translations[j] || '').trim();
+        var item = fetchItems[j];
+        if (tr && tr !== item.orig) {
+          try { sessionStorage.setItem(item.storeKey, tr); } catch (e) {}
+          if (document.documentElement.getAttribute('data-lang') === lang) {
+            item.el.textContent = tr;
+          }
+        }
+      }
+    })
+    .catch(function() { /* Fail silently, keep original text */ });
   };
 
   /**

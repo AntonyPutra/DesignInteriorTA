@@ -37,6 +37,10 @@
             <i class="fas fa-magic text-amber-300"></i>
             <span data-i18n="est.tab_ai">AI Smart Estimator</span>
         </a>
+        <a href="{{ route('ai-room-planner.index') }}" class="est-mode-tab">
+            <i class="fas fa-drafting-compass"></i>
+            <span data-i18n="planner.tab_planner">AI Room Planner</span>
+        </a>
     </div>
 </x-subpage-hero>
 
@@ -615,16 +619,22 @@
         const totalMax = Math.max(0, subtotalMax + designFeeMax + consultFee);
 
         // Fill results
+        const isEn = document.documentElement.getAttribute('data-lang') === 'en';
         const serviceName = selectedOption.text || '-';
         const addonsSummaryText = selectedAddons.length > 0
             ? selectedAddons.map(a => a.name).join(', ')
-            : 'Standar Tanpa Add-on';
+            : (isEn ? 'Standard Without Add-ons' : 'Standar Tanpa Add-on');
 
         document.getElementById('summary-service').textContent = serviceName;
         document.getElementById('summary-area').textContent    = `${area} ${unitLabel}`;
         document.getElementById('summary-quality').textContent = `${qName} (×${qMult.toFixed(2)})`;
         document.getElementById('summary-addons').textContent  = addonsSummaryText;
-        document.getElementById('summary-design').textContent  = inclFee ? 'Termasuk' : 'Tidak Termasuk';
+        document.getElementById('summary-design').textContent  = inclFee ? (isEn ? 'Included' : 'Termasuk') : (isEn ? 'Not Included' : 'Tidak Termasuk');
+
+        const perMinLbl = document.getElementById('est-per-min-label');
+        const perMaxLbl = document.getElementById('est-per-max-label');
+        if (perMinLbl) perMinLbl.textContent = `Min / ${unitLabel}`;
+        if (perMaxLbl) perMaxLbl.textContent = `${isEn ? 'Max' : 'Maks'} / ${unitLabel}`;
 
         document.getElementById('est-min').textContent     = formatRpCompact(totalMin);
         document.getElementById('est-max').textContent     = formatRpCompact(totalMax);

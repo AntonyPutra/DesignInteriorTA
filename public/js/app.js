@@ -276,14 +276,16 @@
     }
   });
 
-  /* ── Back to Top Button ── */
+  /* ── Back to Top Button & Chatbot Scroll Reveal ── */
   const backToTopBtn = document.querySelector('#backToTop');
+  const chatbotWidget = document.querySelector('#pramaChatbotWidget');
   const syncBackToTop = () => {
-    if (!backToTopBtn) return;
-    if (window.scrollY > 400) {
-      backToTopBtn.classList.add('is-visible');
-    } else {
-      backToTopBtn.classList.remove('is-visible');
+    const isScrolled = window.scrollY > 400;
+    if (backToTopBtn) {
+      backToTopBtn.classList.toggle('is-visible', isScrolled);
+    }
+    if (chatbotWidget) {
+      chatbotWidget.classList.toggle('is-visible', isScrolled);
     }
   };
 

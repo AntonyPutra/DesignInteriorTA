@@ -189,15 +189,15 @@ Struktur JSON yang WAJIB dikembalikan:
                 foreach ($decoded['items'] as &$item) {
                     $vol = isset($item['volume']) ? (float) $item['volume'] : 1;
                     $hrg = isset($item['harga_satuan']) ? (int) $item['harga_satuan'] : 0;
-                    $tot = isset($item['total']) ? (int) $item['total'] : (int) ($vol * $hrg);
+                    $tot = $hrg > 0 ? (int) round($vol * $hrg) : (isset($item['total']) ? (int) $item['total'] : 0);
+                    $item['volume'] = $vol;
+                    $item['harga_satuan'] = $hrg;
                     $item['total'] = $tot;
                     $sumTotal += $tot;
                 }
                 unset($item);
 
-                if (!isset($decoded['grand_total']) || (int) $decoded['grand_total'] === 0) {
-                    $decoded['grand_total'] = $sumTotal;
-                }
+                $decoded['grand_total'] = $sumTotal;
 
                 return response()->json(['data' => $decoded]);
             } else {
