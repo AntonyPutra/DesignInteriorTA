@@ -88,34 +88,98 @@ class Portfolio extends Model
                 return asset('storage/' . ltrim($this->main_image, '/'));
             }
 
-            if (file_exists(public_path($this->main_image))) {
-                return asset($this->main_image);
+            $cleanPath = ltrim($this->main_image, '/');
+            if (file_exists(public_path($cleanPath))) {
+                return asset($cleanPath);
             }
         }
 
-        $fallbacks = [
-            1 => 'assets/images/p-landed-03.jpg',    // Kitchen Set PIK
-            2 => 'assets/images/p-landed-02.jpg',    // Master Bedroom Cengkareng
-            3 => 'assets/images/p-landed-01.jpg',    // Full House Jelambar
-            4 => 'assets/images/p-landed-05.jpg',    // Rainbow Cluster
-            5 => 'assets/images/service-01.jpg',     // Living Room Duri Mas
-            6 => 'assets/images/p-landed-04.jpg',    // Kitchen Green Garden
-            7 => 'assets/images/p-apartment-01.jpg', // Studio Bekasi
-            8 => 'assets/images/p-apartment-02.jpg', // 3BR Meikarta
-            9 => 'assets/images/p-apartment-03.jpg', // Green Park View
-            10 => 'assets/images/p-fnb-01.jpg',      // KATA Kopi PIK
-            11 => 'assets/images/p-fnb-02.jpg',      // Kampung Burger Depok
-            12 => 'assets/images/p-fnb-03.jpg',      // PanMee Mangga Besar
-            13 => 'assets/images/service-02.jpg',    // Muragaru Gading Serpong
-            14 => 'assets/images/p-booth-01.jpg',    // Bubee Commercial Booth
-            15 => 'assets/images/p-booth-02.jpg',    // Exhibition Booth ICE BSD
-            16 => 'assets/images/p-office-01.jpg',   // Lobby Lift DPR RI
-            17 => 'assets/images/p-office-02.jpg',   // DPR Staff Working Room
-            18 => 'assets/images/p-office-03.jpg',   // Reception PT Momodis
-            19 => 'assets/images/p-office-04.jpg',   // NCS POLRI Cyber Crime
+        return $this->getThemeFallbackImage();
+    }
+
+    /**
+     * Dapatkan URL fallback gambar lokal berdasarkan tema ruangan (room_type) atau kategori.
+     */
+    public function getThemeFallbackImage(): string
+    {
+        $room = strtolower((string) $this->room_type);
+        $category = strtolower((string) ($this->category?->slug ?? ''));
+
+        if (str_contains($room, 'kitchen') || str_contains($room, 'dapur')) {
+            return asset('images/dummy/kitchen.jpg');
+        }
+        if (str_contains($room, 'bed') || str_contains($room, 'tidur')) {
+            return asset('images/dummy/bedroom.jpg');
+        }
+        if (str_contains($room, 'office') || str_contains($room, 'kantor') || str_contains($room, 'work')) {
+            return asset('images/dummy/office.jpg');
+        }
+        if (str_contains($room, 'cafe') || str_contains($room, 'kafe') || str_contains($room, 'f&b') || str_contains($category, 'fb')) {
+            return asset('images/dummy/cafe.jpg');
+        }
+        if (str_contains($room, 'bath') || str_contains($room, 'mandi') || str_contains($room, 'toilet') || str_contains($room, 'restroom')) {
+            return asset('images/dummy/bathroom.jpg');
+        }
+        if (str_contains($room, 'living') || str_contains($room, 'keluarga') || str_contains($room, 'tamu')) {
+            return asset('images/dummy/living.jpg');
+        }
+        if (str_contains($category, 'booth') || str_contains($room, 'booth')) {
+            return asset('images/dummy/booth.jpg');
+        }
+        if (str_contains($category, 'apartment') || str_contains($room, 'studio') || str_contains($room, 'condo')) {
+            return asset('images/dummy/apartment.jpg');
+        }
+
+        return asset('images/dummy/default.jpg');
+    }
+
+    /**
+     * Dapatkan daftar gambar untuk galeri detail proyek (termasuk fallback jika belum ada galeri foto).
+     */
+    public function getGalleryImages(): array
+    {
+        if ($this->images && $this->images->count() > 0) {
+            return $this->images->map(fn($img) => [
+                'url' => $img->image_url,
+                'caption' => $img->caption ?: $this->title,
+            ])->toArray();
+        }
+
+        // Jika tidak ada gambar galeri tambahan di database, sediakan variasi gambar lokal yang relevan
+        $room = strtolower((string) $this->room_type);
+        $category = strtolower((string) ($this->category?->slug ?? ''));
+
+        $gallery = [
+            ['url' => $this->image_url, 'caption' => $this->title . ' - Tampilan Utama'],
         ];
 
-        return asset($fallbacks[$this->id] ?? 'assets/images/hero-living.jpg');
+        if (str_contains($room, 'kitchen') || str_contains($room, 'dapur')) {
+            $gallery[] = ['url' => asset('assets/images/p-landed-04.jpg'), 'caption' => 'Detail Kitchen Cabinet & Island'];
+            $gallery[] = ['url' => asset('assets/images/p-landed-03.jpg'), 'caption' => 'Breakfast Bar & Ambient Lighting'];
+        } elseif (str_contains($room, 'bed') || str_contains($room, 'tidur')) {
+            $gallery[] = ['url' => asset('assets/images/p-landed-02.jpg'), 'caption' => 'Master Wardrobe & Warm Lighting'];
+            $gallery[] = ['url' => asset('assets/images/toc-bedroom.jpg'), 'caption' => 'Bed Headboard & Slat Panel'];
+        } elseif (str_contains($room, 'office') || str_contains($room, 'kantor') || str_contains($room, 'work')) {
+            $gallery[] = ['url' => asset('assets/images/p-office-01.jpg'), 'caption' => 'Area Resepsionis & Ruang Tunggu'];
+            $gallery[] = ['url' => asset('assets/images/p-office-03.jpg'), 'caption' => 'Workstation & Ruang Kolaborasi'];
+        } elseif (str_contains($room, 'cafe') || str_contains($room, 'kafe') || str_contains($category, 'fb')) {
+            $gallery[] = ['url' => asset('assets/images/p-fnb-02.jpg'), 'caption' => 'Dining Seating & Bar Counter'];
+            $gallery[] = ['url' => asset('assets/images/p-fnb-03.jpg'), 'caption' => 'Detail Material & Industrial Lighting'];
+        } elseif (str_contains($room, 'bath') || str_contains($room, 'mandi')) {
+            $gallery[] = ['url' => asset('assets/images/statement.jpg'), 'caption' => 'Vanity Table & Wall Texture'];
+            $gallery[] = ['url' => asset('assets/images/service-03.jpg'), 'caption' => 'Sanitary Fixtures & Lighting'];
+        } elseif (str_contains($category, 'booth') || str_contains($room, 'booth')) {
+            $gallery[] = ['url' => asset('assets/images/p-booth-02.jpg'), 'caption' => 'Exhibition Display & Branding'];
+            $gallery[] = ['url' => asset('assets/images/p-booth-01.jpg'), 'caption' => 'Lighting & Modular Structure'];
+        } elseif (str_contains($category, 'apartment')) {
+            $gallery[] = ['url' => asset('assets/images/p-apartment-02.jpg'), 'caption' => 'Living Area & Compact Layout'];
+            $gallery[] = ['url' => asset('assets/images/p-apartment-03.jpg'), 'caption' => 'Master Bedroom & Wardrobe'];
+        } else {
+            $gallery[] = ['url' => asset('assets/images/service-01.jpg'), 'caption' => 'Detail Ruang Tamu & Partisi'];
+            $gallery[] = ['url' => asset('assets/images/hero-living.jpg'), 'caption' => 'Tata Ruang & Furnitur Kustom'];
+        }
+
+        return $gallery;
     }
 
     /**

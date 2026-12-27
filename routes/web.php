@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminCompanyProfileController;
 use App\Http\Controllers\Admin\AdminConsultationController;
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminEstimatorPricingController;
 use App\Http\Controllers\Admin\AdminPortfolioCategoryController;
 use App\Http\Controllers\Admin\AdminPortfolioController;
 use App\Http\Controllers\Admin\AdminServiceController;
@@ -42,6 +43,7 @@ Route::post('/consultation', [ConsultationController::class, 'store'])->name('co
 
 // Cost Estimator
 Route::get('/cost-estimator', [CostEstimatorController::class, 'index'])->name('estimator.index');
+Route::post('/cost-estimator/calculate', [CostEstimatorController::class, 'calculate'])->name('estimator.calculate');
 
 // AI Smart Cost Estimator (Rate limit 10/min)
 Route::get('/ai-estimator', [AIEstimatorController::class, 'index'])->name('ai-estimator.index');
@@ -49,9 +51,9 @@ Route::post('/ai-estimator/generate', [AIEstimatorController::class, 'generateEs
     ->middleware('throttle:10,1')
     ->name('ai-estimator.generate');
 
-// AI Portfolio Search (Rate limit 10/min)
+// AI Portfolio Search (Rate limit 60/min untuk mendukung klik filter & paginasi)
 Route::get('/ai-portfolio', [AIPortfolioController::class, 'index'])
-    ->middleware('throttle:10,1')
+    ->middleware('throttle:60,1')
     ->name('ai-portfolio.index');
 
 // Contact
@@ -79,6 +81,14 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified'])->group(
 
     // Services CRUD
     Route::resource('services', AdminServiceController::class)->except(['show']);
+
+    // Estimator Pricing & Components Management (SOW Engine)
+    Route::get('/estimator-pricing', [AdminEstimatorPricingController::class, 'index'])->name('estimator-pricing.index');
+    Route::get('/estimator-pricing/{service}/edit', [AdminEstimatorPricingController::class, 'edit'])->name('estimator-pricing.edit');
+    Route::put('/estimator-pricing/{service}', [AdminEstimatorPricingController::class, 'update'])->name('estimator-pricing.update');
+    Route::post('/estimator-pricing/{service}/components', [AdminEstimatorPricingController::class, 'storeComponent'])->name('estimator-pricing.components.store');
+    Route::put('/estimator-pricing/{service}/components/{component}', [AdminEstimatorPricingController::class, 'updateComponent'])->name('estimator-pricing.components.update');
+    Route::delete('/estimator-pricing/{service}/components/{component}', [AdminEstimatorPricingController::class, 'destroyComponent'])->name('estimator-pricing.components.destroy');
 
     // Portfolio Categories CRUD
     Route::resource('portfolio-categories', AdminPortfolioCategoryController::class)

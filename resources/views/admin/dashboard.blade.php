@@ -40,9 +40,10 @@
     </div>
 
     {{-- Stats Grid --}}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
         @foreach([
             ['Layanan', $stats['services'], 'fas fa-layer-group', 'text-[#b55b48]', 'bg-[#f5ecea]', 'border-[#eed0cb]', route('admin.services.index')],
+            ['Tarif Estimator', $stats['estimator_services'] ?? 6, 'fas fa-calculator', 'text-[#b55b48]', 'bg-[#f5ecea]', 'border-[#eed0cb]', route('admin.estimator-pricing.index')],
             ['Portofolio', $stats['portfolios'], 'fas fa-images', 'text-[#302c24]', 'bg-[#f2f0eb]', 'border-[#e0dad0]', route('admin.portfolio.index')],
             ['Konsultasi', $stats['consultations'], 'fas fa-comment-dots', 'text-[#2e6930]', 'bg-[#eef4ee]', 'border-[#cbe3cc]', route('admin.consultations.index')],
             ['Testimoni', $stats['testimonials'], 'fas fa-star', 'text-[#c28438]', 'bg-[#fcf5e8]', 'border-[#f0debe]', route('admin.testimonials.index')],

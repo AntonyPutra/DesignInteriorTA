@@ -15,6 +15,12 @@ return Application::configure(basePath: dirname(__DIR__))
         // Trust Cloudflare Tunnel and reverse proxies for HTTPS scheme & client IP
         $middleware->trustProxies(at: '*');
 
+        // Pengecualian CSRF untuk endpoint AJAX kalkulator & estimator
+        $middleware->validateCsrfTokens(except: [
+            'ai-estimator/generate',
+            'cost-estimator/calculate',
+        ]);
+
         // Middleware Aliases
         $middleware->alias([
             'api.bearer' => \App\Http\Middleware\VerifyApiBearerToken::class,

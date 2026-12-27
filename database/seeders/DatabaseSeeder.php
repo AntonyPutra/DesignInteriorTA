@@ -26,6 +26,8 @@ class DatabaseSeeder extends Seeder
             CompanyProfileSeeder::class,
             ServiceSeeder::class,
             PortfolioSeeder::class,
+            AlgorithmDummySeeder::class,
+            EstimatorPricingSeeder::class,
             TestimonialSeeder::class,
             ConsultationSeeder::class,
         ]);

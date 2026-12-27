@@ -80,7 +80,7 @@ PANDUAN KOMUNIKASI PRAMA:
         $url = $baseUrl . '/chat/completions';
 
         try {
-            $req = Http::timeout(120);
+            $req = Http::connectTimeout(3)->timeout(20);
             if (!empty($apiKey)) {
                 $req = $req->withToken($apiKey);
             }

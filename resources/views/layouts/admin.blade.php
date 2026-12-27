@@ -72,6 +72,7 @@
                     $navItems = [
                         ['Dashboard', 'admin.dashboard', 'fas fa-chart-pie'],
                         ['Layanan', 'admin.services.index', 'fas fa-layer-group'],
+                        ['Tarif & Estimator', 'admin.estimator-pricing.index', 'fas fa-calculator'],
                         ['Portofolio', 'admin.portfolio.index', 'fas fa-images'],
                         ['Kategori Portofolio', 'admin.portfolio-categories.index', 'fas fa-folder-tree'],
                         ['Konsultasi', 'admin.consultations.index', 'fas fa-comment-dots'],

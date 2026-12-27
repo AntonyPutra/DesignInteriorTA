@@ -18,6 +18,7 @@
     <div class="relative overflow-hidden aspect-[4/3] bg-[#24211d] shrink-0">
         <img src="{{ $imageUrl }}" alt="{{ $portfolio->title }} - {{ $projectType }}"
             loading="lazy"
+            onerror="this.onerror=null; this.src='/images/dummy/default.jpg';"
             class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
 
         {{-- Dark Gradient Overlay on Hover --}}

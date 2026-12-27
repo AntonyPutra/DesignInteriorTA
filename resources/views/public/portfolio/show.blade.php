@@ -12,6 +12,7 @@
     {{-- Background Image with Fallback --}}
     <img src="{{ $portfolio->image_url }}"
          alt="{{ $portfolio->title }}"
+         onerror="this.onerror=null; this.src='/images/dummy/default.jpg';"
          class="absolute inset-0 w-full h-full object-cover">
 
     {{-- Dark gradient overlay --}}
@@ -84,26 +85,41 @@
                 @endif
 
                 {{-- Gallery --}}
-                @if($portfolio->images->count())
+                @php
+                    $galleryImages = $portfolio->getGalleryImages();
+                @endphp
+                @if(count($galleryImages) > 0)
                 <div class="mt-12">
-                    <h3 class="font-display text-xl font-semibold mb-2"
-                        style="font-family: var(--serif); color: var(--text-heading);">
-                        Galeri Foto
-                    </h3>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-display text-xl font-semibold"
+                            style="font-family: var(--serif); color: var(--text-heading);">
+                            Galeri Foto Proyek
+                        </h3>
+                        <span class="text-xs px-2.5 py-1 rounded-full border"
+                              style="background-color: var(--card-bg); border-color: var(--line); color: var(--muted);">
+                            {{ count($galleryImages) }} Foto
+                        </span>
+                    </div>
                     <div class="w-8 h-0.5 mb-6" style="background-color: var(--accent);"></div>
 
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-                        @foreach($portfolio->images as $img)
+                        @foreach($galleryImages as $img)
                         <div class="group relative aspect-square rounded-xl overflow-hidden cursor-pointer border"
-                             onclick="openLightbox('{{ $img->image_url }}', '{{ addslashes($img->caption ?? $portfolio->title) }}')"
+                             onclick="openLightbox('{{ $img['url'] }}', '{{ addslashes($img['caption']) }}')"
                              style="background-color: var(--card-bg); border-color: var(--card-border);">
-                            <img src="{{ $img->image_url }}"
-                                 alt="{{ $img->caption ?? $portfolio->title }}"
+                            <img src="{{ $img['url'] }}"
+                                 alt="{{ $img['caption'] }}"
                                  loading="lazy"
+                                 onerror="this.onerror=null; this.src='/images/dummy/default.jpg';"
                                  class="w-full h-full object-cover transition-transform duration-400 group-hover:scale-110">
                             <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all duration-300 flex items-center justify-center">
                                 <i class="fas fa-expand-alt text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
                             </div>
+                            @if(!empty($img['caption']))
+                            <div class="absolute bottom-0 inset-x-0 p-2 text-[11px] text-white/90 truncate bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                                {{ $img['caption'] }}
+                            </div>
+                            @endif
                         </div>
                         @endforeach
                     </div>
@@ -141,13 +157,17 @@
 
                     {{-- Details --}}
                     <div class="divide-y" style="background: var(--card-bg); divide-color: var(--line);">
+                        @php
+                            $isClientConfidential = empty($portfolio->client_name) 
+                                || preg_match('/(?:nda|private|confidential|rahasia|dataset uji|anonym)/i', (string) $portfolio->client_name);
+                        @endphp
                         @foreach([
                             ['fas fa-tag',          'Kategori',     $portfolio->category?->name],
                             ['fas fa-tools',        'Jenis Proyek', $portfolio->project_type],
                             ['fas fa-door-open',    'Jenis Ruangan',$portfolio->room_type],
                             ['fas fa-paint-brush',  'Design Style', $portfolio->design_style],
                             ['fas fa-map-marker',   'Lokasi',       $portfolio->location],
-                            ['fas fa-user',         'Klien',        $portfolio->client_name],
+                            ['fas fa-user',         'Klien',        $isClientConfidential ? null : $portfolio->client_name],
                             ['fas fa-calendar',     'Tahun',        $portfolio->year],
                         ] as [$icon, $label, $value])
                         @if($value)

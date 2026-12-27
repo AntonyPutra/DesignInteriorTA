@@ -38,10 +38,12 @@ class PortfolioController extends Controller
             })
             ->firstOrFail();
 
-        // Portofolio terkait (sama kategori, beda slug)
+        // Portofolio terkait (sama kategori, eksak mengecualikan proyek aktif)
         $related = Portfolio::published()
             ->where('portfolio_category_id', $portfolio->portfolio_category_id)
             ->where('id', '!=', $portfolio->id)
+            ->with('category')
+            ->latest()
             ->take(3)
             ->get();
 

@@ -13,8 +13,9 @@ class AdminDashboardController extends Controller
     public function index()
     {
         $stats = [
-            'services'      => Service::count(),
-            'portfolios'    => Portfolio::count(),
+            'services'           => Service::count(),
+            'estimator_services' => \App\Models\EstimatorService::count(),
+            'portfolios'         => Portfolio::count(),
             'consultations' => Consultation::count(),
             'testimonials'  => Testimonial::count(),
         ];

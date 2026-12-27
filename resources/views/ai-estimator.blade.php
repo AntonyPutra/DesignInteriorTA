@@ -7,14 +7,14 @@
 
     {{-- Subpage Hero with Database Image & Gradient Blend --}}
     <x-subpage-hero title="AI Smart Cost Estimator" eyebrow="Kalkulator Cerdas Berbasis AI"
-        description="Ceritakan impian, ukuran, dan kebutuhan ruangan Anda secara bebas. AI studio kami akan membedah item pekerjaan, menghitung estimasi volume, dan menyusun draf RAB transparan."
+        description="Ceritakan impian, ukuran, dan kebutuhan ruangan Anda secara bebas. AI studio kami akan membedah parameter kebutuhan dan menyusun draf estimasi deterministik transparan."
         :breadcrumbs="['Cost Estimator' => route('estimator.index'), 'AI Smart Estimator' => '']" image-keyword="bedroom">
         {{-- Estimator Mode Switcher Tabs --}}
         <div class="inline-flex p-1.5 rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 shadow-lg">
             <a href="{{ route('estimator.index') }}"
                 class="px-4 py-2 rounded-xl text-xs font-semibold text-white/70 hover:text-white transition-all flex items-center gap-2">
                 <i class="fas fa-calculator text-xs"></i>
-                <span>Kalkulator Standar</span>
+                <span>Kalkulator Standar (SOW)</span>
             </a>
             <a href="{{ route('ai-estimator.index') }}"
                 class="px-4 py-2 rounded-xl text-xs font-semibold tracking-wide text-white transition-all shadow-md flex items-center gap-2"
@@ -44,13 +44,13 @@
                         </div>
                         <div>
                             <h2 class="text-white font-display font-semibold text-lg sm:text-xl tracking-wide leading-tight">
-                                Parameter &amp; Kebutuhan Ruang
+                                Parameter &amp; Kebutuhan Ruang via AI
                             </h2>
-                            <p class="text-[11px] text-white/60">Didukung oleh Sistem Estimasi AI 9Router Pratama Studio</p>
+                            <p class="text-[11px] text-white/60">Didukung oleh AI 9Router &amp; Mesin Hitung Deterministik Pratama Studio</p>
                         </div>
                     </div>
                     <span class="text-xs px-3 py-1 rounded-full text-amber-300 border border-amber-400/30 bg-amber-400/10 font-medium hidden sm:inline">
-                        Tarif Resmi Studio
+                        Standar SOW Resmi
                     </span>
                 </div>
 
@@ -69,161 +69,97 @@
                                 class="preset-chip text-left p-3 rounded-xl border transition-all hover:scale-[1.01] hover:border-[#b55b48] group"
                                 style="background-color: var(--paper); border-color: var(--line);"
                                 data-room="Master Bedroom" data-size="20" data-style="Japandi Modern"
-                                data-details="Master Bedroom ukuran 4x5 meter (20m²) di apartemen. Gaya Japandi Modern dengan sentuhan warm oak wood. Kebutuhan: wardrobe custom full plafon dengan sliding mirror door, bed frame ukuran 180x200 dengan headboard fabric linen, sepasang nakas gantung, meja rias minimalis, dan panel kisi-kisi kayu di dinding headboard.">
+                                data-details="Saya ingin renovasi kamar tidur utama ukuran 20 m2 gaya Japandi Modern dengan lemari pakaian full plafon, headboard kayu, dan meja rias. Butuh jasa desain juga.">
                                 <div class="flex items-center justify-between mb-1">
                                     <span class="font-semibold text-xs text-[var(--text-heading)] group-hover:text-[var(--accent)]">🛏️ Master Bedroom 20m²</span>
                                     <span class="text-[10px] text-[var(--muted)]">Japandi Modern</span>
                                 </div>
-                                <p class="text-[11px] line-clamp-1 text-[var(--text-lead)]">Wardrobe full plafon, bed frame 180x200, nakas, meja rias...</p>
+                                <p class="text-[11px] line-clamp-1 text-[var(--text-lead)]">Wardrobe full plafon, bed frame, nakas, meja rias...</p>
                             </button>
 
                             <button type="button"
                                 class="preset-chip text-left p-3 rounded-xl border transition-all hover:scale-[1.01] hover:border-[#b55b48] group"
                                 style="background-color: var(--paper); border-color: var(--line);"
-                                data-room="Kitchen Set & Pantry" data-size="9" data-style="Modern Minimalist"
-                                data-details="Kitchen Set bentuk L ukuran 3x3 meter (9m²) untuk rumah tinggal. Gaya Modern Minimalis dominan warna warm grey dan counter top granit hitam Nero Assoluto. Kebutuhan: kabinet atas full plafon bahan plywood HPL, kabinet bawah, rak piring tarik stainless, sink undermount hitam, backsplash subway tile glossy, dan instalasi hidden LED strip warm white.">
+                                data-room="Kitchen Set & Pantry" data-size="3.5" data-style="Modern Minimalist"
+                                data-details="Saya ingin membuat kitchen set dapur bersih sepanjang 3.5 meter lari grade standar. Butuh kabinet atas, kabinet bawah, top table solid surface, backsplash keramik subway, dan hidden LED strip.">
                                 <div class="flex items-center justify-between mb-1">
-                                    <span class="font-semibold text-xs text-[var(--text-heading)] group-hover:text-[var(--accent)]">🍳 Kitchen Set Minimalis L-Shape</span>
+                                    <span class="font-semibold text-xs text-[var(--text-heading)] group-hover:text-[var(--accent)]">🍳 Kitchen Set 3.5 Meter (m¹)</span>
                                     <span class="text-[10px] text-[var(--muted)]">Modern Minimalist</span>
                                 </div>
-                                <p class="text-[11px] line-clamp-1 text-[var(--text-lead)]">Kabinet HPL anti-rayap, granit counter, rak piring stainless...</p>
+                                <p class="text-[11px] line-clamp-1 text-[var(--text-lead)]">Kabinet atas &amp; bawah, top table granit, LED strip...</p>
                             </button>
 
                             <button type="button"
                                 class="preset-chip text-left p-3 rounded-xl border transition-all hover:scale-[1.01] hover:border-[#b55b48] group"
                                 style="background-color: var(--paper); border-color: var(--line);"
-                                data-room="Apartemen Studio" data-size="24" data-style="Modern Compact Luxury"
-                                data-details="Apartemen Studio 24m² full fit-out. Konsep Modern Compact Luxury untuk unit sewa premium. Kebutuhan: compact kitchen pantry, lemari pakaian 2 pintu menyatu dengan meja kerja, backdrop TV panel marmer sintetis dengan ambalan gantung, partisi kisi-kisi pemisah tempat tidur, dan queen bed frame dengan storage laci di bawah.">
+                                data-room="Full Interior" data-size="45" data-style="Modern Compact Luxury"
+                                data-details="Fit-out full interior rumah 45 m2 dengan lantai SPC dan plafon drop ceiling berlampu hangat grade premium.">
                                 <div class="flex items-center justify-between mb-1">
-                                    <span class="font-semibold text-xs text-[var(--text-heading)] group-hover:text-[var(--accent)]">🏢 Studio Apartment 24m²</span>
-                                    <span class="text-[10px] text-[var(--muted)]">Compact Luxury</span>
+                                    <span class="font-semibold text-xs text-[var(--text-heading)] group-hover:text-[var(--accent)]">🏢 Full Interior Rumah 45m²</span>
+                                    <span class="text-[10px] text-[var(--muted)]">Full Fit-out</span>
                                 </div>
-                                <p class="text-[11px] line-clamp-1 text-[var(--text-lead)]">Full fit-out, kitchen pantry, TV backdrop, bed storage...</p>
+                                <p class="text-[11px] line-clamp-1 text-[var(--text-lead)]">Lantai SPC, drop ceiling, living &amp; bedroom...</p>
                             </button>
 
                             <button type="button"
                                 class="preset-chip text-left p-3 rounded-xl border transition-all hover:scale-[1.01] hover:border-[#b55b48] group"
                                 style="background-color: var(--paper); border-color: var(--line);"
-                                data-room="Living & Dining Room" data-size="25" data-style="Modern Luxury"
-                                data-details="Living Room ukuran 5x5 meter (25m²). Gaya Modern Luxury mewah dan hangat. Kebutuhan: backdrop TV marmer gantung dengan ambient lighting, credenza bawah 3 meter finishing duco matte, partisi sekat ruangan minimalis kayu besi, dan penataan wall paneling aksen moulding halus.">
+                                data-room="Cafe / F&B / Komersial" data-size="30" data-style="Industrial Warm"
+                                data-details="Interior coffee shop ukuran 30 m2 tema industrial warm dengan meja bar counter barista dan built-in sofa booth seating.">
                                 <div class="flex items-center justify-between mb-1">
-                                    <span class="font-semibold text-xs text-[var(--text-heading)] group-hover:text-[var(--accent)]">🛋️ Ruang Keluarga / Living 25m²</span>
-                                    <span class="text-[10px] text-[var(--muted)]">Modern Luxury</span>
+                                    <span class="font-semibold text-xs text-[var(--text-heading)] group-hover:text-[var(--accent)]">☕ Cafe / Coffee Shop 30m²</span>
+                                    <span class="text-[10px] text-[var(--muted)]">Commercial F&B</span>
                                 </div>
-                                <p class="text-[11px] line-clamp-1 text-[var(--text-lead)]">Backdrop TV marmer, credenza gantung, kisi-kisi partisi...</p>
+                                <p class="text-[11px] line-clamp-1 text-[var(--text-lead)]">Bar counter barista, booth sofa seating...</p>
                             </button>
                         </div>
                     </div>
 
-                    {{-- Structured Parameter Inputs --}}
-                    <div class="mb-7 p-5 rounded-2xl border"
-                        style="background-color: var(--paper); border-color: var(--line);">
-                        <div class="text-xs font-bold uppercase tracking-wider mb-3.5 flex items-center justify-between"
-                            style="color: var(--text-heading);">
-                            <span class="flex items-center gap-1.5">
-                                <i class="fas fa-sliders-h" style="color: var(--accent);"></i>
-                                <span>Spesifikasi Ruangan:</span>
-                            </span>
-                            <span class="text-[11px] font-normal" style="color: var(--muted);">(Tersinkronisasi ke prompt)</span>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                            <div>
-                                <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-heading);"
-                                    for="param-room">Tipe Ruangan</label>
-                                <select id="param-room"
-                                    class="w-full text-xs rounded-xl p-3 border transition-colors focus:ring-2 focus:ring-[#b55b48]/30 focus:border-[#b55b48] focus:outline-none"
-                                    style="background-color: var(--card-bg); border-color: var(--line); color: var(--text-heading);">
-                                    <option value="">-- Pilih Tipe --</option>
-                                    <option value="Master Bedroom">Kamar Tidur Utama</option>
-                                    <option value="Kitchen Set & Pantry">Dapur / Kitchen Set</option>
-                                    <option value="Living & Dining Room">Ruang Keluarga &amp; Makan</option>
-                                    <option value="Apartemen Studio">Apartemen Studio</option>
-                                    <option value="Kantor / Workspace">Ruang Kerja / Kantor</option>
-                                    <option value="Cafe / F&B / Komersial">Cafe / Resto / F&amp;B</option>
-                                    <option value="Booth Pameran">Booth Pameran</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-heading);"
-                                    for="param-area">Luas Area (m²)</label>
-                                <div class="relative">
-                                    <input type="number" id="param-area" min="1" step="0.5" placeholder="Contoh: 20"
-                                        class="w-full text-xs rounded-xl p-3 pr-9 border transition-colors focus:ring-2 focus:ring-[#b55b48]/30 focus:border-[#b55b48] focus:outline-none"
-                                        style="background-color: var(--card-bg); border-color: var(--line); color: var(--text-heading);">
-                                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[var(--muted)]">m²</span>
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-heading);"
-                                    for="param-style">Gaya Desain</label>
-                                <select id="param-style"
-                                    class="w-full text-xs rounded-xl p-3 border transition-colors focus:ring-2 focus:ring-[#b55b48]/30 focus:border-[#b55b48] focus:outline-none"
-                                    style="background-color: var(--card-bg); border-color: var(--line); color: var(--text-heading);">
-                                    <option value="">-- Pilih Gaya --</option>
-                                    <option value="Modern Minimalist">Modern Minimalist</option>
-                                    <option value="Japandi Warm Wood">Japandi Warm Wood</option>
-                                    <option value="Modern Luxury Studio">Modern Luxury Studio</option>
-                                    <option value="Classic Contemporary">Classic Contemporary</option>
-                                    <option value="Industrial Modern">Industrial Modern</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-heading);"
-                                    for="param-budget">Finishing / Material</label>
-                                <select id="param-budget"
-                                    class="w-full text-xs rounded-xl p-3 border transition-colors focus:ring-2 focus:ring-[#b55b48]/30 focus:border-[#b55b48] focus:outline-none"
-                                    style="background-color: var(--card-bg); border-color: var(--line); color: var(--text-heading);">
-                                    <option value="Standar Plywood & HPL">Standar (Plywood &amp; HPL)</option>
-                                    <option value="Premium Duco & Marmer">Premium (Duco, Kaca, Granit)</option>
-                                    <option value="Luxury Custom High-End">Luxury (Solid Wood &amp; Marmer)</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- Form Submission --}}
-                    <form id="ai-estimator-form">
-                        @csrf
-                        <div class="mb-6">
-                            <label for="prompt" class="block text-xs font-bold uppercase tracking-wider mb-2"
-                                style="color: var(--text-heading);">
-                                Detail Kebutuhan &amp; Spesifikasi Perabot <span style="color: var(--accent);">*</span>
+                    {{-- AI Estimator Form --}}
+                    <form id="ai-estimator-form" class="space-y-6">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider mb-2 flex items-center justify-between"
+                                style="color: var(--text-heading);" for="prompt">
+                                <span class="flex items-center gap-1.5">
+                                    <i class="fas fa-pen-fancy" style="color: var(--accent);"></i>
+                                    <span>Ceritakan Rencana &amp; Kebutuhan Ruangan Anda:</span>
+                                </span>
+                                <span class="text-[10.5px] font-normal" style="color: var(--muted);">AI 9Router akan membedah parameter</span>
                             </label>
-                            <textarea id="prompt" name="prompt" rows="5" required
-                                class="w-full rounded-2xl text-sm transition-all p-4.5 focus:outline-none focus:ring-2 focus:ring-[#b55b48]/30 focus:border-[#b55b48] leading-relaxed border shadow-xs"
-                                style="background-color: var(--paper); border-color: var(--line); color: var(--text-heading);"
-                                placeholder="Jelaskan kebutuhan interior Anda, misalnya: Saya ingin membuat master bedroom 4x5 meter bergaya Japandi. Membutuhkan wardrobe pintu geser kaca cermin, bed frame 180x200 dengan storage laci, nakas kanan kiri gantung, meja rias minimalis, dan panel kisi-kisi kayu di headboard..."></textarea>
-                            <p class="text-[11px] mt-2 flex items-center gap-1.5" style="color: var(--muted);">
-                                <i class="fas fa-lightbulb text-amber-500"></i>
-                                <span>Tips: Sebutkan dimensi ruangan, jenis furniture, dan material yang diinginkan untuk estimasi yang semakin akurat.</span>
-                            </p>
+                            <textarea id="prompt" rows="4" required
+                                placeholder="Contoh: Saya ingin membuat kitchen set dapur bersih sepanjang 3.5 meter lari grade standar. Butuh kabinet atas dan bawah lengkap, top table solid surface, aksen lampu LED, serta jasa desain..."
+                                class="w-full text-xs sm:text-sm rounded-2xl p-4 border transition-colors focus:ring-2 focus:ring-[#b55b48]/30 focus:border-[#b55b48] focus:outline-none leading-relaxed"
+                                style="background-color: var(--paper); border-color: var(--line); color: var(--text-heading);"></textarea>
                         </div>
 
-                        <button type="submit" id="btn-generate"
-                            class="w-full py-4 rounded-2xl text-xs font-bold uppercase tracking-wider text-white transition-all hover:scale-[1.01] hover:opacity-95 flex justify-center items-center gap-2.5 shadow-lg shadow-[#b55b48]/25 cursor-pointer"
-                            style="background-color: var(--accent);">
-                            <i class="fas fa-magic text-amber-300"></i>
-                            <span>Analisis &amp; Hitung RAB via AI</span>
-                        </button>
+                        {{-- Submit Button --}}
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                            <div class="text-[11px] flex items-center gap-2" style="color: var(--muted);">
+                                <i class="fas fa-shield-alt text-emerald-600"></i>
+                                <span>Perhitungan akhir deterministik 100% konsisten sesuai SOW.</span>
+                            </div>
+
+                            <button type="submit" id="btn-generate"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl text-xs font-semibold uppercase tracking-wider text-white shadow-md transition-all duration-200 hover:opacity-90 cursor-pointer"
+                                style="background-color: var(--accent);">
+                                <i class="fas fa-magic text-amber-300"></i>
+                                <span>Analisis &amp; Hitung Estimasi</span>
+                            </button>
+                        </div>
                     </form>
                 </div>
             </div>
 
-            <!-- Loading State with Step Animations -->
-            <div id="loading-state" class="hidden text-center mt-12 mb-12 fade-up">
-                <div class="w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-5 border shadow-lg relative"
-                    style="background-color: var(--card-bg); border-color: var(--line);">
-                    <i class="fas fa-magic text-2xl text-amber-500 animate-spin"></i>
-                    <span class="absolute -top-1 -right-1 flex h-3 w-3">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#b55b48] opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-3 w-3 bg-[#b55b48]"></span>
-                    </span>
+            {{-- Loading State --}}
+            <div id="loading-state" class="hidden my-12 text-center py-12 rounded-3xl border"
+                style="background-color: var(--card-bg); border-color: var(--card-border);">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-full mb-4 animate-spin text-xl border-2 border-t-transparent"
+                     style="border-color: var(--accent); border-top-color: transparent;">
+                    <i class="fas fa-circle-notch text-lg" style="color: var(--accent);"></i>
                 </div>
-                <h3 class="font-display font-semibold text-2xl mb-2" style="color: var(--text-heading);" id="loading-heading">
-                    AI Studio Menganalisis Spesifikasi...
-                </h3>
-                <p class="text-xs max-w-md mx-auto leading-relaxed" style="color: var(--text-lead);" id="loading-desc">
-                    Membedah volume pekerjaan sipil, merinci unit furniture custom workshop, dan mengaplikasikan acuan tarif resmi studio.
+                <h3 class="font-display font-semibold text-lg" style="color: var(--text-heading);">Sedang Menganalisis Kebutuhan Ruang...</h3>
+                <p class="text-xs max-w-sm mx-auto mt-1" style="color: var(--muted);">
+                    AI sedang mengekstrak parameter dimensi, grade material, dan mencocokkan tarif resmi workshop Pratama Design Studio.
                 </p>
             </div>
 
@@ -235,7 +171,7 @@
                 <div class="px-7 sm:px-8 py-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 text-white"
                     style="background-color: var(--accent);">
                     <div>
-                        <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80 block mb-0.5">Draf Rencana Anggaran Biaya</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80 block mb-0.5">Draf Rencana Anggaran Biaya (SOW)</span>
                         <h2 class="font-display font-semibold text-2xl text-white flex items-center gap-2">
                             <i class="fas fa-file-invoice-dollar text-lg"></i>
                             <span>Estimasi RAB Interior</span>
@@ -250,16 +186,31 @@
                     </div>
                 </div>
 
-                <div class="p-6 sm:p-8 overflow-x-auto print:p-0">
-                    {{-- Print Letterhead --}}
-                    <div class="mb-6 hidden print:block text-center border-b pb-4">
-                        <h1 class="text-2xl font-bold font-display" style="color: var(--text-heading);">Pratama Design Studio</h1>
-                        <p class="text-xs" style="color: var(--muted);">PT Pratama Berkah Utama &bull; Interior &amp; Exterior Design and Build</p>
-                        <p class="text-[11px] text-[#777166] mt-1">Draf Estimasi Otomatis Rencana Anggaran Biaya (RAB)</p>
+                <div class="p-6 sm:p-8 overflow-x-auto print:p-0 space-y-6">
+
+                    {{-- Extracted Parameters Pill --}}
+                    <div class="p-4 rounded-2xl border text-xs grid grid-cols-2 sm:grid-cols-4 gap-3"
+                         style="background-color: var(--paper); border-color: var(--line);">
+                        <div>
+                            <span class="block text-[10px] uppercase font-bold" style="color: var(--muted);">Layanan Terpilih</span>
+                            <span id="res-service-name" class="font-semibold" style="color: var(--text-heading);">-</span>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] uppercase font-bold" style="color: var(--muted);">Dimensi Proyek</span>
+                            <span id="res-dimension" class="font-semibold font-mono" style="color: var(--text-heading);">-</span>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] uppercase font-bold" style="color: var(--muted);">Grade Material</span>
+                            <span id="res-grade" class="font-semibold" style="color: var(--accent);">-</span>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] uppercase font-bold" style="color: var(--muted);">Jasa Desain</span>
+                            <span id="res-design-fee" class="font-semibold" style="color: var(--text-heading);">-</span>
+                        </div>
                     </div>
 
                     {{-- Table of Work Items --}}
-                    <div class="rounded-2xl overflow-hidden border mb-6" style="border-color: var(--line);">
+                    <div class="rounded-2xl overflow-hidden border" style="border-color: var(--line);">
                         <table class="w-full text-xs sm:text-sm text-left">
                             <thead class="text-[10px] sm:text-[11px] uppercase tracking-wider"
                                 style="background-color: var(--paper); color: var(--text-heading);">
@@ -278,7 +229,12 @@
                             <tfoot>
                                 <tr class="font-bold border-t" style="background-color: var(--paper); border-color: var(--line);">
                                     <td colspan="5" class="px-5 py-4 text-right uppercase tracking-wider text-xs"
-                                        style="color: var(--text-heading);">Grand Total Estimasi RAB:</td>
+                                        style="color: var(--text-heading);">
+                                        Total Estimasi RAB:
+                                        <span class="block text-[10.5px] font-normal" style="color: var(--muted);">
+                                            Rentang Estimasi: <span id="rab-range-display" class="font-semibold text-stone-700">-</span>
+                                        </span>
+                                    </td>
                                     <td class="px-5 py-4 text-right font-display text-2xl sm:text-3xl font-bold"
                                         style="color: var(--accent);" id="rab-grand-total">Rp 0</td>
                                 </tr>
@@ -287,40 +243,57 @@
                     </div>
 
                     {{-- AI Designer Notes Card --}}
-                    <div class="p-5 rounded-2xl mb-6 border"
+                    <div class="p-5 rounded-2xl border"
                         style="background-color: var(--paper); border-color: var(--line);">
                         <div class="flex items-start gap-3.5">
                             <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-white"
                                  style="background-color: var(--accent);">
-                                <i class="fas fa-comment-dots text-xs"></i>
+                                <i class="fas fa-brain text-xs"></i>
                             </div>
                             <div>
                                 <h4 class="text-xs font-bold uppercase tracking-wider mb-1"
-                                    style="color: var(--text-heading);">Catatan &amp; Saran Arsitek AI:</h4>
+                                    style="color: var(--text-heading);">Analisis &amp; Saran Arsitek AI:</h4>
                                 <p class="text-xs leading-relaxed" style="color: var(--text-lead);" id="rab-catatan">-</p>
                             </div>
                         </div>
                     </div>
 
-                    <div class="text-[11px] text-center mb-8 leading-relaxed print:mt-12" style="color: var(--muted);">
-                        *Perhitungan di atas disimulasikan secara cerdas berdasarkan parameter tarif resmi company profile Pratama Design Studio.<br>
-                        Untuk gambar kerja arsitektur 2D/3D definitif, spesifikasi fisik HPL/Duco, dan kepastian jadwal, silakan konsultasikan gratis bersama tim kami.
+                    {{-- CATATAN PENTING (DISCLAIMER) RESMI PERSIS SESUAI LAMPIRAN A SOW --}}
+                    <div class="p-4 sm:p-5 rounded-2xl border text-xs leading-relaxed"
+                         style="background-color: rgba(181,91,72,0.06); border-color: rgba(181,91,72,0.25); color: var(--text-lead);">
+                        <div class="flex items-center gap-2 font-bold mb-1.5" style="color: var(--accent);">
+                            <i class="fas fa-exclamation-circle text-sm"></i>
+                            <span>Catatan Penting (Disclaimer Resmi):</span>
+                        </div>
+                        <p class="italic">
+                            "{{ \App\Services\EstimatorCalculationService::OFFICIAL_DISCLAIMER }}"
+                        </p>
                     </div>
 
-                    {{-- Next Step Actions --}}
-                    <div class="print:hidden flex flex-wrap justify-center items-center gap-3">
-                        <a id="btn-wa-consult" href="https://wa.me/6282213641995" target="_blank" rel="noopener noreferrer"
-                            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-xs font-semibold uppercase tracking-wider text-white transition-all hover:scale-105 shadow-md"
+                    {{-- Action Buttons --}}
+                    <div class="print:hidden flex flex-wrap justify-center items-center gap-3 pt-2">
+                        {{-- Tombol Salin Ringkasan WhatsApp (Lampiran B) --}}
+                        <button type="button" onclick="copyAiWhatsAppSummary()"
+                                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200 border cursor-pointer hover:bg-black/5"
+                                style="border-color: var(--accent); color: var(--accent); background-color: transparent;">
+                            <i class="fas fa-copy"></i>
+                            <span id="btn-copy-ai-wa">Salin Ringkasan WhatsApp (Lampiran B)</span>
+                        </button>
+
+                        {{-- Tombol Konsultasikan ke WhatsApp --}}
+                        <a id="btn-wa-consult" href="#" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white transition-all hover:scale-105 shadow-md"
                             style="background-color: #25D366;">
                             <i class="fab fa-whatsapp text-base"></i>
-                            <span>Konsultasikan RAB Ini ke WhatsApp</span>
+                            <span>Kirim Rincian ke WhatsApp</span>
                         </a>
 
-                        <a href="{{ route('consultation.create') }}"
-                            class="consult-button trigger-contact-modal inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-xs font-semibold uppercase tracking-wider text-white transition-all hover:scale-105 shadow-md"
-                            style="background-color: var(--accent);">
-                            <i class="fas fa-calendar-check text-xs"></i>
-                            <span>Form Survei &amp; Pre-Layout Gratis</span>
+                        {{-- Tombol Buka di Kalkulator Standar --}}
+                        <a id="btn-open-standard" href="{{ route('estimator.index') }}"
+                            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all hover:bg-black/5 border"
+                            style="border-color: var(--line); color: var(--text-heading); background-color: var(--paper);">
+                            <i class="fas fa-sliders-h text-xs"></i>
+                            <span>Kustomisasi di Kalkulator Standar</span>
                         </a>
                     </div>
                 </div>
@@ -328,42 +301,14 @@
         </div>
     </section>
 
-    {{-- Print Styles --}}
-    <style>
-        @media print {
-            body * {
-                visibility: hidden;
-            }
-            #result-section,
-            #result-section * {
-                visibility: visible;
-            }
-            #result-section {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-                box-shadow: none;
-                border: none;
-            }
-            .print\:hidden {
-                display: none !important;
-            }
-            .print\:block {
-                display: block !important;
-            }
-            .print\:p-0 {
-                padding: 0 !important;
-            }
-        }
-    </style>
-
 @endsection
 
 @section('scripts')
     <script>
+        let latestAiResult = null;
+
         function formatRp(angka) {
-            return 'Rp ' + parseInt(angka).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            return 'Rp ' + Math.round(angka).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
         }
 
         // Quick Presets Handler
@@ -371,48 +316,14 @@
             btn.addEventListener('click', function () {
                 const promptEl = document.getElementById('prompt');
                 promptEl.value = this.dataset.details;
-
-                if (this.dataset.room) document.getElementById('param-room').value = this.dataset.room;
-                if (this.dataset.size) document.getElementById('param-area').value = this.dataset.size;
-                if (this.dataset.style) document.getElementById('param-style').value = this.dataset.style;
-
                 promptEl.focus();
             });
         });
 
-        // Helper parameters auto-update prompt if user selects
-        function syncParamsToPrompt() {
-            const room = document.getElementById('param-room').value;
-            const area = document.getElementById('param-area').value;
-            const style = document.getElementById('param-style').value;
-            const promptEl = document.getElementById('prompt');
-
-            if (room || area || style) {
-                let composed = `Rencana desain/renovasi ${room || 'ruangan'}`;
-                if (area) composed += ` dengan luasan ${area} m²`;
-                if (style) composed += `, mengusung gaya desain ${style}.`;
-                composed += ' Kebutuhan item pekerjaan dan perabot custom: ';
-
-                if (!promptEl.value || promptEl.value.startsWith('Rencana desain/renovasi')) {
-                    promptEl.value = composed;
-                }
-            }
-        }
-
-        document.getElementById('param-room')?.addEventListener('change', syncParamsToPrompt);
-        document.getElementById('param-area')?.addEventListener('input', syncParamsToPrompt);
-        document.getElementById('param-style')?.addEventListener('change', syncParamsToPrompt);
-        document.getElementById('param-budget')?.addEventListener('change', syncParamsToPrompt);
-
         document.getElementById('ai-estimator-form').addEventListener('submit', async function (e) {
             e.preventDefault();
 
-            const room = document.getElementById('param-room')?.value || '';
-            const area = document.getElementById('param-area')?.value || '';
-            const style = document.getElementById('param-style')?.value || '';
-            const budget = document.getElementById('param-budget')?.value || '';
-            let promptText = document.getElementById('prompt').value.trim();
-
+            const promptText = document.getElementById('prompt').value.trim();
             const btn = document.getElementById('btn-generate');
             const loading = document.getElementById('loading-state');
             const resultSection = document.getElementById('result-section');
@@ -422,21 +333,8 @@
                 return;
             }
 
-            // Synthesize structured fields
-            let finalPrompt = promptText;
-            let specs = [];
-            if (room) specs.push('Ruangan: ' + room);
-            if (area) specs.push('Luas: ' + area + ' m²');
-            if (style) specs.push('Gaya: ' + style);
-            if (budget) specs.push('Finishing: ' + budget);
-            
-            if (specs.length > 0 && !finalPrompt.includes('[Spesifikasi:')) {
-                finalPrompt = `[Spesifikasi: ${specs.join(', ')}]\n` + finalPrompt;
-            }
-
-            // UI Changes
             btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Sedang Menganalisis RAB...';
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Sedang Menganalisis...';
             btn.classList.add('opacity-70');
             loading.classList.remove('hidden');
             resultSection.classList.add('hidden');
@@ -449,61 +347,84 @@
                         'Accept': 'application/json',
                         'X-CSRF-TOKEN': '{{ csrf_token() }}'
                     },
-                    body: JSON.stringify({ prompt: finalPrompt })
+                    body: JSON.stringify({ prompt: promptText })
                 });
 
-                const data = await response.json();
+                const res = await response.json();
 
-                if (!response.ok) {
-                    throw new Error(data.error || 'Terjadi kendala saat menghubungi AI Studio.');
+                if (!response.ok || !res.success) {
+                    throw new Error(res.error || 'Terjadi kendala saat menganalisis kebutuhan ruangan.');
                 }
+
+                latestAiResult = res.data;
+
+                // Render parameters pill
+                document.getElementById('res-service-name').textContent = latestAiResult.service.name;
+                const unitDisplay = latestAiResult.service.unit === 'm1' ? 'm¹' : 'm²';
+                document.getElementById('res-dimension').textContent = `${latestAiResult.parameters.dimension} ${unitDisplay}`;
+                document.getElementById('res-grade').textContent = latestAiResult.parameters.grade_label;
+                document.getElementById('res-design-fee').textContent = latestAiResult.parameters.include_design_fee ? 'Termasuk' : 'Tidak Termasuk';
 
                 // Populate Table
                 const tbody = document.getElementById('rab-table-body');
                 tbody.innerHTML = '';
 
-                if (data.data && data.data.items) {
-                    let i = 1;
-                    data.data.items.forEach(item => {
-                        tbody.innerHTML += `
-                            <tr class="transition-colors hover:bg-black/5 dark:hover:bg-white/5">
-                                <td class="px-5 py-3.5 border-b" style="border-color: var(--line); color: var(--muted);">${i++}</td>
-                                <td class="px-5 py-3.5 border-b font-medium" style="border-color: var(--line); color: var(--text-heading);">${item.nama_pekerjaan}</td>
-                                <td class="px-5 py-3.5 border-b text-center font-semibold" style="border-color: var(--line); color: var(--text-lead);">${item.volume}</td>
-                                <td class="px-5 py-3.5 border-b text-center" style="border-color: var(--line); color: var(--muted);">${item.satuan}</td>
-                                <td class="px-5 py-3.5 border-b text-right font-mono" style="border-color: var(--line); color: var(--text-lead);">${formatRp(item.harga_satuan)}</td>
-                                <td class="px-5 py-3.5 border-b text-right font-mono font-semibold" style="border-color: var(--line); color: var(--text-heading);">${formatRp(item.total)}</td>
-                            </tr>
-                        `;
-                    });
+                let i = 1;
+                latestAiResult.items.forEach(item => {
+                    tbody.innerHTML += `
+                        <tr class="transition-colors hover:bg-black/5 dark:hover:bg-white/5">
+                            <td class="px-5 py-3.5 border-b" style="border-color: var(--line); color: var(--muted);">${i++}</td>
+                            <td class="px-5 py-3.5 border-b" style="border-color: var(--line);">
+                                <span class="font-medium block" style="color: var(--text-heading);">${item.nama_pekerjaan}</span>
+                                <span class="text-[11px] block mt-0.5" style="color: var(--muted);">${item.keterangan || ''}</span>
+                            </td>
+                            <td class="px-5 py-3.5 border-b text-center font-semibold font-mono" style="border-color: var(--line); color: var(--text-lead);">${item.volume}</td>
+                            <td class="px-5 py-3.5 border-b text-center" style="border-color: var(--line); color: var(--muted);">${item.satuan}</td>
+                            <td class="px-5 py-3.5 border-b text-right font-mono" style="border-color: var(--line); color: var(--text-lead);">${formatRp(item.harga_satuan)}</td>
+                            <td class="px-5 py-3.5 border-b text-right font-mono font-semibold" style="border-color: var(--line); color: var(--text-heading);">${formatRp(item.total)}</td>
+                        </tr>
+                    `;
+                });
 
-                    const grandTotalFormatted = formatRp(data.data.grand_total);
-                    document.getElementById('rab-grand-total').textContent = grandTotalFormatted;
-                    document.getElementById('rab-catatan').textContent = data.data.catatan || 'Tidak ada catatan tambahan.';
+                document.getElementById('rab-grand-total').textContent = formatRp(latestAiResult.grand_total);
+                document.getElementById('rab-range-display').textContent = `${formatRp(latestAiResult.range_min)} – ${formatRp(latestAiResult.range_max)}`;
+                document.getElementById('rab-catatan').textContent = latestAiResult.catatan || 'Estimasi berhasil disimulasikan sesuai standar studio.';
 
-                    // Update prefilled WhatsApp consultation link
-                    const waBtn = document.getElementById('btn-wa-consult');
-                    if (waBtn) {
-                        const roomLabel = room || 'Interior';
-                        const waMsg = `Halo Pratama Design Studio, saya baru saja menyimulasikan estimasi AI untuk ${roomLabel} dengan draf total ${grandTotalFormatted}. Saya ingin mendiskusikan survei lokasi dan konsultasi konsep lebih lanjut.`;
-                        waBtn.href = `https://wa.me/6282213641995?text=${encodeURIComponent(waMsg)}`;
-                    }
-
-                    // Show Result
-                    resultSection.classList.remove('hidden');
-                    resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                } else {
-                    throw new Error('Format respon estimasi tidak dikenali.');
+                // Update WhatsApp links
+                const waBtn = document.getElementById('btn-wa-consult');
+                if (waBtn) {
+                    waBtn.href = `https://wa.me/6282213641995?text=${encodeURIComponent(latestAiResult.wa_message)}`;
                 }
+
+                // Update Open Standard Estimator Link
+                const stdBtn = document.getElementById('btn-open-standard');
+                if (stdBtn && latestAiResult.share_url) {
+                    stdBtn.href = latestAiResult.share_url;
+                }
+
+                resultSection.classList.remove('hidden');
+                resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
             } catch (error) {
                 alert(error.message);
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-magic text-amber-300"></i> Analisis &amp; Hitung RAB via AI';
+                btn.innerHTML = '<i class="fas fa-magic text-amber-300"></i> Analisis &amp; Hitung Estimasi';
                 btn.classList.remove('opacity-70');
                 loading.classList.add('hidden');
             }
         });
+
+        function copyAiWhatsAppSummary() {
+            if (!latestAiResult || !latestAiResult.wa_message) return;
+            navigator.clipboard.writeText(latestAiResult.wa_message).then(() => {
+                const btn = document.getElementById('btn-copy-ai-wa');
+                const orig = btn.textContent;
+                btn.textContent = '✓ Ringkasan WA Berhasil Disalin!';
+                setTimeout(() => btn.textContent = orig, 3000);
+            }).catch(() => {
+                prompt('Salin ringkasan pesan WhatsApp berikut:', latestAiResult.wa_message);
+            });
+        }
     </script>
 @endsection
