@@ -2,6 +2,9 @@
     'title',
     'eyebrow' => null,
     'description' => null,
+    'titleKey' => null,
+    'eyebrowKey' => null,
+    'descKey' => null,
     'breadcrumbs' => [],
     'image' => null,
     'imageKeyword' => null,
@@ -65,19 +68,21 @@
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-[0.2em] uppercase mb-3.5 border shadow-sm"
                  style="background-color: rgba(181, 91, 72, 0.22); color: #f7a696; border-color: rgba(181, 91, 72, 0.38);">
                 <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent);"></span>
-                {!! $eyebrow !!}
+                <span @if($eyebrowKey) data-i18n="{{ $eyebrowKey }}" @endif>{!! $eyebrow !!}</span>
             </div>
             @endif
 
             {{-- Title --}}
             <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-tight tracking-tight drop-shadow-sm"
-                style="font-family: var(--serif);">
+                style="font-family: var(--serif);"
+                @if($titleKey) data-i18n="{{ $titleKey }}" @endif>
                 {!! $title !!}
             </h1>
 
             {{-- Description --}}
             @if($description)
-            <p class="mt-4 text-sm sm:text-base leading-relaxed" style="color: rgba(255,255,255,0.85); text-shadow: 0 1px 3px rgba(0,0,0,0.4);">
+            <p class="mt-4 text-sm sm:text-base leading-relaxed" style="color: rgba(255,255,255,0.85); text-shadow: 0 1px 3px rgba(0,0,0,0.4);"
+               @if($descKey) data-i18n="{{ $descKey }}" @endif>
                 {{ $description }}
             </p>
             @endif

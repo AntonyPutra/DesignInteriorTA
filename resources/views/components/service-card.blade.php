@@ -34,12 +34,12 @@
 
         {{-- Name --}}
         <h3 class="font-semibold text-lg mb-2.5 leading-snug transition-colors duration-200 group-hover:text-[var(--accent)]"
-            style="font-family: var(--serif); font-size: 1.25rem; color: var(--text-heading);">
+            style="font-family: var(--serif); font-size: 1.25rem; color: var(--text-heading);" data-auto-i18n>
             {{ $service->name }}
         </h3>
 
         {{-- Description --}}
-        <p class="text-sm leading-relaxed mb-6 flex-1" style="color: var(--text-lead);">
+        <p class="text-sm leading-relaxed mb-6 flex-1" style="color: var(--text-lead);" data-auto-i18n>
             {{ Str::limit($service->description, 130) }}
         </p>
 
@@ -47,7 +47,7 @@
         <a href="{{ route('consultation.create') }}?service={{ $service->slug }}"
            class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider transition-all duration-200 group/link mt-auto"
            style="color: var(--accent);">
-            Konsultasi Layanan Ini
+            <span data-i18n="services.card_cta">Konsultasi Layanan Ini</span>
             <i class="fas fa-arrow-right text-[10px] transition-transform duration-200 group-hover/link:translate-x-1"></i>
         </a>
     </div>

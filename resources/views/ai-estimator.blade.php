@@ -6,21 +6,23 @@
 @section('content')
 
     {{-- Subpage Hero with Database Image & Gradient Blend --}}
-    <x-subpage-hero title="AI Smart Cost Estimator" eyebrow="Kalkulator Cerdas Berbasis AI"
+    <x-subpage-hero title="AI Smart Cost Estimator" title-key="ai_est.page_title" eyebrow="Kalkulator Cerdas Berbasis AI" eyebrow-key="ai_est.page_eyebrow"
         description="Ceritakan impian, ukuran, dan kebutuhan ruangan Anda secara bebas. AI studio kami akan membedah parameter kebutuhan dan menyusun draf estimasi deterministik transparan."
+        desc-key="ai_est.page_desc"
         :breadcrumbs="['Cost Estimator' => route('estimator.index'), 'AI Smart Estimator' => '']" image-keyword="bedroom">
         {{-- Estimator Mode Switcher Tabs --}}
-        <div class="inline-flex p-1.5 rounded-2xl bg-black/50 backdrop-blur-md border border-white/15 shadow-lg">
-            <a href="{{ route('estimator.index') }}"
-                class="px-4 py-2 rounded-xl text-xs font-semibold text-white/70 hover:text-white transition-all flex items-center gap-2">
-                <i class="fas fa-calculator text-xs"></i>
-                <span>Kalkulator Standar (SOW)</span>
+        <div class="est-mode-tabs">
+            <a href="{{ route('estimator.index') }}" class="est-mode-tab">
+                <i class="fas fa-calculator"></i>
+                <span data-i18n="est.tab_std">Kalkulator Standar (SOW)</span>
             </a>
-            <a href="{{ route('ai-estimator.index') }}"
-                class="px-4 py-2 rounded-xl text-xs font-semibold tracking-wide text-white transition-all shadow-md flex items-center gap-2"
-                style="background-color: var(--accent);">
-                <i class="fas fa-magic text-amber-300 text-xs"></i>
-                <span>AI Smart Estimator</span>
+            <a href="{{ route('ai-estimator.index') }}" class="est-mode-tab is-active">
+                <i class="fas fa-magic text-amber-300"></i>
+                <span data-i18n="est.tab_ai">AI Smart Estimator</span>
+            </a>
+            <a href="{{ route('ai-room-planner.index') }}" class="est-mode-tab">
+                <i class="fas fa-drafting-compass"></i>
+                <span data-i18n="planner.tab_planner">AI Room Planner</span>
             </a>
         </div>
     </x-subpage-hero>
@@ -393,7 +395,7 @@
                 // Update WhatsApp links
                 const waBtn = document.getElementById('btn-wa-consult');
                 if (waBtn) {
-                    waBtn.href = `https://wa.me/6282213641995?text=${encodeURIComponent(latestAiResult.wa_message)}`;
+                    waBtn.href = `https://wa.me/{{ $adminWa ?? "6282213641995" }}?text=${encodeURIComponent(latestAiResult.wa_message)}`;
                 }
 
                 // Update Open Standard Estimator Link

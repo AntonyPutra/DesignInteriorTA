@@ -60,6 +60,14 @@ class EstimatorService extends Model
     }
 
     /**
+     * Label satuan ringkas ('m¹' atau 'm²').
+     */
+    public function unitLabel(): string
+    {
+        return $this->unit === 'm1' ? 'm¹' : 'm²';
+    }
+
+    /**
      * Dapatkan harga dasar berdasarkan grade ('eco', 'standard', 'premium').
      */
     public function getBasePriceForGrade(string $grade): int

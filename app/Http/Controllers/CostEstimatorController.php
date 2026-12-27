@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CompanyProfile;
 use App\Models\EstimatorService;
 use App\Services\EstimatorCalculationService;
 use Illuminate\Http\Request;
@@ -22,7 +23,7 @@ class CostEstimatorController extends Controller
 
         $selectedAddons = [];
         if ($request->has('addons')) {
-            $selectedAddons = explode(',', (string) $request->get('addons'));
+            $selectedAddons = array_filter(explode(',', (string) $request->get('addons')), fn ($v) => $v !== '');
         } elseif ($activeService) {
             $selectedAddons = $activeService->components->where('is_default', true)->pluck('id')->toArray();
         }
@@ -38,6 +39,17 @@ class CostEstimatorController extends Controller
             );
         }
 
+        $adminWa = '6282213641995';
+        try {
+            $rawWa = CompanyProfile::getInstance()->whatsapp ?? '';
+            $digits = preg_replace('/[^0-9]/', '', $rawWa);
+            if (!empty($digits)) {
+                $adminWa = str_starts_with($digits, '0') ? '62' . substr($digits, 1) : $digits;
+            }
+        } catch (\Throwable $e) {
+            // fallback
+        }
+
         return view('public.estimator.index', compact(
             'services',
             'activeService',
@@ -45,7 +57,8 @@ class CostEstimatorController extends Controller
             'grade',
             'includeDesignFee',
             'selectedAddons',
-            'initialCalculation'
+            'initialCalculation',
+            'adminWa'
         ));
     }
 

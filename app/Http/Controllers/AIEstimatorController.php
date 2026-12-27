@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CompanyProfile;
 use App\Models\EstimatorService;
 use App\Services\EstimatorCalculationService;
 use Illuminate\Http\Request;
@@ -11,7 +12,19 @@ class AIEstimatorController extends Controller
     public function index()
     {
         $services = EstimatorService::active()->with('components')->get();
-        return view('ai-estimator', compact('services'));
+
+        $adminWa = '6282213641995';
+        try {
+            $rawWa = CompanyProfile::getInstance()->whatsapp ?? '';
+            $digits = preg_replace('/[^0-9]/', '', $rawWa);
+            if (!empty($digits)) {
+                $adminWa = str_starts_with($digits, '0') ? '62' . substr($digits, 1) : $digits;
+            }
+        } catch (\Throwable $e) {
+            // fallback
+        }
+
+        return view('ai-estimator', compact('services', 'adminWa'));
     }
 
     /**

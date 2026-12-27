@@ -18,6 +18,7 @@ class Portfolio extends Model
         'title',
         'slug',
         'client_name',
+        'hide_client_name',
         'location',
         'project_type',
         'room_type',
@@ -28,6 +29,10 @@ class Portfolio extends Model
         'status',
     ];
 
+    protected $casts = [
+        'hide_client_name' => 'boolean',
+    ];
+
     /**
      * Otomatis sertakan atribut ini ke JSON / API.
      */
@@ -35,6 +40,18 @@ class Portfolio extends Model
         'image_url',
     ];
 
+    /**
+     * Nama klien untuk tampilan publik: null jika kosong, atau disensor '***' jika privasi NDA diaktifkan.
+     */
+    public function getPublicClientNameAttribute(): ?string
+    {
+        $name = trim((string) ($this->client_name ?? ''));
+        if ($name === '') {
+            return null;
+        }
+
+        return $this->hide_client_name ? '***' : $name;
+    }
     protected static function booted(): void
     {
         static::creating(function (Portfolio $portfolio) {
@@ -145,7 +162,6 @@ class Portfolio extends Model
             ])->toArray();
         }
 
-        // Jika tidak ada gambar galeri tambahan di database, sediakan variasi gambar lokal yang relevan
         $room = strtolower((string) $this->room_type);
         $category = strtolower((string) ($this->category?->slug ?? ''));
 

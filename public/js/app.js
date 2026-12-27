@@ -13,8 +13,7 @@
 
   let ticking = false;
 
-  const introSection = document.querySelector('#introduction');
-  const tocSection = document.querySelector('#toc');
+  const aboutSection = document.querySelector('#about');
   const desktopNavLinks = document.querySelectorAll('.desktop-nav a');
   const sections = Array.from(desktopNavLinks).map(link => {
     const targetId = link.getAttribute('href');
@@ -31,18 +30,17 @@
   const syncHeaderVisibility = () => {
     if (!siteHeader) return;
 
-    // On subpages (no .hero section), header is always visible
-    if (!hero) {
+    // Subpages always display the header
+    if (siteHeader.classList.contains('is-subpage') || !hero) {
       siteHeader.classList.add('is-visible');
       siteHeader.classList.remove('is-hidden');
       return;
     }
 
     const currentScrollY = window.scrollY;
-    // Navbar only appears once user reaches Table of Contents (#toc) or past hero
-    const triggerSection = tocSection || introSection;
-    const triggerOffset = triggerSection ? triggerSection.offsetTop : window.innerHeight * 0.7;
-    const threshold = triggerOffset - 80;
+    // Navbar appears when user reaches About Us (#about)
+    const triggerOffset = aboutSection ? aboutSection.offsetTop : (hero ? hero.offsetHeight : window.innerHeight);
+    const threshold = Math.max(triggerOffset - 120, 100);
 
     if (currentScrollY >= threshold) {
       siteHeader.classList.add('is-visible');
@@ -107,7 +105,7 @@
   };
 
   /* ── Page-load: staggered entrance when grid scrolls into view ── */
-  const portfolioGrid = document.querySelector('#portfolioGrid');
+  const portfolioGrid = document.querySelector('#portfolioGrid, #portfolioGalleryGrid');
 
   if (portfolioGrid && 'IntersectionObserver' in window) {
     const gridObserver = new IntersectionObserver((entries, obs) => {
@@ -191,6 +189,28 @@
     }
   });
 
+  /* ── Modal File Upload Label Sync ── */
+  document.querySelectorAll('.modal-file-upload input[type="file"]').forEach((fileInput) => {
+    const wrapper = fileInput.closest('.modal-file-upload');
+    const titleEl = wrapper?.querySelector('.modal-file-title');
+    const defaultTitle = titleEl?.textContent || 'Pilih foto inspirasi, denah, atau sketsa';
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files && fileInput.files[0]) {
+        const f = fileInput.files[0];
+        const sizeMB = (f.size / (1024 * 1024)).toFixed(2);
+        if (titleEl) titleEl.textContent = `${f.name} (${sizeMB} MB)`;
+        wrapper?.classList.add('has-file');
+      } else {
+        if (titleEl) titleEl.textContent = defaultTitle;
+        wrapper?.classList.remove('has-file');
+      }
+    });
+    fileInput.closest('form')?.addEventListener('reset', () => {
+      if (titleEl) titleEl.textContent = defaultTitle;
+      wrapper?.classList.remove('has-file');
+    });
+  });
+
   contactForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const submitBtn = contactForm.querySelector('.btn-modal-submit');
@@ -212,6 +232,9 @@
       });
       const data = await response.json();
       if (response.ok && data.success) {
+        if (data.whatsapp_link && !data.whatsapp_sent_auto) {
+          window.open(data.whatsapp_link, '_blank', 'noopener,noreferrer');
+        }
         if (formSuccessToast) {
           formSuccessToast.hidden = false;
           formSuccessToast.innerHTML = `
@@ -220,8 +243,8 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                 <strong style="font-size:14px;">Berhasil Terkirim! Tiket: #${data.ticket_code}</strong>
               </div>
-              <p style="margin:0; font-size:12px; opacity:0.95; line-height:1.5;">Permintaan konsultasi Anda telah tersimpan di sistem Pratama Design Studio. Tim desainer kami akan segera menghubungi WhatsApp Anda.</p>
-              ${data.whatsapp_link ? `<a href="${data.whatsapp_link}" target="_blank" style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; font-weight:600; color:#fff; text-decoration:underline;">Chat Langsung via WhatsApp &rarr;</a>` : ''}
+              <p style="margin:0; font-size:12px; opacity:0.95; line-height:1.5;">Permintaan konsultasi Anda telah tersimpan di sistem Pratama Design Studio. Detail proyek juga diteruskan ke WhatsApp admin kami.</p>
+              ${data.whatsapp_link ? `<a href="${data.whatsapp_link}" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; margin-top:4px; font-weight:600; color:#fff; text-decoration:underline;">Kirim / Chat Langsung via WhatsApp &rarr;</a>` : ''}
             </div>
           `;
           if (submitBtn) submitBtn.style.display = 'none';
@@ -253,14 +276,16 @@
     }
   });
 
-  /* ── Back to Top Button ── */
+  /* ── Back to Top Button & Chatbot Scroll Reveal ── */
   const backToTopBtn = document.querySelector('#backToTop');
+  const chatbotWidget = document.querySelector('#pramaChatbotWidget');
   const syncBackToTop = () => {
-    if (!backToTopBtn) return;
-    if (window.scrollY > 400) {
-      backToTopBtn.classList.add('is-visible');
-    } else {
-      backToTopBtn.classList.remove('is-visible');
+    const isScrolled = window.scrollY > 400;
+    if (backToTopBtn) {
+      backToTopBtn.classList.toggle('is-visible', isScrolled);
+    }
+    if (chatbotWidget) {
+      chatbotWidget.classList.toggle('is-visible', isScrolled);
     }
   };
 
@@ -405,60 +430,10 @@
     }
   };
 
-  /* ── Section Scroll Transitions (Fade-In on Approach, Fade-Out on Scroll Down) ── */
-  const introBar = introSection?.querySelector('.intro-bar');
-  const introPhoto = introSection?.querySelector('.intro-photo');
-  const introElements = [introBar, introPhoto].filter(Boolean);
-
-  const tocHeader = tocSection?.querySelector('.toc-header');
-  const tocBody = tocSection?.querySelector('.toc-body');
-  const tocElements = [tocHeader, tocBody].filter(Boolean);
-
-  const applySectionScrollTransition = (sectionEl, elements) => {
-    if (!sectionEl || !elements || !elements.length) return;
-    const rect = sectionEl.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const height = rect.height || vh;
-
-    // 1. Entering from bottom (Fade IN)
-    const enterRange = vh * 0.7;
-    const enterProgress = Math.min(Math.max((vh - rect.top) / enterRange, 0), 1);
-
-    // 2. Leaving out top (Fade OUT when scrolling further down past section)
-    const exitRange = Math.max(height * 0.55, vh * 0.55);
-    const exitProgress = rect.top < 0 ? Math.min(Math.max((-rect.top) / exitRange, 0), 1) : 0;
-
-    elements.forEach((el, index) => {
-      if (!el) return;
-      const stagger = index * 0.08;
-
-      let elIn = Math.min(Math.max((enterProgress - stagger) / (1 - stagger || 1), 0), 1);
-      let elOut = Math.min(Math.max((exitProgress - stagger * 0.4) / (1 - stagger * 0.4 || 1), 0), 1);
-
-      let opacity = 1;
-      let translateY = 0;
-
-      if (elOut > 0) {
-        // Fading OUT upwards as user scrolls down past section
-        opacity = 1 - elOut;
-        translateY = -(elOut * 32);
-      } else {
-        // Fading IN upwards as user scrolls into section
-        opacity = elIn;
-        translateY = (1 - elIn) * 32;
-      }
-
-      el.style.opacity = Math.max(0, Math.min(1, opacity)).toFixed(3);
-      el.style.transform = `translateY(${translateY.toFixed(1)}px)`;
-    });
-  };
-
   const onScroll = () => {
     handleScroll();
     syncBackToTop();
     updateHeroScrollEffects();
-    applySectionScrollTransition(introSection, introElements);
-    applySectionScrollTransition(tocSection, tocElements);
   };
 
   onScroll();

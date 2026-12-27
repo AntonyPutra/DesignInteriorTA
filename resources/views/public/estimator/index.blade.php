@@ -8,21 +8,27 @@
 {{-- Subpage Hero --}}
 <x-subpage-hero
     title="Cost Estimator"
+    title-key="est.page_title"
     eyebrow="Kalkulator Biaya Proyek Deterministik"
+    eyebrow-key="est.page_eyebrow"
     description="Hitung estimasi awal biaya desain interior & fit-out secara instan dan transparan sesuai standar tarif workshop Pratama Design Studio."
+    desc-key="est.page_desc"
     :breadcrumbs="['Cost Estimator' => '']"
     image-keyword="living"
 >
     {{-- Estimator Mode Switcher Tabs --}}
-    <div class="inline-flex p-1 rounded-xl bg-black/40 backdrop-blur-md border border-white/15">
-        <a href="{{ route('estimator.index') }}"
-           class="px-4 py-2 rounded-lg text-xs font-semibold tracking-wide text-white transition-all shadow-sm"
-           style="background-color: var(--accent);">
-            <i class="fas fa-calculator mr-1.5"></i> Kalkulator Standar (SOW)
+    <div class="est-mode-tabs">
+        <a href="{{ route('estimator.index') }}" class="est-mode-tab is-active">
+            <i class="fas fa-calculator"></i>
+            <span data-i18n="est.tab_std">Kalkulator Standar (SOW)</span>
         </a>
-        <a href="{{ route('ai-estimator.index') }}"
-           class="px-4 py-2 rounded-lg text-xs font-medium text-gray-300 hover:text-white transition-all">
-            <i class="fas fa-magic mr-1.5 text-amber-300"></i> AI Smart Estimator
+        <a href="{{ route('ai-estimator.index') }}" class="est-mode-tab">
+            <i class="fas fa-magic text-amber-300"></i>
+            <span data-i18n="est.tab_ai">AI Smart Estimator</span>
+        </a>
+        <a href="{{ route('ai-room-planner.index') }}" class="est-mode-tab">
+            <i class="fas fa-drafting-compass"></i>
+            <span data-i18n="planner.tab_planner">AI Room Planner</span>
         </a>
     </div>
 </x-subpage-hero>
@@ -594,7 +600,7 @@
 
         const btnWa = document.getElementById('btn-wa-direct');
         if (btnWa) {
-            btnWa.href = `https://wa.me/6282213641995?text=${encodeURIComponent(waText)}`;
+            btnWa.href = `https://wa.me/{{ $adminWa ?? "6282213641995" }}?text=${encodeURIComponent(waText)}`;
         }
     }
 
