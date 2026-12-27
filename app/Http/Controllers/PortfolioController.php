@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Portfolio;
 use App\Models\PortfolioCategory;
+use App\Services\PortfolioSearchService;
 use Illuminate\Http\Request;
 
 class PortfolioController extends Controller
@@ -26,12 +27,12 @@ class PortfolioController extends Controller
             });
         }
 
-        $portfolios = $query->paginate(6)->withQueryString();
+        $portfolios = $query->paginate(9)->withQueryString();
 
         return view('public.portfolio.index', compact('categories', 'portfolios', 'activeCategory'));
     }
 
-    public function show(string $slug)
+    public function show(string $slug, PortfolioSearchService $searchService)
     {
         $portfolio = Portfolio::with(['category', 'images'])
             ->where('status', 'published')
@@ -41,16 +42,8 @@ class PortfolioController extends Controller
             })
             ->firstOrFail();
 
-        // Portofolio terkait (exact match kategori yang sama, proyek terbaru, beda id)
-        $related = $portfolio->portfolio_category_id
-            ? Portfolio::published()
-                ->with('category')
-                ->where('portfolio_category_id', $portfolio->portfolio_category_id)
-                ->where('id', '!=', $portfolio->id)
-                ->latest()
-                ->take(3)
-                ->get()
-            : collect();
+        // Portofolio terkait berbasis kemiripan semantik (exact match kategori, beda id, top 3)
+        $related = $searchService->findRelated($portfolio, 3);
 
         return view('public.portfolio.show', compact('portfolio', 'related'));
     }

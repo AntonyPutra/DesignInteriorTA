@@ -37,9 +37,13 @@
         <div class="absolute inset-0"
              style="background: radial-gradient(circle at 85% 25%, rgba(181, 91, 72, 0.22) 0%, transparent 65%);"></div>
 
-        {{-- 4. Architectural grid line accent pattern --}}
-        <div class="absolute inset-0 opacity-[0.03]"
-             style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\' fill-rule=\'evenodd\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        {{-- 4. Architectural grid line accent pattern + blueprint motif --}}
+        <div class="absolute inset-0 opacity-[0.14]"
+             style="background-image: url(&quot;data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='0.6'%3E%3Cpath d='M80 0H0v80' stroke-opacity='0.35'/%3E%3Cpath d='M0 40h80M40 0v80' stroke-opacity='0.14' stroke-dasharray='3 3'/%3E%3Ccircle cx='40' cy='40' r='1.2' fill='%23d4b499' fill-opacity='0.45' stroke='none'/%3E%3C/g%3E%3C/svg%3E&quot;);"></div>
+
+        {{-- 5. Subtle floorplan accent on right --}}
+        <div class="absolute right-0 top-1/2 -translate-y-1/2 w-[420px] h-full opacity-[0.18]"
+             style="background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 400 320' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='40' y='30' width='320' height='260' stroke='%23d4b499' stroke-width='1' stroke-dasharray='4 4'/%3E%3Crect x='80' y='65' width='150' height='110' stroke='%23b55b48' stroke-width='1.4'/%3E%3Crect x='230' y='65' width='90' height='190' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1'/%3E%3Cpath d='M80 175h150v80H80z' stroke='%23ffffff' stroke-opacity='0.35' stroke-width='1'/%3E%3Cpath d='M230 140c-28 0-50 22-50 50h50' stroke='%23b55b48' stroke-width='1.2'/%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: right center; background-size: contain;"></div>
 
         {{-- 5. Backdrop blur layer --}}
         <div class="absolute inset-0 backdrop-blur-[2px]"></div>

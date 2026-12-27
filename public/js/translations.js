@@ -978,6 +978,20 @@
       }
     }
 
+    // Update inline bilingual attributes (data-lang-id / data-lang-en)
+    var bilingualEls = document.querySelectorAll('[data-lang-id][data-lang-en]');
+    for (var bi = 0; bi < bilingualEls.length; bi++) {
+      var bEl = bilingualEls[bi];
+      var bText = bEl.getAttribute('data-lang-' + activeLang);
+      if (bText !== null && bText !== '') {
+        if (bEl.hasAttribute('data-lang-html')) {
+          bEl.innerHTML = bText;
+        } else {
+          bEl.textContent = bText;
+        }
+      }
+    }
+
     // Update input placeholders
     var phEls = document.querySelectorAll('[data-i18n-placeholder]');
     for (var j = 0; j < phEls.length; j++) {

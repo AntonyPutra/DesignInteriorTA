@@ -16,6 +16,7 @@ class Portfolio extends Model
     protected $fillable = [
         'portfolio_category_id',
         'title',
+        'title_en',
         'slug',
         'client_name',
         'hide_client_name',
@@ -24,14 +25,67 @@ class Portfolio extends Model
         'room_type',
         'design_style',
         'description',
+        'description_en',
         'year',
         'main_image',
         'status',
+        'embedding_vector',
+    ];
+
+    protected $hidden = [
+        'embedding_vector',
     ];
 
     protected $casts = [
         'hide_client_name' => 'boolean',
+        'embedding_vector' => 'array',
     ];
+
+    /**
+     * Kembalikan judul portofolio sesuai bahasa aktif (fallback ke bahasa default jika kosong).
+     */
+    public function localizedTitle(?string $locale = null): string
+    {
+        $lang = $locale ?? app()->getLocale();
+        if ($lang === 'en' && is_string($this->title_en) && trim($this->title_en) !== '') {
+            return $this->title_en;
+        }
+
+        return (string) $this->title;
+    }
+
+    /**
+     * Kembalikan deskripsi portofolio sesuai bahasa aktif (fallback ke bahasa default jika kosong).
+     */
+    public function localizedDescription(?string $locale = null): ?string
+    {
+        $lang = $locale ?? app()->getLocale();
+        if ($lang === 'en' && is_string($this->description_en) && trim($this->description_en) !== '') {
+            return $this->description_en;
+        }
+
+        return $this->description;
+    }
+
+    /**
+     * Gabungkan metadata tekstual portofolio (ID + EN) untuk ekstraksi embedding & pencarian semantik.
+     */
+    public function buildSearchableText(): string
+    {
+        $parts = array_filter([
+            $this->title,
+            $this->title_en,
+            optional($this->category)->name,
+            $this->design_style,
+            $this->room_type,
+            $this->project_type,
+            $this->location,
+            $this->description,
+            $this->description_en,
+        ], fn ($value) => is_string($value) && trim($value) !== '');
+
+        return implode(' ', $parts);
+    }
 
     /**
      * Otomatis sertakan atribut ini ke JSON / API.

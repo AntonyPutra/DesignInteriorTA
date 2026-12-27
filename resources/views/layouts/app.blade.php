@@ -220,6 +220,20 @@
                 }
             }
 
+            // Update inline bilingual attributes (data-lang-id / data-lang-en)
+            var bilingualEls = document.querySelectorAll('[data-lang-id][data-lang-en]');
+            for (var bi = 0; bi < bilingualEls.length; bi++) {
+                var bEl = bilingualEls[bi];
+                var bText = bEl.getAttribute('data-lang-' + lang);
+                if (bText !== null && bText !== '') {
+                    if (bEl.hasAttribute('data-lang-html')) {
+                        bEl.innerHTML = bText;
+                    } else {
+                        bEl.textContent = bText;
+                    }
+                }
+            }
+
             // Update button visual state
             var btns = document.querySelectorAll('.lang-toggle-btn');
             for (var b = 0; b < btns.length; b++) {

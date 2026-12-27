@@ -6,35 +6,35 @@
       : asset('assets/images/logo-mark.png') . '?v=3';
 @endphp
 <header class="site-header {{ !request()->routeIs('home') ? 'is-subpage is-visible' : '' }}" id="top">
-  <a class="brand" href="{{ route('home') }}" aria-label="{{ $navBrandName }}">
+  <a class="brand shrink-0" href="{{ route('home') }}" aria-label="{{ $navBrandName }}">
     <span class="brand-icon">
       <img src="{{ $navLogoUrl }}"
         onerror="this.onerror=null; this.src='/assets/images/logo-mark.png?v=3';"
         alt="{{ $navBrandName }}"
-        class="h-9 md:h-10 w-auto object-contain block">
+        class="h-8 md:h-9 w-auto object-contain block">
     </span>
     <span class="brand-copy">
-      <span class="brand-word">{{ $navBrandName }}</span>
-      <span class="brand-subtitle">Interior Design &amp; Build</span>
+      <span class="brand-word whitespace-nowrap">{{ $navBrandName }}</span>
+      <span class="brand-subtitle whitespace-nowrap">Interior Design &amp; Build</span>
     </span>
   </a>
 
-  <nav class="desktop-nav" aria-label="Main navigation">
-    <a class="{{ request()->routeIs('home') ? 'active' : '' }}"
+  <nav class="desktop-nav flex items-center gap-4 xl:gap-5" aria-label="Main navigation">
+    <a class="whitespace-nowrap text-[13px] {{ request()->routeIs('home') ? 'active' : '' }}"
       href="{{ route('home') }}" data-i18n="nav.home">Home</a>
-    <a class="{{ request()->routeIs('about') ? 'active' : '' }}"
+    <a class="whitespace-nowrap text-[13px] {{ request()->routeIs('about') ? 'active' : '' }}"
       href="{{ route('about') }}" data-i18n="nav.about">About</a>
-    <a class="{{ request()->routeIs('services.*') ? 'active' : '' }}"
+    <a class="whitespace-nowrap text-[13px] {{ request()->routeIs('services.*') ? 'active' : '' }}"
       href="{{ route('services.index') }}" data-i18n="nav.services">Services</a>
-    <a class="{{ request()->routeIs('portfolio.*') ? 'active' : '' }}"
+    <a class="whitespace-nowrap text-[13px] {{ request()->routeIs('portfolio.*') ? 'active' : '' }}"
       href="{{ route('portfolio.index') }}" data-i18n="nav.portfolio">Portfolio</a>
-    <a class="{{ request()->routeIs('ai-portfolio.*') ? 'active' : '' }}" href="{{ route('ai-portfolio.index') }}" data-i18n="nav.ai_search">Cari AI</a>
+    <a class="whitespace-nowrap text-[13px] {{ request()->routeIs('ai-portfolio.*') ? 'active' : '' }}" href="{{ route('ai-portfolio.index') }}" data-i18n="nav.ai_search">Cari AI</a>
 
     {{-- Estimator Dropdown for compact 13" laptop viewports --}}
-    <div class="nav-dropdown-wrapper relative group" x-data="{ open: false }" @mouseenter="open = true"
+    <div class="nav-dropdown-wrapper relative group shrink-0" x-data="{ open: false }" @mouseenter="open = true"
       @mouseleave="open = false">
       <button type="button" @click="open = !open"
-        class="nav-dropdown-trigger flex items-center gap-1.5 transition-colors cursor-pointer {{ request()->routeIs('estimator.*') || request()->routeIs('ai-estimator.*') || request()->routeIs('ai-room-planner.*') ? 'active font-semibold' : '' }}"
+        class="nav-dropdown-trigger whitespace-nowrap text-[13px] flex items-center gap-1 transition-colors cursor-pointer {{ request()->routeIs('estimator.*') || request()->routeIs('ai-estimator.*') || request()->routeIs('ai-room-planner.*') ? 'active font-semibold' : '' }}"
         :class="{ 'active': open }" aria-haspopup="true" :aria-expanded="open">
         <span data-i18n="nav.estimator">Estimator</span>
         <svg class="w-3.5 h-3.5 transition-transform duration-200 opacity-70 group-hover:opacity-100"
@@ -89,13 +89,13 @@
       </div>
     </div>
 
-    <a class="{{ request()->routeIs('contact') ? 'active' : '' }}"
+    <a class="whitespace-nowrap text-[13px] {{ request()->routeIs('contact') ? 'active' : '' }}"
       href="{{ route('contact') }}" data-i18n="nav.contact">Contact</a>
   </nav>
 
-  <div class="header-actions">
+  <div class="header-actions flex items-center shrink-0 gap-2.5">
     {{-- Language Switcher (ID / EN) --}}
-    <button class="lang-toggle-btn" id="langToggle" onclick="window.toggleLanguage && window.toggleLanguage()"
+    <button class="lang-toggle-btn whitespace-nowrap shrink-0" id="langToggle" onclick="window.toggleLanguage && window.toggleLanguage()"
       type="button" role="switch" aria-checked="false" aria-label="Ganti Bahasa (ID / EN)"
       title="Ubah Bahasa (ID / EN)">
       <span class="lang-slider" aria-hidden="true"></span>
@@ -126,8 +126,8 @@
       </svg>
     </button>
 
-    <a class="consult-button trigger-contact-modal" href="{{ route('consultation.create') }}">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <a class="consult-button trigger-contact-modal whitespace-nowrap shrink-0" href="{{ route('consultation.create') }}">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path
           d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM9 11H7V9H9V11ZM13 11H11V9H13V11ZM17 11H15V9H17V11Z" />
       </svg>

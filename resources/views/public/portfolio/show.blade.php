@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', $portfolio->title . ' — Portfolio')
-@section('meta_description', Str::limit($portfolio->description ?? $portfolio->title . ' — Proyek desain interior oleh Pratama Design Studio di Jakarta.', 160))
+@section('title', $portfolio->localizedTitle() . ' — Portfolio')
+@section('meta_description', Str::limit($portfolio->localizedDescription() ?? $portfolio->localizedTitle() . ' — Proyek desain interior oleh Pratama Design Studio.', 160))
 
 @section('content')
 
@@ -27,7 +27,9 @@
             <i class="fas fa-chevron-right text-[0.6rem]"></i>
             <a href="{{ route('portfolio.index') }}" class="hover:text-white transition-colors">Portfolio</a>
             <i class="fas fa-chevron-right text-[0.6rem]"></i>
-            <span style="color: #B85C4A;">{{ Str::limit($portfolio->title, 30) }}</span>
+            <span style="color: #B85C4A;"
+                  data-lang-id="{{ Str::limit($portfolio->title, 30) }}"
+                  data-lang-en="{{ Str::limit($portfolio->localizedTitle('en'), 30) }}">{{ Str::limit($portfolio->localizedTitle(), 30) }}</span>
         </div>
 
         {{-- Category badge --}}
@@ -40,8 +42,10 @@
 
         {{-- Title --}}
         <h1 class="font-display text-3xl lg:text-5xl font-semibold text-white leading-tight"
-            style="font-family: 'Cormorant Garamond', serif;">
-            {{ $portfolio->title }}
+            style="font-family: 'Cormorant Garamond', serif;"
+            data-lang-id="{{ $portfolio->title }}"
+            data-lang-en="{{ $portfolio->localizedTitle('en') }}">
+            {{ $portfolio->localizedTitle() }}
         </h1>
 
         <div class="flex flex-wrap items-center gap-4 mt-3">
@@ -78,11 +82,15 @@
 
                 @if($portfolio->description)
                 @php
-                    $baseSlug = Str::slug($portfolio->title);
-                    $descKey = 'port_desc.' . $baseSlug;
+                    $descIdHtml = nl2br(e($portfolio->description));
+                    $descEnHtml = nl2br(e($portfolio->localizedDescription('en')));
                 @endphp
-                <div class="prose prose-sm max-w-none leading-relaxed" style="color: var(--text-lead);" data-i18n="{{ $descKey }}" data-auto-i18n>
-                    {!! nl2br(e($portfolio->description)) !!}
+                <div class="prose prose-sm max-w-none leading-relaxed"
+                     style="color: var(--text-lead);"
+                     data-lang-html="1"
+                     data-lang-id="{{ $descIdHtml }}"
+                     data-lang-en="{{ $descEnHtml }}">
+                    {!! nl2br(e($portfolio->localizedDescription())) !!}
                 </div>
                 @else
                 <p class="italic" style="color: var(--muted);" data-i18n="port_show.no_desc">Deskripsi proyek tidak tersedia.</p>

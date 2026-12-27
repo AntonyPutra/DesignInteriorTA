@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Portfolio;
 use App\Models\PortfolioCategory;
 use App\Services\PortfolioSearchService;
 use Illuminate\Http\Request;
@@ -10,65 +9,75 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 class AIPortfolioController extends Controller
 {
-    /**
-     * Tampilkan halaman Pencarian Portofolio Cerdas dengan Algoritma Hybrid
-     * (AI Query Expansion + TF-IDF & Cosine Similarity + SAW Weighted Scoring).
-     */
     public function index(Request $request, PortfolioSearchService $searchService)
     {
         $categories = PortfolioCategory::active()->get();
-        $activeCategory = $request->get('category', 'all');
+        $activeCategory = (string) $request->get('category', 'all');
         $aiPrompt = trim((string) $request->get('ai_search', ''));
-        $isDebug = $request->boolean('debug') || $request->get('debug') === '1';
-        $searchMetadata = null;
 
-        if ($aiPrompt !== '') {
-            // Eksekusi Hybrid Information Retrieval
-            $searchResponse = $searchService->search($aiPrompt, $activeCategory);
-            $rankedCollection = $searchResponse['results'];
+        // Mode evaluasi hanya aktif jika ?debug=1 DAN user login sebagai administrator
+        $debug = ($request->boolean('debug') || $request->get('debug') === '1') && auth()->check();
 
-            // Jika dipanggil via API atau query ?json=1
-            if ($request->expectsJson() || $request->has('json')) {
-                return response()->json([
-                    'success' => true,
-                    'query' => $aiPrompt,
-                    'query_expansion' => $searchResponse['query_expansion'],
-                    'metrics' => $searchResponse['metrics'],
-                    'data' => $rankedCollection,
-                ]);
-            }
+        $searchOutput = $searchService->search($aiPrompt, $activeCategory);
+        $allResults = $searchOutput['results'];
 
-            // Paginasi koleksi hasil ranking secara presisi
-            $perPage = 9;
-            $currentPage = LengthAwarePaginator::resolveCurrentPage();
-            $currentPageItems = $rankedCollection->slice(($currentPage - 1) * $perPage, $perPage)->values();
+        $perPage = 9;
+        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+        $currentItems = $allResults->slice(($currentPage - 1) * $perPage, $perPage)->values();
 
-            $portfolios = new LengthAwarePaginator(
-                $currentPageItems,
-                $rankedCollection->count(),
-                $perPage,
-                $currentPage,
-                [
-                    'path' => LengthAwarePaginator::resolveCurrentPath(),
-                    'query' => $request->query(),
-                ]
-            );
+        $portfolios = new LengthAwarePaginator(
+            $currentItems,
+            $allResults->count(),
+            $perPage,
+            $currentPage,
+            [
+                'path' => $request->url(),
+                'query' => $request->except('page'),
+            ]
+        );
 
-            $searchMetadata = [
-                'query_expansion' => $searchResponse['query_expansion'],
-                'metrics' => $searchResponse['metrics'],
+        $searchMetadata = $aiPrompt !== '' ? [
+            'vector_source' => $searchOutput['vector_source'],
+            'preprocessed_query' => $searchOutput['preprocessed_query'],
+            'tokens' => $searchOutput['tokens'],
+            'expanded_tokens' => $searchOutput['expanded_tokens'],
+            'total_candidates' => $searchOutput['total_candidates'],
+            'matched_count' => $searchOutput['matched_count'],
+            'elapsed_ms' => $searchOutput['elapsed_ms'],
+        ] : null;
+
+        if ($request->expectsJson() || $request->boolean('json')) {
+            $payload = [
+                'query' => $aiPrompt,
+                'category' => $activeCategory,
+                'total' => $portfolios->total(),
+                'current_page' => $portfolios->currentPage(),
+                'last_page' => $portfolios->lastPage(),
+                'data' => $portfolios->getCollection()->map(function ($item) use ($debug) {
+                    $row = [
+                        'id' => $item->id,
+                        'title' => $item->title,
+                        'slug' => $item->slug,
+                        'category' => optional($item->category)->name,
+                        'room_type' => $item->room_type,
+                        'design_style' => $item->design_style,
+                        'project_type' => $item->project_type,
+                        'location' => $item->location,
+                    ];
+
+                    if ($debug && isset($item->similarity_score)) {
+                        $row['similarity_score'] = $item->similarity_score;
+                    }
+
+                    return $row;
+                }),
             ];
-        } else {
-            // Filter kategori reguler
-            $query = Portfolio::published()->with('category')->latest();
 
-            if ($activeCategory !== 'all') {
-                $query->whereHas('category', function ($q) use ($activeCategory) {
-                    $q->where('slug', $activeCategory);
-                });
+            if ($debug && $searchMetadata) {
+                $payload['debug'] = $searchMetadata;
             }
 
-            $portfolios = $query->paginate(9)->withQueryString();
+            return response()->json($payload);
         }
 
         return view('ai-portfolio', compact(
@@ -77,7 +86,7 @@ class AIPortfolioController extends Controller
             'activeCategory',
             'aiPrompt',
             'searchMetadata',
-            'isDebug'
+            'debug'
         ));
     }
 }

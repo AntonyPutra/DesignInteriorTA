@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Portfolio;
 use App\Models\PortfolioCategory;
 use App\Models\PortfolioImage;
+use App\Services\PortfolioSearchService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -24,7 +25,7 @@ class AdminPortfolioController extends Controller
         return view('admin.portfolio.create', compact('categories'));
     }
 
-    public function store(Request $request)
+    public function store(Request $request, PortfolioSearchService $searchService)
     {
         $validated = $request->validate([
             'portfolio_category_id' => 'required|exists:portfolio_categories,id',
@@ -76,6 +77,9 @@ class AdminPortfolioController extends Controller
             }
         }
 
+        // Generate / update dense embedding vector (non-blocking fallback if API unavailable)
+        $searchService->updatePortfolioEmbedding($portfolio);
+
         return redirect()->route('admin.portfolio.index')->with('success', 'Portofolio berhasil ditambahkan.');
     }
 
@@ -114,7 +118,7 @@ class AdminPortfolioController extends Controller
         return view('admin.portfolio.edit', compact('portfolio', 'categories'));
     }
 
-    public function update(Request $request, Portfolio $portfolio)
+    public function update(Request $request, Portfolio $portfolio, PortfolioSearchService $searchService)
     {
         $validated = $request->validate([
             'portfolio_category_id' => 'required|exists:portfolio_categories,id',
@@ -168,6 +172,9 @@ class AdminPortfolioController extends Controller
                 ]);
             }
         }
+
+        // Regenerate dense embedding vector saat portofolio diperbarui
+        $searchService->updatePortfolioEmbedding($portfolio);
 
         return redirect()->route('admin.portfolio.index')->with('success', 'Portofolio berhasil diperbarui.');
     }
