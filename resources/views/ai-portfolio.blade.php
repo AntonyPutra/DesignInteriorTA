@@ -153,7 +153,7 @@
                         </span>
                         <ul class="space-y-0.5 text-[11.5px]">
                             <li>Kandidat Korpus: <strong style="color: var(--text-heading);">{{ $searchMetadata['total_candidates'] }} proyek</strong></li>
-                            <li>Lolos Ambang Batas (&gt; 0): <strong style="color: var(--accent);">{{ $searchMetadata['matched_count'] }} proyek</strong></li>
+                            <li>Lolos Ambang Batas: <strong style="color: var(--accent);">{{ $searchMetadata['matched_count'] }} proyek</strong></li>
                             <li>Metrik: <strong>Cosine Similarity (0.0000 - 1.0000)</strong></li>
                         </ul>
                     </div>

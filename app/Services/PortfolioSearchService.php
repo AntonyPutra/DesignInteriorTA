@@ -52,7 +52,7 @@ class PortfolioSearchService
         'pameran'       => ['booth', 'exhibition', 'kiosk', 'display'],
         'rumah'         => ['house', 'residential', 'landed', 'home', 'hunian', 'villa'],
         'hunian'        => ['residential', 'house', 'apartment', 'home', 'rumah'],
-        'apartemen'     => ['apartment', 'apt', 'condo', 'studio', 'hunian'],
+        'apartemen'     => ['apartment', 'condo', 'studio', 'hunian'],
         'apartment'     => ['apartemen', 'condo', 'studio', 'hunian'],
         'kayu'          => ['wood', 'wooden', 'oak', 'teak', 'jati', 'timber', 'plywood', 'veneer', 'natural'],
         'wood'          => ['kayu', 'oak', 'teak', 'jati', 'timber', 'natural'],
@@ -60,8 +60,8 @@ class PortfolioSearchService
         'hangat'        => ['warm', 'cozy', 'ambient', 'nyaman', 'earthy', 'kayu'],
         'warm'          => ['hangat', 'cozy', 'ambient', 'earthy', 'kayu', 'wood'],
         'terang'        => ['bright', 'natural', 'light', 'daylight', 'airy', 'sunlight', 'putih'],
-        'minimalis'     => ['minimalist', 'japandi', 'clean', 'simpel', 'simple', 'modern', 'rapi'],
-        'minimalist'    => ['minimalis', 'japandi', 'clean', 'simple', 'modern'],
+        'minimalis'     => ['minimalist', 'japandi', 'simpel', 'simple'],
+        'minimalist'    => ['minimalis', 'japandi', 'simple', 'simpel'],
         'japandi'       => ['minimalis', 'minimalist', 'japanese', 'scandinavian', 'kayu', 'wood', 'oak', 'warm'],
         'skandinavia'   => ['scandinavian', 'nordic', 'minimalis', 'kayu', 'bright'],
         'scandinavian'  => ['skandinavia', 'nordic', 'minimalist', 'oak', 'bright'],
@@ -144,6 +144,8 @@ class PortfolioSearchService
             }
         }
 
+        $threshold = (!$canUseDenseVectors && count($tokens) >= 2) ? 0.35 : 0.25;
+
         $scored = $candidates->map(function (Portfolio $portfolio) use (
             $canUseDenseVectors,
             $queryVector,
@@ -162,7 +164,7 @@ class PortfolioSearchService
 
             return $portfolio;
         })
-        ->filter(fn (Portfolio $portfolio) => $portfolio->similarity_score > 0.0)
+        ->filter(fn (Portfolio $portfolio) => $portfolio->similarity_score >= $threshold)
         ->sortByDesc('similarity_score')
         ->values();
 
@@ -457,29 +459,32 @@ class PortfolioSearchService
             $matchedOriginal = false;
             $matchedSynonym = false;
 
-            if (str_contains($fullText, $token)) {
+            $hasWord = static fn (string $haystack, string $needle): bool => $needle !== ''
+                && preg_match('/(?:^|\s)' . preg_quote($needle, '/') . '(?:\s|$)/u', $haystack) === 1;
+
+            if ($hasWord($fullText, $token)) {
                 $matchedOriginal = true;
                 $exactMatches += 1.0;
 
-                if (str_contains($titleText, $token)) {
+                if ($hasWord($titleText, $token)) {
                     $fieldBonus += 0.35;
                 }
-                if (str_contains($metaText, $token)) {
+                if ($hasWord($metaText, $token)) {
                     $fieldBonus += 0.30;
                 }
-                if (str_contains($descText, $token)) {
+                if ($hasWord($descText, $token)) {
                     $fieldBonus += 0.15;
                 }
             } else {
                 foreach ($variants as $variant) {
-                    if ($variant !== $token && str_contains($fullText, $variant)) {
+                    if ($variant !== $token && $hasWord($fullText, $variant)) {
                         $matchedSynonym = true;
                         break;
                     }
                 }
                 if ($matchedSynonym) {
                     $synonymMatches += 0.72;
-                    if (collect($variants)->contains(fn ($v) => str_contains($metaText . ' ' . $titleText, $v))) {
+                    if (collect($variants)->contains(fn ($v) => $hasWord($metaText . ' ' . $titleText, $v))) {
                         $fieldBonus += 0.22;
                     }
                 }
