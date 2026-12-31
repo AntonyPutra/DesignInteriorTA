@@ -92,6 +92,18 @@
             if (container) {
                 container.scrollTop = container.scrollHeight;
             }
+        },
+        formatMessage(text) {
+            if (!text) return '';
+            const escaped = String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+            return escaped
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>');
         }
     }"
     :class="{ 'is-open': open }"
@@ -156,7 +168,7 @@
                     <div :style="msg.role === 'user' 
                             ? 'background-color: var(--accent); color: #fff; border-radius: 16px 16px 4px 16px; padding: 10px 14px;' 
                             : 'background-color: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-heading); border-radius: 16px 16px 16px 4px; padding: 10px 14px;'"
-                        class="shadow-sm text-sm leading-relaxed whitespace-pre-line" x-text="msg.text">
+                        class="shadow-sm text-sm leading-relaxed" x-html="formatMessage(msg.text)">
                     </div>
                     <template x-if="msg.role === 'ai' && msg.handover && msg.whatsapp_url">
                         <div class="p-2.5 rounded-xl border flex flex-col gap-1.5"
