@@ -59,61 +59,61 @@
             <table class="w-full text-xs sm:text-sm text-left">
                 <thead class="text-[10px] sm:text-[11px] uppercase tracking-wider bg-stone-50 text-stone-600 border-b border-[#e8e4dc]">
                     <tr>
-                        <th class="px-5 py-3.5">Layanan / Segmen</th>
-                        <th class="px-4 py-3.5 text-center">Satuan</th>
-                        <th class="px-4 py-3.5 text-right">Grade Eco</th>
-                        <th class="px-4 py-3.5 text-right">Grade Standar</th>
-                        <th class="px-4 py-3.5 text-right">Grade Premium</th>
-                        <th class="px-4 py-3.5 text-right">Jasa Desain</th>
-                        <th class="px-4 py-3.5 text-center">Komponen Add-on</th>
-                        <th class="px-5 py-3.5 text-center">Aksi</th>
+                        <th class="px-5 py-3.5 whitespace-nowrap">Layanan / Segmen</th>
+                        <th class="px-3.5 py-3.5 text-center whitespace-nowrap">Satuan</th>
+                        <th class="px-3.5 py-3.5 text-right whitespace-nowrap">Grade Eco</th>
+                        <th class="px-3.5 py-3.5 text-right whitespace-nowrap">Grade Standar</th>
+                        <th class="px-3.5 py-3.5 text-right whitespace-nowrap">Grade Premium</th>
+                        <th class="px-3.5 py-3.5 text-right whitespace-nowrap">Jasa Desain</th>
+                        <th class="px-3.5 py-3.5 text-center whitespace-nowrap">Add-on</th>
+                        <th class="px-4 py-3.5 text-center whitespace-nowrap">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-[#e8e4dc]">
                     @foreach($services as $s)
                     <tr class="hover:bg-stone-50/70 transition-colors">
-                        <td class="px-5 py-4">
+                        <td class="px-5 py-4 min-w-[200px]">
                             <div class="font-bold text-[#24211d] text-sm">{{ $s->name }}</div>
-                            <div class="text-[11px] text-stone-500 flex items-center gap-2 mt-0.5">
+                            <div class="text-[11px] text-stone-500 flex items-center gap-2 mt-0.5 whitespace-nowrap">
                                 <span class="px-2 py-0.5 rounded bg-stone-100 font-mono text-[10px]">{{ $s->slug }}</span>
                                 <span>&bull;</span>
                                 <span>{{ $s->category }}</span>
                             </div>
                         </td>
 
-                        <td class="px-4 py-4 text-center">
-                            <span class="px-2.5 py-1 rounded-full text-xs font-mono font-semibold {{ $s->unit == 'm1' ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-blue-50 text-blue-800 border border-blue-200' }}">
+                        <td class="px-3.5 py-4 text-center whitespace-nowrap">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono font-semibold whitespace-nowrap {{ $s->unit == 'm1' ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-blue-50 text-blue-800 border border-blue-200' }}">
                                 {{ $s->unit == 'm1' ? 'm¹ (meter lari)' : 'm² (luas)' }}
                             </span>
                         </td>
 
-                        <td class="px-4 py-4 text-right font-mono font-semibold text-stone-700">
+                        <td class="px-3.5 py-4 text-right font-mono font-semibold text-stone-700 whitespace-nowrap">
                             Rp {{ number_format($s->base_price_eco, 0, ',', '.') }}
                         </td>
 
-                        <td class="px-4 py-4 text-right font-mono font-bold text-[#b55b48]">
+                        <td class="px-3.5 py-4 text-right font-mono font-bold text-[#b55b48] whitespace-nowrap">
                             Rp {{ number_format($s->base_price_standard, 0, ',', '.') }}
                         </td>
 
-                        <td class="px-4 py-4 text-right font-mono font-semibold text-stone-800">
+                        <td class="px-3.5 py-4 text-right font-mono font-semibold text-stone-800 whitespace-nowrap">
                             Rp {{ number_format($s->base_price_premium, 0, ',', '.') }}
                         </td>
 
-                        <td class="px-4 py-4 text-right font-mono text-emerald-700">
+                        <td class="px-3.5 py-4 text-right font-mono text-emerald-700 whitespace-nowrap">
                             +Rp {{ number_format($s->design_supervision_fee, 0, ',', '.') }}
                             <span class="block text-[10px] text-stone-500 font-sans">/ {{ $s->unit == 'm1' ? 'm¹' : 'm²' }}</span>
                         </td>
 
-                        <td class="px-4 py-4 text-center">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 border border-stone-200">
+                        <td class="px-3.5 py-4 text-center whitespace-nowrap">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 border border-stone-200 whitespace-nowrap">
                                 <i class="fas fa-puzzle-piece text-[10px] text-[#b55b48]"></i>
                                 <span>{{ $s->components->count() }} Item</span>
                             </span>
                         </td>
 
-                        <td class="px-5 py-4 text-center">
+                        <td class="px-4 py-4 text-center whitespace-nowrap">
                             <a href="{{ route('admin.estimator-pricing.edit', $s) }}"
-                               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-[#24211d] hover:bg-[#b55b48] transition-colors shadow-sm">
+                               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-[#24211d] hover:bg-[#b55b48] transition-colors shadow-sm whitespace-nowrap">
                                 <i class="fas fa-edit text-[10px]"></i>
                                 <span>Kelola Tarif &amp; Add-on</span>
                             </a>
