@@ -6,7 +6,7 @@
 @section('content')
 
 @php
-    $groupedServices = $services->groupBy('category_group');
+    $groupedServices = $services->groupBy('category');
     $disclaimerText  = $setting->disclaimer_text ?: \App\Models\EstimatorSetting::DEFAULT_DISCLAIMER;
     $designFeeBadge  = match($setting->design_fee_type) {
         'percentage' => rtrim(rtrim(number_format($setting->design_fee_value, 2, '.', ''), '0'), '.') . '%',
@@ -78,8 +78,15 @@
                                                     data-id="{{ $svc->id }}"
                                                     data-unit="{{ $svc->unit }}"
                                                     data-unit-label="{{ $svc->unitLabel() }}"
-                                                    data-min="{{ $svc->base_price_min }}"
-                                                    data-max="{{ $svc->base_price_max }}"
+                                                    data-eco="{{ (int) $svc->base_price_eco }}"
+                                                    data-standard="{{ (int) $svc->base_price_standard }}"
+                                                    data-premium="{{ (int) $svc->base_price_premium }}"
+                                                    data-specs-eco="{{ $svc->material_specs_eco }}"
+                                                    data-specs-standard="{{ $svc->material_specs_standard }}"
+                                                    data-specs-premium="{{ $svc->material_specs_premium }}"
+                                                    data-design-fee="{{ (int) $svc->design_supervision_fee }}"
+                                                    data-design-fee-type="{{ $svc->design_fee_type }}"
+                                                    data-design-default="{{ $svc->design_fee_default_active ? '1' : '0' }}"
                                                     data-desc="{{ $svc->description }}">
                                                 {{ $svc->name }} ({{ $svc->unitLabel() }})
                                             </option>
@@ -159,9 +166,10 @@
                                         {{ $grade->name }}
                                     </span>
                                     <span class="text-[10px] leading-tight mb-1.5" style="color: var(--muted);">{{ $grade->tagline }}</span>
-                                    <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full"
+                                    <span class="grade-price-badge text-[10px] font-semibold px-2.5 py-0.5 rounded-full"
+                                          data-grade="{{ $grade->slug }}"
                                           style="{{ $isDefault ? 'background-color: rgba(181,91,72,0.14); color: var(--accent);' : 'background-color: var(--line); color: var(--muted);' }}">
-                                        ×{{ number_format($grade->multiplier, 2) }}
+                                        {{ ucfirst($grade->slug) }}
                                     </span>
                                 </div>
                             </label>
@@ -210,7 +218,7 @@
                             <div class="flex-1 min-w-0">
                                 <span class="text-xs font-semibold block" style="color: var(--text-heading);">
                                     {{ $setting->design_fee_label }}
-                                    <span class="ml-1.5 inline-block text-[10px] font-bold px-2 py-0.5 rounded-full"
+                                    <span id="design-fee-badge" class="ml-1.5 inline-block text-[10px] font-bold px-2 py-0.5 rounded-full"
                                           style="background-color: rgba(181,91,72,0.12); color: var(--accent);">
                                         {{ $designFeeBadge }}
                                     </span>
@@ -288,16 +296,16 @@
                             </div>
                         </div>
 
-                        {{-- Total Range Box --}}
+                        {{-- Total Estimate Box --}}
                         <div class="text-center py-2">
-                            <div class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--muted);" data-i18n="est.range_label">
-                                Estimasi Rentang Biaya
+                            <div class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--muted);" id="est-total-heading" data-i18n="est.range_label">
+                                Estimasi Biaya Proyek
                             </div>
                             <div class="font-display text-3xl sm:text-4xl font-bold leading-tight"
                                  style="font-family: var(--serif); color: var(--text-heading);">
                                 <div style="color: var(--accent);" id="est-min">Rp 0</div>
-                                <div class="text-xs font-normal my-1" style="color: var(--muted);" data-i18n="est.upto">sampai dengan</div>
-                                <div style="color: var(--accent);" id="est-max">Rp 0</div>
+                                <div class="text-xs font-normal my-1" style="color: var(--muted); display: none;" id="est-upto" data-i18n="est.upto">sampai dengan</div>
+                                <div style="color: var(--accent); display: none;" id="est-max">Rp 0</div>
                             </div>
                         </div>
 
@@ -368,9 +376,9 @@
                         <div class="flex items-center justify-between px-5 py-3 transition-colors border-b last:border-b-0" style="border-color: var(--line);">
                             <span style="color: var(--text-heading);">{{ $svc->name }}</span>
                             <span class="font-bold whitespace-nowrap ml-2" style="color: var(--accent);">
-                                Rp {{ number_format($svc->base_price_min / 1000000, 1) }}
-                                @if($svc->base_price_max > $svc->base_price_min)
-                                    — {{ number_format($svc->base_price_max / 1000000, 1) }}
+                                Rp {{ number_format($svc->base_price_eco / 1000000, 1) }}
+                                @if($svc->base_price_premium > $svc->base_price_eco)
+                                    — {{ number_format($svc->base_price_premium / 1000000, 1) }}
                                 @endif
                                 Juta / {{ $svc->unitLabel() }}
                             </span>
@@ -459,8 +467,65 @@
             hintEl.textContent = serviceDesc || 'Biaya per satuan disesuaikan dengan tingkat kerumitan pengerjaan.';
         }
 
+        const designFeeBadge = document.getElementById('design-fee-badge');
+        if (designFeeBadge && selectedOption?.value) {
+            const svcFee = parseFloat(selectedOption.dataset.designFee);
+            const svcFeeType = selectedOption.dataset.designFeeType || 'per_unit';
+            if (!isNaN(svcFee) && svcFee > 0) {
+                if (svcFeeType === 'percentage') {
+                    designFeeBadge.textContent = `${svcFee}%`;
+                } else if (svcFeeType === 'flat' || svcFeeType === 'fixed') {
+                    designFeeBadge.textContent = formatRpFull(svcFee);
+                } else {
+                    designFeeBadge.textContent = `${formatRpFull(svcFee)} / ${unitLabel}`;
+                }
+            }
+        }
+
+        const inclFeeEl = document.getElementById('incl_design_fee');
+        if (inclFeeEl && selectedOption?.value && presetAddonIds === null && selectedOption.dataset.designDefault !== undefined) {
+            inclFeeEl.checked = selectedOption.dataset.designDefault === '1';
+        }
+
+        updateGradePriceBadges();
+        updateGradeSpecsBox();
         renderAddons(serviceId, unitLabel, presetAddonIds);
         calculate();
+    }
+
+    function updateGradePriceBadges() {
+        const serviceEl = document.getElementById('est_service_type');
+        const opt = serviceEl?.options[serviceEl.selectedIndex];
+        const unitLabel = opt?.dataset?.unitLabel || 'm²';
+        document.querySelectorAll('.grade-price-badge').forEach(badge => {
+            const g = badge.dataset.grade;
+            const rawPrice = opt?.value ? parseFloat(opt.dataset[g]) : 0;
+            if (rawPrice > 0) {
+                badge.textContent = `${formatRpCompact(rawPrice)}/${unitLabel}`;
+            } else {
+                badge.textContent = g === 'eco' ? 'Eco' : (g === 'premium' ? 'Premium' : 'Standar');
+            }
+        });
+    }
+
+    function updateGradeSpecsBox() {
+        const checked = document.querySelector('input[name="est_quality"]:checked');
+        if (!checked) return;
+        const serviceEl = document.getElementById('est_service_type');
+        const opt = serviceEl?.options[serviceEl.selectedIndex];
+        const gKey = checked.value || 'standard';
+        const svcSpecKey = gKey === 'eco' ? 'specsEco' : (gKey === 'premium' ? 'specsPremium' : 'specsStandard');
+        const specsText = (opt?.value && opt.dataset[svcSpecKey]) ? opt.dataset[svcSpecKey] : (checked.dataset.specs || '');
+
+        const titleEl = document.getElementById('grade-specs-title');
+        const bodyEl  = document.getElementById('grade-specs-body');
+        if (titleEl) titleEl.textContent = checked.dataset.name || 'Standar';
+        if (bodyEl) {
+            const lines = specsText.split(/\r?\n/).filter(Boolean);
+            bodyEl.innerHTML = lines.length
+                ? lines.map(l => `<div>• ${escapeHtml(l)}</div>`).join('')
+                : '<div>Spesifikasi standar studio Pratama Design.</div>';
+        }
     }
 
     function renderAddons(serviceId, unitLabel, presetAddonIds = null) {
@@ -532,20 +597,14 @@
             if (label) {
                 label.style.color = isSelected ? 'var(--accent)' : 'var(--text-heading)';
             }
+            const badge = card.querySelector('.grade-price-badge');
+            if (badge) {
+                badge.style.backgroundColor = isSelected ? 'rgba(181,91,72,0.14)' : 'var(--line)';
+                badge.style.color = isSelected ? 'var(--accent)' : 'var(--muted)';
+            }
         });
 
-        if (checked) {
-            const titleEl = document.getElementById('grade-specs-title');
-            const bodyEl  = document.getElementById('grade-specs-body');
-            if (titleEl) titleEl.textContent = checked.dataset.name || 'Standar';
-            if (bodyEl) {
-                const lines = (checked.dataset.specs || '').split(/\r?\n/).filter(Boolean);
-                bodyEl.innerHTML = lines.length
-                    ? lines.map(l => `<div>• ${escapeHtml(l)}</div>`).join('')
-                    : '<div>Spesifikasi standar studio Pratama Design.</div>';
-            }
-        }
-
+        updateGradeSpecsBox();
         calculate();
     }
 
@@ -559,25 +618,25 @@
         const area           = parseFloat(areaEl.value) || 0;
         const unitLabel      = selectedOption?.dataset?.unitLabel || 'm²';
 
-        const minPerUnit = parseFloat(selectedOption?.dataset?.min) || 0;
-        const maxPerUnit = parseFloat(selectedOption?.dataset?.max) || 0;
-        const qMult      = qualityEl ? (parseFloat(qualityEl.dataset.mult) || 1) : 1;
+        const qSlug      = qualityEl ? (qualityEl.value || 'standard') : 'standard';
         const qName      = qualityEl ? (qualityEl.dataset.name || 'Standar') : 'Standar';
+        const pricePerUnit = selectedOption?.value ? (parseFloat(selectedOption.dataset[qSlug]) || 0) : 0;
+        const ecoPerUnit = selectedOption?.value ? (parseFloat(selectedOption.dataset.eco) || 0) : 0;
+        const prmPerUnit = selectedOption?.value ? (parseFloat(selectedOption.dataset.premium) || 0) : 0;
         const inclFee    = inclFeeEl ? inclFeeEl.checked : false;
 
         const placeholder = document.getElementById('result-placeholder');
         const content     = document.getElementById('result-content');
 
-        if (!minPerUnit || !area || area <= 0) {
+        if (!pricePerUnit || !area || area <= 0) {
             if (placeholder) placeholder.style.display = '';
             if (content) content.style.display = 'none';
             lastCalcState = null;
             return;
         }
 
-        // Base = Dimensi x Harga Dasar Grade
-        const baseMin = area * (minPerUnit * qMult);
-        const baseMax = area * (maxPerUnit * qMult);
+        // Base = Dimensi x Harga Dasar Grade Aktif (tanpa double-multiply)
+        const baseCost = area * pricePerUnit;
 
         // Sum Add-ons terpilih
         let addonsTotal = 0;
@@ -594,29 +653,32 @@
             });
         });
 
-        const subtotalMin = baseMin + addonsTotal;
-        const subtotalMax = baseMax + addonsTotal;
+        const subtotal = baseCost + addonsTotal;
 
-        // Biaya Desain / Supervisi (Opsional) + Biaya Konsultasi Awal
-        let designFeeMin = 0;
-        let designFeeMax = 0;
+        // Biaya Desain / Supervisi (prioritaskan tarif layanan di DB, fallback ke pengaturan global)
+        let designFee = 0;
         if (inclFee) {
-            if (DESIGN_FEE_CONFIG.type === 'percentage') {
-                const rate = DESIGN_FEE_CONFIG.value / 100;
-                designFeeMin = subtotalMin * rate;
-                designFeeMax = subtotalMax * rate;
+            const svcFee = parseFloat(selectedOption.dataset.designFee);
+            const svcFeeType = selectedOption.dataset.designFeeType || '';
+            if (!isNaN(svcFee) && svcFee > 0 && svcFeeType) {
+                if (svcFeeType === 'percentage') {
+                    designFee = subtotal * (svcFee / 100);
+                } else if (svcFeeType === 'per_unit') {
+                    designFee = svcFee * area;
+                } else {
+                    designFee = svcFee;
+                }
+            } else if (DESIGN_FEE_CONFIG.type === 'percentage') {
+                designFee = subtotal * (DESIGN_FEE_CONFIG.value / 100);
             } else if (DESIGN_FEE_CONFIG.type === 'per_unit') {
-                designFeeMin = DESIGN_FEE_CONFIG.value * area;
-                designFeeMax = DESIGN_FEE_CONFIG.value * area;
+                designFee = DESIGN_FEE_CONFIG.value * area;
             } else {
-                designFeeMin = DESIGN_FEE_CONFIG.value;
-                designFeeMax = DESIGN_FEE_CONFIG.value;
+                designFee = DESIGN_FEE_CONFIG.value;
             }
         }
 
         const consultFee = DESIGN_FEE_CONFIG.consultationFee || 0;
-        const totalMin = Math.max(0, subtotalMin + designFeeMin + consultFee);
-        const totalMax = Math.max(0, subtotalMax + designFeeMax + consultFee);
+        const total = Math.max(0, subtotal + designFee + consultFee);
 
         // Fill results
         const isEn = document.documentElement.getAttribute('data-lang') === 'en';
@@ -627,19 +689,24 @@
 
         document.getElementById('summary-service').textContent = serviceName;
         document.getElementById('summary-area').textContent    = `${area} ${unitLabel}`;
-        document.getElementById('summary-quality').textContent = `${qName} (×${qMult.toFixed(2)})`;
+        document.getElementById('summary-quality').textContent = `${qName} (${formatRpCompact(pricePerUnit)}/${unitLabel})`;
         document.getElementById('summary-addons').textContent  = addonsSummaryText;
         document.getElementById('summary-design').textContent  = inclFee ? (isEn ? 'Included' : 'Termasuk') : (isEn ? 'Not Included' : 'Tidak Termasuk');
 
         const perMinLbl = document.getElementById('est-per-min-label');
         const perMaxLbl = document.getElementById('est-per-max-label');
-        if (perMinLbl) perMinLbl.textContent = `Min / ${unitLabel}`;
-        if (perMaxLbl) perMaxLbl.textContent = `${isEn ? 'Max' : 'Maks'} / ${unitLabel}`;
+        if (perMinLbl) perMinLbl.textContent = `${qName} / ${unitLabel}`;
+        if (perMaxLbl) perMaxLbl.textContent = `Eco – Premium / ${unitLabel}`;
 
-        document.getElementById('est-min').textContent     = formatRpCompact(totalMin);
-        document.getElementById('est-max').textContent     = formatRpCompact(totalMax);
-        document.getElementById('est-per-min').textContent = formatRpCompact(minPerUnit * qMult);
-        document.getElementById('est-per-max').textContent = formatRpCompact(maxPerUnit * qMult);
+        const uptoEl = document.getElementById('est-upto');
+        const maxEl  = document.getElementById('est-max');
+        if (uptoEl) uptoEl.style.display = 'none';
+        if (maxEl) maxEl.style.display = 'none';
+
+        document.getElementById('est-min').textContent     = formatRpCompact(total);
+        document.getElementById('est-max').textContent     = formatRpCompact(total);
+        document.getElementById('est-per-min').textContent = formatRpCompact(pricePerUnit);
+        document.getElementById('est-per-max').textContent = `${formatRpCompact(ecoPerUnit)} – ${formatRpCompact(prmPerUnit)}`;
 
         if (placeholder) placeholder.style.display = 'none';
         if (content) content.style.display = '';
@@ -650,13 +717,13 @@
             serviceName,
             area,
             unitLabel,
-            qualitySlug: qualityEl ? qualityEl.value : 'standard',
+            qualitySlug: qSlug,
             qualityName: qName,
             addonIds: selectedAddons.map(a => a.id),
             addonsText: addonsSummaryText,
             inclFee,
-            totalMin,
-            totalMax,
+            totalMin: total,
+            totalMax: total,
         };
 
         const shareUrl = buildShareUrl();

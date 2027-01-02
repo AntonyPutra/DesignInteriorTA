@@ -177,13 +177,13 @@
                 <form action="{{ route('admin.estimator.services.update', $svc) }}" method="POST" class="est-admin-grid">
                     @csrf
                     @method('PUT')
-                    <div class="est-span-3">
+                    <div class="est-span-4">
                         <label class="admin-label mb-1">Nama Layanan</label>
                         <input type="text" name="name" value="{{ $svc->name }}" required class="admin-input">
                     </div>
                     <div class="est-span-2">
-                        <label class="admin-label mb-1">Grup Kategori</label>
-                        <input type="text" name="category_group" value="{{ $svc->category_group }}" required class="admin-input">
+                        <label class="admin-label mb-1">Kategori</label>
+                        <input type="text" name="category" value="{{ $svc->category }}" required class="admin-input">
                     </div>
                     <div class="est-span-1">
                         <label class="admin-label mb-1">Satuan</label>
@@ -192,15 +192,18 @@
                             <option value="m1" {{ $svc->unit === 'm1' ? 'selected' : '' }}>m¹</option>
                         </select>
                     </div>
-                    <div class="est-span-2">
-                        <label class="admin-label mb-1">Harga Min (Rp)</label>
-                        <input type="number" step="50000" min="0" name="base_price_min" value="{{ (int) $svc->base_price_min }}" required class="admin-input">
+                    <div class="est-span-3">
+                        <label class="admin-label mb-1">Biaya Desain &amp; Supervisi</label>
+                        <div class="flex gap-2">
+                            <input type="number" step="10000" min="0" name="design_supervision_fee" value="{{ (int) $svc->design_supervision_fee }}" class="admin-input flex-1">
+                            <select name="design_fee_type" class="admin-input w-28">
+                                <option value="per_unit" {{ $svc->design_fee_type === 'per_unit' ? 'selected' : '' }}>/ {{ $svc->unitLabel() }}</option>
+                                <option value="flat" {{ $svc->design_fee_type === 'flat' ? 'selected' : '' }}>Flat</option>
+                                <option value="percentage" {{ $svc->design_fee_type === 'percentage' ? 'selected' : '' }}>%</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="est-span-2">
-                        <label class="admin-label mb-1">Harga Max (Rp)</label>
-                        <input type="number" step="50000" min="0" name="base_price_max" value="{{ (int) $svc->base_price_max }}" required class="admin-input">
-                    </div>
-                    <div class="est-span-2 flex items-center justify-end gap-2">
+                    <div class="est-span-2 flex items-end justify-end gap-2 pb-0.5">
                         <label class="admin-check-pill" title="Aktif di kalkulator">
                             <input type="checkbox" name="is_active" value="1" {{ $svc->is_active ? 'checked' : '' }}>
                             <span class="admin-check-box">
@@ -219,8 +222,44 @@
                             <i class="fas fa-trash-alt"></i>
                         </button>
                     </div>
-                    <div class="est-span-12">
-                        <input type="text" name="description" value="{{ $svc->description }}" placeholder="Catatan singkat layanan (opsional)" class="admin-input text-xs">
+
+                    <div class="est-span-4">
+                        <label class="admin-label mb-1">Harga Eco (Rp / {{ $svc->unitLabel() }})</label>
+                        <input type="number" step="50000" min="0" name="base_price_eco" value="{{ (int) $svc->base_price_eco }}" required class="admin-input">
+                    </div>
+                    <div class="est-span-4">
+                        <label class="admin-label mb-1">Harga Standar (Rp / {{ $svc->unitLabel() }})</label>
+                        <input type="number" step="50000" min="0" name="base_price_standard" value="{{ (int) $svc->base_price_standard }}" required class="admin-input">
+                    </div>
+                    <div class="est-span-4">
+                        <label class="admin-label mb-1">Harga Premium (Rp / {{ $svc->unitLabel() }})</label>
+                        <input type="number" step="50000" min="0" name="base_price_premium" value="{{ (int) $svc->base_price_premium }}" required class="admin-input">
+                    </div>
+
+                    <div class="est-span-4">
+                        <label class="admin-label mb-1">Spesifikasi Material Eco</label>
+                        <textarea name="material_specs_eco" rows="2" class="admin-input text-xs">{{ $svc->material_specs_eco }}</textarea>
+                    </div>
+                    <div class="est-span-4">
+                        <label class="admin-label mb-1">Spesifikasi Material Standar</label>
+                        <textarea name="material_specs_standard" rows="2" class="admin-input text-xs">{{ $svc->material_specs_standard }}</textarea>
+                    </div>
+                    <div class="est-span-4">
+                        <label class="admin-label mb-1">Spesifikasi Material Premium</label>
+                        <textarea name="material_specs_premium" rows="2" class="admin-input text-xs">{{ $svc->material_specs_premium }}</textarea>
+                    </div>
+
+                    <div class="est-span-12 flex flex-col sm:flex-row sm:items-center gap-3">
+                        <input type="text" name="description" value="{{ $svc->description }}" placeholder="Catatan cakupan layanan (opsional)" class="admin-input text-xs flex-1">
+                        <label class="admin-check-pill shrink-0" title="Centang jasa desain secara default">
+                            <input type="checkbox" name="design_fee_default_active" value="1" {{ $svc->design_fee_default_active ? 'checked' : '' }}>
+                            <span class="admin-check-box">
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline>
+                                </svg>
+                            </span>
+                            <span>Desain Default Aktif</span>
+                        </label>
                     </div>
                 </form>
                 <form id="del-svc-{{ $svc->id }}" action="{{ route('admin.estimator.services.destroy', $svc) }}" method="POST" class="hidden" data-confirm="Apakah Anda yakin ingin menghapus layanan estimator &quot;{{ $svc->name }}&quot;?">
@@ -236,13 +275,13 @@
             <h4 class="text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--admin-heading);">+ Tambah Layanan Estimator Baru</h4>
             <form action="{{ route('admin.estimator.services.store') }}" method="POST" class="est-admin-grid">
                 @csrf
-                <div class="est-span-3">
+                <div class="est-span-4">
                     <label class="admin-label mb-1">Nama Layanan *</label>
                     <input type="text" name="name" placeholder="Contoh: Wardrobe Custom" required class="admin-input">
                 </div>
                 <div class="est-span-2">
-                    <label class="admin-label mb-1">Grup Kategori *</label>
-                    <input type="text" name="category_group" value="Interior Residential" required class="admin-input">
+                    <label class="admin-label mb-1">Kategori *</label>
+                    <input type="text" name="category" value="Residential" required class="admin-input">
                 </div>
                 <div class="est-span-1">
                     <label class="admin-label mb-1">Satuan *</label>
@@ -251,22 +290,37 @@
                         <option value="m1">m¹</option>
                     </select>
                 </div>
-                <div class="est-span-2">
-                    <label class="admin-label mb-1">Harga Min (Rp) *</label>
-                    <input type="number" step="50000" min="0" name="base_price_min" placeholder="2500000" required class="admin-input">
+                <div class="est-span-3">
+                    <label class="admin-label mb-1">Biaya Desain &amp; Supervisi</label>
+                    <div class="flex gap-2">
+                        <input type="number" step="10000" min="0" name="design_supervision_fee" value="150000" class="admin-input flex-1">
+                        <select name="design_fee_type" class="admin-input w-28">
+                            <option value="per_unit">/ unit</option>
+                            <option value="flat">Flat</option>
+                            <option value="percentage">%</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="est-span-2">
-                    <label class="admin-label mb-1">Harga Max (Rp) *</label>
-                    <input type="number" step="50000" min="0" name="base_price_max" placeholder="4500000" required class="admin-input">
-                </div>
-                <div class="est-span-2">
+                <div class="est-span-2 flex items-end">
                     <button type="submit" class="admin-btn-primary w-full justify-center">
                         <i class="fas fa-plus text-[11px]"></i>
                         <span>Tambah</span>
                     </button>
                 </div>
+                <div class="est-span-4">
+                    <label class="admin-label mb-1">Harga Eco (Rp) *</label>
+                    <input type="number" step="50000" min="0" name="base_price_eco" placeholder="1800000" required class="admin-input">
+                </div>
+                <div class="est-span-4">
+                    <label class="admin-label mb-1">Harga Standar (Rp) *</label>
+                    <input type="number" step="50000" min="0" name="base_price_standard" placeholder="2600000" required class="admin-input">
+                </div>
+                <div class="est-span-4">
+                    <label class="admin-label mb-1">Harga Premium (Rp) *</label>
+                    <input type="number" step="50000" min="0" name="base_price_premium" placeholder="3800000" required class="admin-input">
+                </div>
                 <div class="est-span-12">
-                    <input type="text" name="description" placeholder="Keterangan singkat (opsional)" class="admin-input text-xs">
+                    <input type="text" name="description" placeholder="Keterangan cakupan layanan (opsional)" class="admin-input text-xs">
                 </div>
             </form>
         </div>

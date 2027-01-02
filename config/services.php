@@ -49,19 +49,29 @@ return [
     */
     'ninerouter' => [
         'provider'          => env('AI_PROVIDER', 'ninerouter'),
-        'base_url'          => env('AI_BASE_URL', 'http://100.73.16.92:20128/v1'),
+        'base_url'          => env('AI_BASE_URL', 'http://100.73.16.91:20128/v1'),
         'api_key'           => env('AI_API_KEY'),
         'model'             => env('AI_MODEL', 'pratama_ai'),
+        'fallback_models'   => array_values(array_filter(array_map('trim', explode(',', (string) env('AI_FALLBACK_MODELS', ''))))),
         'temperature'       => (float) env('AI_TEMPERATURE', 0.3),
+        'connect_timeout'   => (int) env('AI_CONNECT_TIMEOUT', 5),
+        'request_timeout'   => (int) env('AI_REQUEST_TIMEOUT', 45),
+        'total_timeout'     => (int) env('AI_TOTAL_TIMEOUT', 75),
+        'max_retries'       => (int) env('AI_MAX_RETRIES', 1),
         'app_bearer_token'  => env('APP_API_BEARER_TOKEN', 'pratama_secret_token_2026'),
     ],
 
     'ai' => [
         'provider'          => env('AI_PROVIDER', 'ninerouter'),
-        'base_url'          => env('AI_BASE_URL', 'http://100.73.16.92:20128/v1'),
+        'base_url'          => env('AI_BASE_URL', 'http://100.73.16.91:20128/v1'),
         'api_key'           => env('AI_API_KEY'),
         'model'             => env('AI_MODEL', 'pratama_ai'),
+        'fallback_models'   => array_values(array_filter(array_map('trim', explode(',', (string) env('AI_FALLBACK_MODELS', ''))))),
         'temperature'       => (float) env('AI_TEMPERATURE', 0.3),
+        'connect_timeout'   => (int) env('AI_CONNECT_TIMEOUT', 5),
+        'request_timeout'   => (int) env('AI_REQUEST_TIMEOUT', 45),
+        'total_timeout'     => (int) env('AI_TOTAL_TIMEOUT', 75),
+        'max_retries'       => (int) env('AI_MAX_RETRIES', 1),
         'app_bearer_token'  => env('APP_API_BEARER_TOKEN', 'pratama_secret_token_2026'),
     ],
 

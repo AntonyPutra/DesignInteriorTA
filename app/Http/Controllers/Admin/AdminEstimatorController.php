@@ -64,25 +64,36 @@ class AdminEstimatorController extends Controller
     public function storeService(Request $request)
     {
         $validated = $request->validate([
-            'category_group' => 'required|string|max:100',
-            'name'           => 'required|string|max:150',
-            'unit'           => 'required|in:m2,m1',
-            'base_price_min' => 'required|numeric|min:0',
-            'base_price_max' => 'required|numeric|min:0|gte:base_price_min',
-            'description'    => 'nullable|string|max:500',
-            'is_active'      => 'nullable|boolean',
+            'category'                  => 'required|string|max:100',
+            'name'                      => 'required|string|max:150',
+            'unit'                      => 'required|in:m2,m1',
+            'base_price_eco'            => 'required|numeric|min:0',
+            'base_price_standard'       => 'required|numeric|min:0',
+            'base_price_premium'        => 'required|numeric|min:0',
+            'material_specs_eco'        => 'nullable|string|max:2000',
+            'material_specs_standard'   => 'nullable|string|max:2000',
+            'material_specs_premium'    => 'nullable|string|max:2000',
+            'design_supervision_fee'    => 'nullable|numeric|min:0',
+            'design_fee_type'           => 'nullable|in:per_unit,flat,percentage',
+            'design_fee_default_active' => 'nullable|boolean',
+            'description'               => 'nullable|string|max:1000',
+            'is_active'                 => 'nullable|boolean',
         ]);
 
         $baseSlug = Str::slug($validated['name'], '_');
         $slug     = $baseSlug;
         $i        = 1;
-        while (EstimatorService::where('slug', $slug)->exists()) {
+        while (EstimatorService::withTrashed()->where('slug', $slug)->exists()) {
             $slug = $baseSlug . '_' . $i++;
         }
 
-        $validated['slug']       = $slug;
-        $validated['is_active']  = $request->boolean('is_active', true);
-        $validated['sort_order'] = (EstimatorService::max('sort_order') ?? 0) + 1;
+        $validated['slug']                      = $slug;
+        $validated['unit_label']                = $validated['unit'] === 'm1' ? 'm¹ (meter lari)' : 'm² (meter persegi)';
+        $validated['design_supervision_fee']    = (int) ($validated['design_supervision_fee'] ?? 150000);
+        $validated['design_fee_type']           = $validated['design_fee_type'] ?? 'per_unit';
+        $validated['design_fee_default_active'] = $request->boolean('design_fee_default_active', true);
+        $validated['is_active']                 = $request->boolean('is_active', true);
+        $validated['sort_order']                = (EstimatorService::max('sort_order') ?? 0) + 1;
 
         EstimatorService::create($validated);
 
@@ -92,16 +103,27 @@ class AdminEstimatorController extends Controller
     public function updateService(Request $request, EstimatorService $service)
     {
         $validated = $request->validate([
-            'category_group' => 'required|string|max:100',
-            'name'           => 'required|string|max:150',
-            'unit'           => 'required|in:m2,m1',
-            'base_price_min' => 'required|numeric|min:0',
-            'base_price_max' => 'required|numeric|min:0|gte:base_price_min',
-            'description'    => 'nullable|string|max:500',
-            'is_active'      => 'nullable|boolean',
+            'category'                  => 'required|string|max:100',
+            'name'                      => 'required|string|max:150',
+            'unit'                      => 'required|in:m2,m1',
+            'base_price_eco'            => 'required|numeric|min:0',
+            'base_price_standard'       => 'required|numeric|min:0',
+            'base_price_premium'        => 'required|numeric|min:0',
+            'material_specs_eco'        => 'nullable|string|max:2000',
+            'material_specs_standard'   => 'nullable|string|max:2000',
+            'material_specs_premium'    => 'nullable|string|max:2000',
+            'design_supervision_fee'    => 'nullable|numeric|min:0',
+            'design_fee_type'           => 'nullable|in:per_unit,flat,percentage',
+            'design_fee_default_active' => 'nullable|boolean',
+            'description'               => 'nullable|string|max:1000',
+            'is_active'                 => 'nullable|boolean',
         ]);
 
-        $validated['is_active'] = $request->boolean('is_active');
+        $validated['unit_label']                = $validated['unit'] === 'm1' ? 'm¹ (meter lari)' : 'm² (meter persegi)';
+        $validated['design_supervision_fee']    = (int) ($validated['design_supervision_fee'] ?? $service->design_supervision_fee ?? 150000);
+        $validated['design_fee_type']           = $validated['design_fee_type'] ?? $service->design_fee_type ?? 'per_unit';
+        $validated['design_fee_default_active'] = $request->boolean('design_fee_default_active');
+        $validated['is_active']                 = $request->boolean('is_active');
         $service->update($validated);
 
         return redirect()->back()->with('success', "Tarif layanan \"{$service->name}\" berhasil diperbarui.");

@@ -21,16 +21,25 @@ return new class extends Migration
 
         Schema::create('estimator_services', function (Blueprint $table) {
             $table->id();
-            $table->string('slug')->unique();
-            $table->string('category_group')->default('Interior Residential');
             $table->string('name');
-            $table->enum('unit', ['m2', 'm1'])->default('m2');
-            $table->decimal('base_price_min', 14, 2);
-            $table->decimal('base_price_max', 14, 2);
-            $table->string('description')->nullable();
+            $table->string('slug')->unique();
+            $table->string('category')->default('Residential');
+            $table->enum('unit', ['m1', 'm2'])->default('m2');
+            $table->string('unit_label')->default('m²');
+            $table->text('description')->nullable();
+            $table->unsignedBigInteger('base_price_eco')->default(0);
+            $table->unsignedBigInteger('base_price_standard')->default(0);
+            $table->unsignedBigInteger('base_price_premium')->default(0);
+            $table->text('material_specs_eco')->nullable();
+            $table->text('material_specs_standard')->nullable();
+            $table->text('material_specs_premium')->nullable();
+            $table->unsignedBigInteger('design_supervision_fee')->default(150000);
+            $table->enum('design_fee_type', ['per_unit', 'flat', 'percentage'])->default('per_unit');
+            $table->boolean('design_fee_default_active')->default(true);
             $table->boolean('is_active')->default(true);
             $table->integer('sort_order')->default(0);
             $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('estimator_grades', function (Blueprint $table) {
